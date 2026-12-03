@@ -1,0 +1,2603 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'unsafe-inline' blob: https://cdn.tailwindcss.com/3.4.17 https://unpkg.com/lucide@1.43.0/dist/umd/ https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/ https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/ https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/ https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.32.0/ https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/ https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/ https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/ https://cdn.jsdelivr.net/npm/mathjs@12.4.3/lib/browser/ https://cdn.jsdelivr.net/npm/three@0.160.0/build/ https://cdn.jsdelivr.net/npm/tone@14.9.17/build/ https://cdn.jsdelivr.net/npm/matter-js@0.19.0/build/ https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/ https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/ https://cdn.jsdelivr.net/npm/cytoscape@3.34.3/dist/ https://unpkg.com/roughjs@4.6.6/bundled/;style-src 'self' 'unsafe-inline' https://fonts.googleapis.com/css https://fonts.googleapis.com/css2 https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/ https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/ https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.46.0/dist/ https://cdn.jsdelivr.net/npm/iconoir@7.12.1/css/;img-src 'self' blob: data: https://unpkg.com/leaflet@1.9.4/dist/images/ https://cdn.jsdelivr.net/npm/heroicons@2.2.0/ https://lh3.googleusercontent.com https://contribution.usercontent.google.com https://lh3.google.com/rd-notebooklm/ https://lh3-dz.googleusercontent.com/notebooklm-qual/ https://lh3-dz.sandbox.google.com/rd-notebooklm-qual/ https://lh3-dy.googleusercontent.com/notebooklm/ https://lh3-dy.sandbox.google.com/rd-notebooklm/;font-src 'self' data: https://fonts.gstatic.com/s/ https://fonts.gstatic.com/l/ https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/fonts/ https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/ https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.46.0/dist/fonts/ https://www.gstatic.com/external_hosted/katex/dist/fonts/;connect-src 'self' https://cdn.jsdelivr.net/npm/us-atlas@3.0.1/ https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/ https://cdn.jsdelivr.net/npm/plotly.js@2.32.0/dist/topojson/;frame-src 'none';media-src 'self' blob: data:;object-src 'none';base-uri 'none';form-action 'none';worker-src 'self' blob:">
+  <script>document.addEventListener('securitypolicyviolation',function(e){try{var u=e.blockedURI||'',s=e.sourceFile||'';if(!/^https?:/i.test(u)||/^(chrome|moz|safari|safari-web)-extension(:|$)/i.test(s)){return;}window.parent.postMessage({version:'1.0',action:'ResourceBlocked',payload:{uri:u,directive:e.effectiveDirective||''}},'*');}catch(_){}});</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="carbon">
+  <title>AZ-104 Module 1: Identity and Governance Visual Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&amp;family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Carbon) */
+      --background: #ffffff;
+      --surface-container-low: #f4f4f4;
+      --surface-container: #f4f4f4;
+      --surface-container-high: #e0e0e0;
+
+      /* Ink */
+      --on-surface: #161616;
+      --on-surface-variant: #525252;
+
+      /* Rules */
+      --outline: #8d8d8d;
+      --outline-variant: #e0e0e0;
+
+      /* Accents */
+      --primary: #0f62fe;
+      --primary-hover: #0043ce;
+      --primary-text: #0043ce;
+      --on-primary: #ffffff;
+      --primary-container: #d0e2ff;
+      --on-primary-container: #161616;
+      --secondary: #6f6f6f;
+      --tertiary: #198038;
+      --error: #da1e28;
+      --on-error: #ffffff;
+
+      /* Semantic containers */
+      --positive: #198038;
+      --positive-container: #defbe6;
+      --on-positive-container: #0e6027;
+      --warning: #8a6000;
+      --warning-container: #fcf4d6;
+      --on-warning-container: #5c4000;
+      --error-container: #fff1f1;
+      --on-error-container: #a2191f;
+
+      /* Data series */
+      --data-1: #0f62fe;
+      --data-2: #6929c4;
+      --data-2-container: #f6f2ff;
+      --on-data-2-container: #491d8b;
+      --data-3: #005d5d;
+      --data-3-container: #d9fbfb;
+      --on-data-3-container: #004144;
+      --data-4: #9f1853;
+      --data-context: #8d8d8d;
+
+      /* Code surface */
+      --code-bg: #161616;
+      --code-fg: #f4f4f4;
+      --code-muted: #a8a8a8;
+      --code-accent: #78a9ff;
+      --code-border: #393939;
+
+      /* Fonts */
+      --font-headline: 'IBM Plex Sans', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+      --radius-none: 0;
+
+      /* Style effects */
+      --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
+      --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+      --rule: 1px solid var(--outline-variant);
+      --rule-strong: 1px solid var(--outline);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 2px solid var(--primary);
+      --indicator-bar-left: 3px solid var(--primary);
+      --indicator-positive-left: 3px solid var(--positive);
+      --indicator-warning-left: 3px solid var(--warning);
+      --indicator-error-left: 3px solid var(--error);
+
+      /* Focus */
+      --focus: #0f62fe;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.125rem, 1.35rem + 2.6vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.25vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.4vw, 1.3125rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+      --label-size: 0.75rem;
+      --key-num-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    .mono-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .display-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 300;
+      line-height: 1.15;
+      letter-spacing: 0;
+      margin: var(--space-sm) 0 var(--space-md);
+      color: var(--on-surface);
+    }
+    .display-title strong { font-weight: 600; }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 300;
+      line-height: 1.2;
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface);
+    }
+    .section-title strong { font-weight: 600; }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.3;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+
+    .prose-lead {
+      max-width: 65ch;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+      font-size: var(--body-size);
+      line-height: 1.6;
+    }
+    .prose-body {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-lg);
+      font-size: var(--body-size);
+      line-height: 1.6;
+    }
+    .prose-body strong, .prose-lead strong {
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    code.inline-code {
+      font-family: var(--font-label);
+      font-size: 0.875em;
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      padding: 0.1em 0.35em;
+      border-radius: var(--radius-none);
+    }
+
+    /* Section Header */
+    .section-head {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Carbon Layers */
+    .layer {
+      background: var(--surface-container);
+      border-radius: var(--radius-none);
+      padding: var(--space-md);
+    }
+    .layer .layer {
+      background: var(--surface-container-high);
+    }
+
+    /* Header Masthead (Asymmetric 8 + 4) */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+      gap: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--rule);
+      align-items: start;
+    }
+    .hero-kpi-stack {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+    .kpi-tile {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-tile.is-primary {
+      border-bottom: var(--indicator);
+    }
+    .kpi-value {
+      font-family: var(--font-label);
+      font-weight: 300;
+      font-size: var(--key-num-size);
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+    .kpi-caption {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Section Jump Nav */
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--rule);
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border-bottom: 2px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container-high);
+      border-bottom-color: var(--primary);
+    }
+    .toc-num {
+      color: var(--primary-text);
+      font-weight: 600;
+    }
+
+    /* Buttons & Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 400;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid transparent;
+      border-radius: var(--radius-none);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: var(--space-sm);
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding-right: var(--space-lg);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+    .btn-secondary {
+      background: var(--background);
+      color: var(--primary-text);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn-ghost {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-bottom: 2px solid transparent;
+    }
+    .btn-ghost:hover {
+      background: var(--surface-container-high);
+    }
+    .btn-ghost.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-bottom: var(--indicator);
+      font-weight: 600;
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.8125rem;
+    }
+
+    /* Form Controls */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+    .carbon-select {
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 0;
+      border-bottom: var(--field-rule);
+      border-radius: var(--radius-none);
+      cursor: pointer;
+      width: 100%;
+    }
+    .carbon-select:hover {
+      background: var(--surface-container-high);
+    }
+
+    /* Tags / Badges */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      height: 24px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .tag-blue {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .tag-green {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+    .tag-amber {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+    }
+    .tag-red {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+    .tag-purple {
+      background: var(--data-2-container);
+      color: var(--on-data-2-container);
+    }
+    .tag-teal {
+      background: var(--data-3-container);
+      color: var(--on-data-3-container);
+    }
+    .tag-neutral {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    /* Notifications / Callouts */
+    .callout {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-left: var(--indicator-bar-left);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .callout-warning {
+      border-left: var(--indicator-warning-left);
+    }
+    .callout-positive {
+      border-left: var(--indicator-positive-left);
+    }
+    .callout-error {
+      border-left: var(--indicator-error-left);
+    }
+    .callout-title {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .callout-text {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* ============================================================
+       SECTION 1: INTERACTIVE AZURE MANAGEMENT HIERARCHY
+    ============================================================ */
+    .hierarchy-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .hierarchy-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule);
+    }
+    .tree-canvas {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .tree-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-sm);
+      border-bottom: var(--rule);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      display: inline-block;
+    }
+    .swatch-rbac { background: var(--data-1); }
+    .swatch-policy { background: var(--data-2); }
+    .swatch-lock { background: var(--error); }
+    .swatch-exempt { background: var(--warning); }
+
+    .tree-node-wrap {
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .tree-children {
+      margin-left: var(--space-lg);
+      padding-left: var(--space-md);
+      border-left: 1px solid var(--outline);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+    .tree-children.is-ancestor-branch {
+      border-left: 2px solid var(--primary);
+    }
+
+    .tree-node-btn {
+      width: 100%;
+      min-height: 44px;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-left: 3px solid var(--outline);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .tree-node-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .tree-node-btn.is-in-path {
+      border-left-color: var(--primary);
+    }
+    .tree-node-btn.is-selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      border-left: 4px solid var(--primary);
+    }
+
+    .node-identity {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .node-tier {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+    }
+    .tree-node-btn.is-selected .node-tier {
+      background: var(--background);
+      color: var(--on-surface);
+    }
+    .node-name {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .node-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+
+    /* Inspector Panel */
+    .inspector-panel {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-top: var(--indicator);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .inspector-section {
+      padding-top: var(--space-sm);
+      border-top: var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .scope-path {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      word-break: break-all;
+      background: var(--background);
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--rule);
+    }
+    .effective-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .effective-item {
+      background: var(--background);
+      padding: var(--space-sm);
+      border: var(--rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      font-size: 0.875rem;
+    }
+    .effective-meta {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+    .item-actions {
+      display: flex;
+      gap: var(--space-xs);
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .btn-compact {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.8125rem;
+    }
+    .inspector-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+      background: var(--surface-container-high);
+      padding: var(--space-md);
+    }
+
+    /* ============================================================
+       SECTION 2: ENTRA ID VS AZURE RBAC
+    ============================================================ */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+    }
+    .tab-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .tab-btn.is-active {
+      color: var(--on-surface);
+      font-weight: 600;
+      border-bottom: var(--indicator);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-bottom: var(--space-lg);
+    }
+    .carbon-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    .carbon-table thead th {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule-strong);
+    }
+    .carbon-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule);
+      vertical-align: top;
+    }
+    .carbon-table tbody tr:nth-child(even) {
+      background: var(--surface-container-low);
+    }
+    .carbon-table tbody tr.is-hidden {
+      display: none;
+    }
+    .dim-cell {
+      font-weight: 600;
+      color: var(--on-surface);
+      width: 22%;
+    }
+
+    /* Scenario Matcher */
+    .matcher-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .scenario-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .scenario-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border: 0;
+      border-left: 3px solid transparent;
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .scenario-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .scenario-btn.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-left: var(--indicator-bar-left);
+      font-weight: 600;
+    }
+    .matcher-detail {
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .matcher-kv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .matcher-kv {
+      background: var(--background);
+      padding: var(--space-md);
+      border-bottom: var(--rule);
+    }
+
+    /* ============================================================
+       SECTION 3: AZURE POLICY VS RBAC SIMULATOR
+    ============================================================ */
+    .policy-sim-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      gap: var(--space-lg);
+      align-items: start;
+      margin-bottom: var(--space-lg);
+    }
+    .sim-controls {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .pipeline-panel {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .pipeline-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .pipe-step {
+      background: var(--background);
+      padding: var(--space-md);
+      border: var(--rule);
+      border-top: 3px solid var(--outline);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .pipe-step.is-pass {
+      border-top-color: var(--positive);
+    }
+    .pipe-step.is-warn {
+      border-top-color: var(--warning);
+    }
+    .pipe-step.is-fail {
+      border-top-color: var(--error);
+      background: var(--error-container);
+    }
+    .pipe-step.is-skip {
+      opacity: 0.65;
+    }
+    .pipe-verdict {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .pipe-verdict.pass { color: var(--positive); }
+    .pipe-verdict.warn { color: var(--warning); }
+    .pipe-verdict.fail { color: var(--error); }
+    .pipe-verdict.skip { color: var(--on-surface-variant); }
+
+    .sim-outcome-box {
+      background: var(--background);
+      padding: var(--space-md);
+      border-left: 4px solid var(--primary);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .sim-outcome-box.is-pass { border-left-color: var(--positive); }
+    .sim-outcome-box.is-warn { border-left-color: var(--warning); }
+    .sim-outcome-box.is-fail { border-left-color: var(--error); }
+
+    .effects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .effect-card {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-bottom: var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* ============================================================
+       SECTION 4: RESOURCE LOCKS
+    ============================================================ */
+    .locks-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--space-lg);
+      align-items: start;
+      margin-bottom: var(--space-lg);
+    }
+    .lock-matrix-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .lock-op-row {
+      background: var(--background);
+      border: var(--rule);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .lock-op-info {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .lock-op-name {
+      font-weight: 600;
+      font-size: 0.9375rem;
+    }
+    .lock-op-detail {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .lock-compare-pair {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .lock-spec-card {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-top: 3px solid var(--primary);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .lock-spec-card.is-readonly {
+      border-top-color: var(--error);
+    }
+    .spec-ul {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+    .spec-ul strong { color: var(--on-surface); }
+
+    /* ============================================================
+       SECTION 5: EXPANDABLE COMMAND REFERENCE (CLI & POWERSHELL)
+    ============================================================ */
+    .cmd-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule);
+    }
+    .accordion-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .cmd-group {
+      background: var(--surface-container);
+      border-bottom: var(--rule);
+    }
+    .cmd-trigger {
+      width: 100%;
+      min-height: 52px;
+      padding: var(--space-md);
+      background: transparent;
+      border: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      cursor: pointer;
+      text-align: left;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .cmd-trigger:hover {
+      background: var(--surface-container-high);
+    }
+    .cmd-trigger[aria-expanded="true"] {
+      border-bottom: var(--indicator);
+    }
+    .cmd-trigger-left {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .cmd-trigger-title {
+      font-weight: 600;
+      font-size: 1rem;
+    }
+    .cmd-trigger-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .cmd-chevron {
+      font-family: var(--font-label);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--primary-text);
+      flex-shrink: 0;
+    }
+    .cmd-body {
+      padding: var(--space-md);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .cmd-body[hidden] {
+      display: none;
+    }
+    .code-card {
+      background: var(--code-bg);
+      color: var(--code-fg);
+      display: flex;
+      flex-direction: column;
+    }
+    .code-card.is-hidden {
+      display: none;
+    }
+    .code-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-xs) var(--space-md);
+      border-bottom: 1px solid var(--code-border);
+    }
+    .code-lang-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--code-accent);
+    }
+    .copy-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: transparent;
+      color: var(--code-fg);
+      border: 1px solid var(--code-border);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .copy-btn:hover {
+      background: var(--code-border);
+    }
+    .copy-btn.is-copied {
+      border-color: var(--positive);
+      color: var(--positive-container);
+    }
+    .code-pre {
+      margin: 0;
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      line-height: 1.55;
+      overflow-x: auto;
+      white-space: pre;
+      color: var(--code-fg);
+    }
+    .code-comment {
+      color: var(--code-muted);
+    }
+
+    /* Footer */
+    .artifact-footer {
+      padding-top: var(--space-lg);
+      border-top: var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .hierarchy-workspace,
+      .matcher-grid,
+      .policy-sim-grid,
+      .locks-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-kpi-stack {
+        grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .tree-children {
+        margin-left: var(--space-sm);
+        padding-left: var(--space-sm);
+      }
+      .cmd-body {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .lock-op-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+ </head>
+ <body>
+  <main class="page-grid">
+   <!-- =========================================================
+         HEADER & MODULE OVERVIEW
+    ========================================================== -->
+   <header class="hero-grid">
+    <div>
+     <p class="mono-label">AZ-104T00-A · Learning Path 01 · Identity &amp; Governance</p>
+     <h1 class="display-title">Azure Identity and <strong>Governance Architecture</strong></h1>
+     <p class="prose-lead">Azure administration rests on four distinct mechanisms that work in concert: <strong>Microsoft Entra ID</strong> authenticates principals and governs directory objects, <strong>Azure RBAC</strong> authorizes actions at resource scopes, <strong>Azure Policy</strong> constrains resource properties and compliance, and <strong>Resource Locks</strong> shield critical infrastructure from modification or deletion—even by an Owner.</p>
+     <p class="prose-body">Explore the interactive inheritance tree, compare control planes, test ARM evaluation outcomes, and inspect Azure CLI and PowerShell commands below.</p>
+     <nav class="toc-strip" aria-label="Module sections">
+      <a class="toc-link" href="#sec-hierarchy"><span class="toc-num">01</span> Hierarchy &amp; Inheritance</a> <a class="toc-link" href="#sec-entra-rbac"><span class="toc-num">02</span> Entra ID vs RBAC</a> <a class="toc-link" href="#sec-policy-rbac"><span class="toc-num">03</span> Policy vs RBAC</a> <a class="toc-link" href="#sec-locks"><span class="toc-num">04</span> Resource Locks</a> <a class="toc-link" href="#sec-commands"><span class="toc-num">05</span> CLI &amp; PowerShell</a>
+     </nav>
+    </div>
+    <div class="hero-kpi-stack" aria-label="Key architectural limits">
+     <div class="kpi-tile is-primary">
+      <span class="mono-label">Management Group Depth</span> <span class="kpi-value">6 Levels</span>
+      <p class="kpi-caption">Nesting limit between Tenant Root Group and Subscriptions (10,000 MGs max per tenant).</p>
+     </div>
+     <div class="kpi-tile">
+      <span class="mono-label">Authorization Planes</span> <span class="kpi-value">2 Planes</span>
+      <p class="kpi-caption">Microsoft Entra ID (directory scope) vs Azure Resource Manager RBAC (resource scope).</p>
+     </div>
+     <div class="kpi-tile">
+      <span class="mono-label">Lock Enforcement</span> <span class="kpi-value">100% Override</span>
+      <p class="kpi-caption">Resource locks block DELETE or PUT/PATCH actions regardless of RBAC Owner role.</p>
+     </div>
+    </div>
+   </header>
+   <!-- =========================================================
+         SECTION 1: INTERACTIVE AZURE MANAGEMENT HIERARCHY
+    ========================================================== -->
+   <section id="sec-hierarchy" aria-labelledby="h-hierarchy">
+    <div class="section-head">
+     <span class="mono-label">01 · Scope Tree &amp; Downward Cascade</span>
+     <h2 class="section-title" id="h-hierarchy">RBAC permissions and Policy rules inherit downward from the <strong>Root Management Group</strong></h2>
+    </div>
+    <p class="prose-body">Every Azure tenant starts with a single <strong>Tenant Root Group</strong>. Management Groups organize Subscriptions into governance containers, Subscriptions hold Resource Groups, and Resource Groups contain individual Resources. Role assignments and Policy assignments made at any parent tier automatically cascade to all child tiers below—unless explicitly exempted (Policy) or blocked by a Deny assignment or Resource Lock.</p>
+    <div class="hierarchy-toolbar">
+     <div class="field-group">
+      <span class="field-label">Governance Scenario Preset</span>
+      <div class="btn-row" role="group" aria-label="Governance presets">
+       <button type="button" class="btn btn-ghost is-active" id="preset-baseline" onclick="applyHierarchyPreset('baseline')">Baseline Enterprise</button> <button type="button" class="btn btn-ghost" id="preset-leastpriv" onclick="applyHierarchyPreset('leastpriv')">Least-Privilege Team</button> <button type="button" class="btn btn-ghost" id="preset-exemption" onclick="applyHierarchyPreset('exemption')">Sandbox Policy Exemption</button>
+      </div>
+     </div>
+     <button type="button" class="btn btn-secondary btn-sm" onclick="resetHierarchyPreset()">Reset Current Preset</button>
+    </div>
+    <div class="hierarchy-workspace">
+     <!-- Interactive Tree Canvas -->
+     <div class="tree-canvas">
+      <div class="tree-legend" aria-label="Badge legend">
+       <span class="legend-item"><span class="legend-swatch swatch-rbac"></span> RBAC Role</span> <span class="legend-item"><span class="legend-swatch swatch-policy"></span> Azure Policy</span> <span class="legend-item"><span class="legend-swatch swatch-exempt"></span> Policy Exemption</span> <span class="legend-item"><span class="legend-swatch swatch-lock"></span> Resource Lock</span>
+      </div>
+      <div id="hierarchy-tree-root"></div>
+     </div>
+     <!-- Live Node Governance Inspector -->
+     <aside class="inspector-panel" aria-live="polite">
+      <div>
+       <span class="mono-label" id="insp-tier-label">Selected Scope</span>
+       <h3 class="subhead" id="insp-node-name">Tenant Root Group</h3>
+       <div class="scope-path" id="insp-scope-path">/providers/Microsoft.Management/managementGroups/root</div>
+       <p class="callout-text" id="insp-node-desc" style="margin-top: var(--space-xs);"></p>
+      </div>
+      <div class="inspector-section">
+       <span class="mono-label">Effective Azure RBAC Permissions</span>
+       <ul class="effective-list" id="insp-rbac-list"></ul>
+      </div>
+      <div class="inspector-section">
+       <span class="mono-label">Effective Azure Policy Assignments</span>
+       <ul class="effective-list" id="insp-policy-list"></ul>
+      </div>
+      <div class="inspector-section">
+       <span class="mono-label">Effective Resource Locks</span>
+       <ul class="effective-list" id="insp-lock-list"></ul>
+      </div>
+      <div class="inspector-controls">
+       <span class="mono-label">Test Inheritance at Selected Scope</span>
+       <div class="field-group">
+        <label class="field-label" for="sel-assign-rbac">Assign RBAC Role Here</label>
+        <div class="btn-row">
+         <select class="carbon-select" id="sel-assign-rbac" style="flex: 1 1 180px;"> <option value="Reader (Security Team)">Reader (Security Team)</option> <option value="Contributor (App DevOps)">Contributor (App DevOps)</option> <option value="Owner (Platform Ops)">Owner (Platform Ops)</option> <option value="Virtual Machine Contributor (Compute Ops)">Virtual Machine Contributor</option> </select> <button type="button" class="btn btn-primary btn-sm" onclick="addRbacAtSelected()">Assign Role</button>
+        </div>
+       </div>
+       <div class="field-group">
+        <label class="field-label" for="sel-assign-policy">Assign or Exempt Policy Here</label>
+        <div class="btn-row">
+         <select class="carbon-select" id="sel-assign-policy" style="flex: 1 1 180px;"> <option value="Allowed Locations: East US only">Allowed Locations: East US only</option> <option value="Require Tag: CostCenter">Require Tag: CostCenter</option> <option value="CIS Azure Initiative (Audit)">CIS Azure Initiative (Audit)</option> </select> <button type="button" class="btn btn-secondary btn-sm" onclick="addPolicyAtSelected()">Assign Policy</button> <button type="button" class="btn btn-ghost btn-sm" onclick="exemptPolicyAtSelected()">Exempt</button>
+        </div>
+       </div>
+       <div class="field-group">
+        <label class="field-label" for="sel-assign-lock">Apply Resource Lock Here</label>
+        <div class="btn-row">
+         <select class="carbon-select" id="sel-assign-lock" style="flex: 1 1 180px;"> <option value="CanNotDelete">CanNotDelete (Delete Lock)</option> <option value="ReadOnly">ReadOnly (Read-Only Lock)</option> </select> <button type="button" class="btn btn-secondary btn-sm" onclick="setLockAtSelected()">Apply Lock</button>
+        </div>
+        <span class="callout-text" id="insp-lock-note"></span>
+       </div>
+      </div>
+     </aside>
+    </div>
+   </section>
+   <!-- =========================================================
+         SECTION 2: ENTRA ID ROLES VS AZURE RBAC ROLES
+    ========================================================== -->
+   <section id="sec-entra-rbac" aria-labelledby="h-entra-rbac">
+    <div class="section-head">
+     <span class="mono-label">02 · Identity Plane vs Resource Plane</span>
+     <h2 class="section-title" id="h-entra-rbac">Microsoft Entra ID roles and Azure RBAC roles operate on <strong>separate planes</strong></h2>
+    </div>
+    <p class="prose-body">A frequent AZ-104 misconception is assuming a <strong>Global Administrator</strong> in Microsoft Entra ID automatically controls Azure Virtual Machines or Subscriptions. By default, the two authorization systems are isolated. A Global Administrator must explicitly enable <em>Access management for Azure resources</em> in Microsoft Entra ID to temporarily elevate into the <strong>User Access Administrator</strong> RBAC role at the Tenant Root Group.</p>
+    <div class="filter-bar" role="tablist" aria-label="Filter comparison dimensions">
+     <button type="button" class="tab-btn is-active" id="tab-comp-all" onclick="filterEntraComparison('all')">All Dimensions</button> <button type="button" class="tab-btn" id="tab-comp-scope" onclick="filterEntraComparison('scope')">Scope &amp; Targets</button> <button type="button" class="tab-btn" id="tab-comp-roles" onclick="filterEntraComparison('roles')">Built-in &amp; Custom Roles</button> <button type="button" class="tab-btn" id="tab-comp-bridge" onclick="filterEntraComparison('bridge')">Elevation &amp; Exam Gotchas</button>
+    </div>
+    <div class="table-wrap">
+     <table class="carbon-table" id="entra-rbac-table">
+      <thead>
+       <tr>
+        <th>Dimension</th>
+        <th>Microsoft Entra ID Roles</th>
+        <th>Azure RBAC Roles</th>
+       </tr>
+      </thead>
+      <tbody>
+       <tr data-cat="scope">
+        <td class="dim-cell">Primary Purpose</td>
+        <td>Manages <strong>directory and identity objects</strong> inside the Microsoft Entra tenant.</td>
+        <td>Manages <strong>Azure resources</strong> deployed through Azure Resource Manager (ARM) and data planes.</td>
+       </tr>
+       <tr data-cat="scope">
+        <td class="dim-cell">Managed Targets</td>
+        <td>Users, Groups, Enterprise Applications, App Registrations, Domains, Conditional Access, Licenses.</td>
+        <td>Management Groups, Subscriptions, Resource Groups, VMs, VNets, Storage Blobs, Key Vault Secrets.</td>
+       </tr>
+       <tr data-cat="scope">
+        <td class="dim-cell">Scope Levels</td>
+        <td>Tenant-wide (default), Administrative Units (scoped user/group subsets), or single Application objects.</td>
+        <td>Root Management Group, Management Group, Subscription, Resource Group, or single Resource.</td>
+       </tr>
+       <tr data-cat="roles">
+        <td class="dim-cell">Core Built-in Roles</td>
+        <td><strong>Global Administrator</strong>, <strong>User Administrator</strong>, <strong>Groups Administrator</strong>, <strong>Application Administrator</strong>, <strong>Billing Administrator</strong>.</td>
+        <td><strong>Owner</strong>, <strong>Contributor</strong>, <strong>Reader</strong>, <strong>User Access Administrator</strong>, plus resource-specific roles (e.g., <em>Storage Blob Data Contributor</em>).</td>
+       </tr>
+       <tr data-cat="roles">
+        <td class="dim-cell">Custom Roles</td>
+        <td>Requires <strong>Microsoft Entra ID P1 or P2</strong> license; scoped to directory &amp; app registration permissions.</td>
+        <td>Included with all Azure subscriptions (up to <strong>5,000 custom roles</strong> per tenant) using <code class="inline-code">Actions</code> / <code class="inline-code">NotActions</code> / <code class="inline-code">DataActions</code>.</td>
+       </tr>
+       <tr data-cat="bridge">
+        <td class="dim-cell">Control Plane &amp; API</td>
+        <td>Microsoft Graph API (<code class="inline-code">graph.microsoft.com</code>) &amp; Microsoft Entra Admin Center.</td>
+        <td>Azure Resource Manager (<code class="inline-code">management.azure.com</code>) &amp; Azure Portal / CLI / PowerShell.</td>
+       </tr>
+       <tr data-cat="bridge">
+        <td class="dim-cell">Cross-Plane Bridge</td>
+        <td>Global Admin does <strong>not</strong> grant Azure subscription access until <em>Access management for Azure resources</em> is toggled ON.</td>
+        <td>Toggling that switch assigns <strong>User Access Administrator</strong> at the Root Management Group (<code class="inline-code">/</code>) so the admin can grant RBAC roles.</td>
+       </tr>
+      </tbody>
+     </table>
+    </div>
+    <!-- Interactive Task-to-Role Classifier -->
+    <h3 class="subhead">Interactive Role Classifier: Which Plane Solves the Task?</h3>
+    <div class="matcher-grid">
+     <div class="scenario-list" role="listbox" aria-label="Administrator task scenarios">
+      <button type="button" class="scenario-btn is-active" id="sc-btn-0" onclick="selectRoleScenario(0)"> <span>1. Reset MFA &amp; create new employee accounts</span> <span class="tag tag-purple">Entra ID</span> </button> <button type="button" class="scenario-btn" id="sc-btn-1" onclick="selectRoleScenario(1)"> <span>2. Deploy and resize VMs in RG-Workloads only</span> <span class="tag tag-blue">Azure RBAC</span> </button> <button type="button" class="scenario-btn" id="sc-btn-2" onclick="selectRoleScenario(2)"> <span>3. Delegate RBAC permissions without modifying resources</span> <span class="tag tag-blue">Azure RBAC</span> </button> <button type="button" class="scenario-btn" id="sc-btn-3" onclick="selectRoleScenario(3)"> <span>4. Recover an orphaned subscription with no active Owner</span> <span class="tag tag-amber">Elevation</span> </button> <button type="button" class="scenario-btn" id="sc-btn-4" onclick="selectRoleScenario(4)"> <span>5. Read &amp; write blobs inside a Storage Account</span> <span class="tag tag-blue">RBAC Data</span> </button> <button type="button" class="scenario-btn" id="sc-btn-5" onclick="selectRoleScenario(5)"> <span>6. Manage dynamic security groups for Sales Dept</span> <span class="tag tag-purple">Entra ID</span> </button>
+     </div>
+     <div class="matcher-detail" id="matcher-detail" aria-live="polite">
+      <div>
+       <span class="mono-label" id="md-plane-label">Authorization Plane</span>
+       <h4 class="subhead" id="md-title" style="margin-top: var(--space-xs);"></h4>
+      </div>
+      <div class="matcher-kv-grid">
+       <div class="matcher-kv">
+        <span class="mono-label">Least-Privilege Role</span>
+        <p style="margin: var(--space-xs) 0 0; font-weight: 600;" id="md-role"></p>
+       </div>
+       <div class="matcher-kv">
+        <span class="mono-label">Assignment Scope</span>
+        <p style="margin: var(--space-xs) 0 0; font-weight: 600;" id="md-scope"></p>
+       </div>
+      </div>
+      <div class="callout">
+       <p class="callout-title">Why this plane &amp; role?</p>
+       <p class="callout-text" id="md-reason"></p>
+      </div>
+      <div class="callout callout-warning">
+       <p class="callout-title">AZ-104 Exam Trap to Avoid</p>
+       <p class="callout-text" id="md-trap"></p>
+      </div>
+     </div>
+    </div>
+   </section>
+   <!-- =========================================================
+         SECTION 3: AZURE POLICY VS AZURE RBAC
+    ========================================================== -->
+   <section id="sec-policy-rbac" aria-labelledby="h-policy-rbac">
+    <div class="section-head">
+     <span class="mono-label">03 · Access Control vs Resource Compliance</span>
+     <h2 class="section-title" id="h-policy-rbac">RBAC governs who can act; Azure Policy enforces <strong>what resources may exist</strong></h2>
+    </div>
+    <p class="prose-body">Azure RBAC and Azure Policy are complementary, never interchangeable. Even if a user holds the <strong>Owner</strong> RBAC role on a subscription, Azure Resource Manager still evaluates every assigned <strong>Azure Policy</strong> and <strong>Policy Initiative</strong> (a curated bundle of related policy definitions, such as CIS or regional compliance). Configure the controls below to trace how an ARM API request passes or fails each gate.</p>
+    <div class="policy-sim-grid">
+     <div class="sim-controls">
+      <span class="mono-label">Request Parameters</span>
+      <div class="field-group">
+       <label class="field-label" for="sim-rbac">1. Caller's RBAC Role</label> <select class="carbon-select" id="sim-rbac" onchange="updatePolicySimulator()"> <option value="reader">Reader (Read-only ARM actions)</option> <option value="contributor" selected>Contributor (Manage resources, no RBAC)</option> <option value="owner">Owner (Full resource &amp; RBAC control)</option> <option value="tag">Tag Contributor (Manage resource tags only)</option> </select>
+      </div>
+      <div class="field-group">
+       <label class="field-label" for="sim-policy">2. Active Policy / Initiative at Scope</label> <select class="carbon-select" id="sim-policy" onchange="updatePolicySimulator()"> <option value="none">No restrictive policy assigned</option> <option value="locations" selected>Allowed Locations: East US only (Effect: Deny)</option> <option value="reqtag">Require Tag 'CostCenter' (Effect: Deny)</option> <option value="audit">Audit VMs without Backup (Effect: Audit)</option> <option value="modify">Inherit 'CostCenter' Tag from RG (Effect: Modify)</option> </select>
+      </div>
+      <div class="field-group">
+       <label class="field-label" for="sim-action">3. Attempted ARM Operation</label> <select class="carbon-select" id="sim-action" onchange="updatePolicySimulator()"> <option value="deploy-west" selected>Deploy VM in West US (missing CostCenter tag)</option> <option value="deploy-east-tagged">Deploy VM in East US (with CostCenter=ENG)</option> <option value="read-vm">Read VM properties (GET)</option> <option value="update-tags">Update tags on existing VM (PATCH)</option> </select>
+      </div>
+     </div>
+     <div class="pipeline-panel" aria-live="polite">
+      <span class="mono-label">ARM Request Evaluation Pipeline</span>
+      <div class="pipeline-steps">
+       <div class="pipe-step is-pass" id="pipe-step-1">
+        <span class="mono-label">Gate 01</span> <strong>Entra AuthN</strong> <span class="pipe-verdict pass" id="pipe-v-1">PASS</span> <span class="callout-text" id="pipe-d-1">Valid Entra ID security token issued for principal.</span>
+       </div>
+       <div class="pipe-step" id="pipe-step-2">
+        <span class="mono-label">Gate 02</span> <strong>Azure RBAC</strong> <span class="pipe-verdict" id="pipe-v-2">Evaluating</span> <span class="callout-text" id="pipe-d-2"></span>
+       </div>
+       <div class="pipe-step" id="pipe-step-3">
+        <span class="mono-label">Gate 03</span> <strong>Resource Lock</strong> <span class="pipe-verdict" id="pipe-v-3">PASS</span> <span class="callout-text" id="pipe-d-3">No blocking ReadOnly or CanNotDelete lock active.</span>
+       </div>
+       <div class="pipe-step" id="pipe-step-4">
+        <span class="mono-label">Gate 04</span> <strong>Azure Policy</strong> <span class="pipe-verdict" id="pipe-v-4">Evaluating</span> <span class="callout-text" id="pipe-d-4"></span>
+       </div>
+      </div>
+      <div class="sim-outcome-box" id="sim-outcome-box">
+       <span class="mono-label">Final ARM API Outcome</span>
+       <h4 class="subhead" id="sim-outcome-title" style="margin: 0;"></h4>
+       <p class="callout-text" id="sim-outcome-desc"></p>
+      </div>
+     </div>
+    </div>
+    <!-- Policy Effects & Initiatives Reference -->
+    <h3 class="subhead">Core Azure Policy Effects &amp; Remediation Mechanics</h3>
+    <div class="effects-grid">
+     <div class="effect-card">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+       <strong>Deny</strong> <span class="tag tag-red">Preventive</span>
+      </div>
+      <p class="callout-text">Blocks non-compliant <code class="inline-code">PUT</code>/<code class="inline-code">POST</code> requests during creation or update, returning HTTP 403 <code class="inline-code">RequestDisallowedByPolicy</code>.</p>
+     </div>
+     <div class="effect-card">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+       <strong>Audit / AuditIfNotExists</strong> <span class="tag tag-amber">Detective</span>
+      </div>
+      <p class="callout-text">Allows deployment to succeed, logs a warning event in Activity Log, and marks the resource Non-Compliant in the Policy dashboard.</p>
+     </div>
+     <div class="effect-card">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+       <strong>Append &amp; Modify</strong> <span class="tag tag-blue">Mutating</span>
+      </div>
+      <p class="callout-text"><strong>Append</strong> adds fields (e.g., allowed IP rules) on create; <strong>Modify</strong> adds, updates, or removes tags via a Managed Identity and supports Remediation Tasks.</p>
+     </div>
+     <div class="effect-card">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+       <strong>DeployIfNotExists (DINE)</strong> <span class="tag tag-purple">Corrective</span>
+      </div>
+      <p class="callout-text">Triggers an ARM template deployment via Managed Identity if a child resource (e.g., Diagnostic Settings or VM Backup) is missing.</p>
+     </div>
+     <div class="effect-card">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+       <strong>Policy Initiatives</strong> <span class="tag tag-teal">Grouped</span>
+      </div>
+      <p class="callout-text">Bundles multiple Policy Definitions into one assignable set with shared parameters—simplifying compliance tracking at Management Group scale.</p>
+     </div>
+     <div class="effect-card">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+       <strong>Exclusions &amp; Exemptions</strong> <span class="tag tag-neutral">Scoped</span>
+      </div>
+      <p class="callout-text"><strong>Exclusions</strong> omit a child scope at assignment time; <strong>Exemptions</strong> create a documented, optionally time-bound waiver for specific resources.</p>
+     </div>
+    </div>
+   </section>
+   <!-- =========================================================
+         SECTION 4: RESOURCE LOCKS (CANNOTDELETE VS READONLY)
+    ========================================================== -->
+   <section id="sec-locks" aria-labelledby="h-locks">
+    <div class="section-head">
+     <span class="mono-label">04 · Deletion &amp; Mutation Safeguards</span>
+     <h2 class="section-title" id="h-locks">Resource locks override every RBAC role — <strong>including Owner</strong></h2>
+    </div>
+    <p class="prose-body">Locks protect Subscriptions, Resource Groups, and Resources from accidental administrative changes. Like RBAC and Policy, locks inherit downward; when multiple locks apply, the <strong>most restrictive lock wins</strong> (<code class="inline-code">ReadOnly</code> overrides <code class="inline-code">CanNotDelete</code>). Creating or deleting a lock requires <code class="inline-code">Microsoft.Authorization/locks/*</code> permission (held by <strong>Owner</strong> and <strong>User Access Administrator</strong>, not Contributor).</p>
+    <div class="locks-grid">
+     <div class="sim-controls">
+      <span class="mono-label">Lock Conflict Simulator</span>
+      <div class="field-group">
+       <span class="field-label">1. Effective Lock Level</span>
+       <div class="btn-row" role="group" aria-label="Select lock level">
+        <button type="button" class="btn btn-ghost btn-sm" id="lock-btn-none" onclick="setLockSim('none')">No Lock</button> <button type="button" class="btn btn-ghost btn-sm is-active" id="lock-btn-delete" onclick="setLockSim('CanNotDelete')">CanNotDelete</button> <button type="button" class="btn btn-ghost btn-sm" id="lock-btn-readonly" onclick="setLockSim('ReadOnly')">ReadOnly</button>
+       </div>
+      </div>
+      <div class="field-group">
+       <label class="field-label" for="lock-sim-role">2. Caller's RBAC Role</label> <select class="carbon-select" id="lock-sim-role" onchange="updateLockMatrix()"> <option value="Owner" selected>Owner (has Microsoft.Authorization/locks/*)</option> <option value="Contributor">Contributor (no lock management rights)</option> <option value="Reader">Reader (GET actions only)</option> </select>
+      </div>
+      <div class="field-group">
+       <label class="field-label" for="lock-sim-scope">3. Lock Inheritance Origin</label> <select class="carbon-select" id="lock-sim-scope" onchange="updateLockMatrix()"> <option value="rg" selected>Inherited from parent Resource Group</option> <option value="direct">Applied directly on this Resource</option> </select>
+      </div>
+      <div class="callout callout-warning" id="lock-caveat-box">
+       <p class="callout-title" id="lock-caveat-title">CanNotDelete Operational Behavior</p>
+       <p class="callout-text" id="lock-caveat-text"></p>
+      </div>
+     </div>
+     <div class="layer" aria-live="polite">
+      <span class="mono-label">Live Operation Outcomes</span>
+      <div class="lock-matrix-list" id="lock-matrix-list" style="margin-top: var(--space-sm);"></div>
+     </div>
+    </div>
+    <div class="lock-compare-pair">
+     <div class="lock-spec-card">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+       <h3 class="subhead" style="margin: 0;">CanNotDelete Lock</h3>
+       <span class="tag tag-amber">Blocks DELETE Only</span>
+      </div>
+      <ul class="spec-ul">
+       <li><strong>Permits:</strong> Reading (<code class="inline-code">GET</code>) and modifying (<code class="inline-code">PUT</code>/<code class="inline-code">PATCH</code>) configurations, scaling VMs, updating tags, and listing storage keys.</li>
+       <li><strong>Blocks:</strong> All <code class="inline-code">DELETE</code> operations on the locked scope and any inherited child resources.</li>
+       <li><strong>Best for:</strong> Production VNets, ExpressRoute circuits, core Resource Groups, and Recovery Services Vaults that still need routine updates.</li>
+      </ul>
+     </div>
+     <div class="lock-spec-card is-readonly">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+       <h3 class="subhead" style="margin: 0;">ReadOnly Lock</h3>
+       <span class="tag tag-red">Blocks PUT / PATCH / POST / DELETE</span>
+      </div>
+      <ul class="spec-ul">
+       <li><strong>Permits:</strong> Only <code class="inline-code">GET</code> read operations. Acts as if every authorized user is downgraded to Reader on that scope.</li>
+       <li><strong>Blocks:</strong> Deleting, modifying tags, resizing VMs, <strong>and <code class="inline-code">POST</code> control-plane calls</strong> such as listing Storage Account keys (<code class="inline-code">listKeys</code>) or restarting App Services.</li>
+       <li><strong>Exam Caveat:</strong> Applying <code class="inline-code">ReadOnly</code> at a Resource Group level can break Azure Backup or portal operations that rely on <code class="inline-code">POST</code> management calls.</li>
+      </ul>
+     </div>
+    </div>
+   </section>
+   <!-- =========================================================
+         SECTION 5: EXPANDABLE CLI & POWERSHELL COMMAND REFERENCE
+    ========================================================== -->
+   <section id="sec-commands" aria-labelledby="h-commands">
+    <div class="section-head">
+     <span class="mono-label">05 · Operational Automation (Episode 7)</span>
+     <h2 class="section-title" id="h-commands">Administer governance scopes with <strong>Azure CLI and PowerShell</strong></h2>
+    </div>
+    <p class="prose-body">Both the cross-platform <strong>Azure CLI (<code class="inline-code">az</code>)</strong> and the object-oriented <strong>Azure PowerShell (<code class="inline-code">Az</code>)</strong> module target the same Azure Resource Manager API. Expand any governance domain below to inspect production-ready commands and copy them directly.</p>
+    <div class="cmd-toolbar">
+     <div class="btn-row" role="group" aria-label="Select command language view">
+      <button type="button" class="btn btn-ghost btn-sm is-active" id="lang-btn-both" onclick="setCommandLang('both')">Side-by-Side</button> <button type="button" class="btn btn-ghost btn-sm" id="lang-btn-cli" onclick="setCommandLang('cli')">Azure CLI Only</button> <button type="button" class="btn btn-ghost btn-sm" id="lang-btn-ps" onclick="setCommandLang('ps')">PowerShell Only</button>
+     </div>
+     <div class="btn-row">
+      <button type="button" class="btn btn-secondary btn-sm" onclick="toggleAllCommandGroups(true)">Expand All</button> <button type="button" class="btn btn-ghost btn-sm" onclick="toggleAllCommandGroups(false)">Collapse All</button>
+     </div>
+    </div>
+    <div class="accordion-stack" id="cmd-accordion">
+     <!-- Group 1: Management Groups -->
+     <div class="cmd-group">
+      <button type="button" class="cmd-trigger" aria-expanded="true" aria-controls="cmd-panel-0" onclick="toggleCommandGroup(0)"> <span class="cmd-trigger-left"> <span class="cmd-trigger-title">1. Management Groups &amp; Subscription Hierarchy</span> <span class="cmd-trigger-sub">Create a Management Group, move a Subscription under it, and inspect hierarchy</span> </span> <span class="cmd-chevron" id="cmd-chev-0">−</span> </button>
+      <div class="cmd-body" id="cmd-panel-0">
+       <div class="code-card" data-lang="cli">
+        <div class="code-card-head">
+         <span class="code-lang-label">Azure CLI (az)</span> <button type="button" class="copy-btn" onclick="copyCodeBlock(this)">Copy</button>
+        </div>
+        <pre class="code-pre"><span class="code-comment"># Create a Management Group under Tenant Root</span>
+az account management-group create \
+  --name "mg-prod" \
+  --display-name "Production Workloads"
+
+<span class="code-comment"># Move a subscription into the Management Group</span>
+az account management-group subscription add \
+  --name "mg-prod" \
+  --subscription "00000000-0000-0000-0000-000000000001"
+
+<span class="code-comment"># Inspect Management Group hierarchy and children</span>
+az account management-group show \
+  --name "mg-prod" --expand --recurse</pre>
+       </div>
+       <div class="code-card" data-lang="ps">
+        <div class="code-card-head">
+         <span class="code-lang-label">Azure PowerShell (Az)</span> <button type="button" class="copy-btn" onclick="copyCodeBlock(this)">Copy</button>
+        </div>
+        <pre class="code-pre"><span class="code-comment"># Create a Management Group under Tenant Root</span>
+New-AzManagementGroup `
+  -GroupName "mg-prod" `
+  -DisplayName "Production Workloads"
+
+<span class="code-comment"># Move a subscription into the Management Group</span>
+New-AzManagementGroupSubscription `
+  -GroupId "mg-prod" `
+  -SubscriptionId "00000000-0000-0000-0000-000000000001"
+
+<span class="code-comment"># Inspect Management Group hierarchy and children</span>
+Get-AzManagementGroup -GroupId "mg-prod" -Expand -Recurse</pre>
+       </div>
+      </div>
+     </div>
+     <!-- Group 2: Azure RBAC -->
+     <div class="cmd-group">
+      <button type="button" class="cmd-trigger" aria-expanded="false" aria-controls="cmd-panel-1" onclick="toggleCommandGroup(1)"> <span class="cmd-trigger-left"> <span class="cmd-trigger-title">2. Azure RBAC Role Assignments &amp; Custom Roles</span> <span class="cmd-trigger-sub">Assign built-in roles at RG/Sub scope, audit assignments, and deploy custom JSON roles</span> </span> <span class="cmd-chevron" id="cmd-chev-1">+</span> </button>
+      <div class="cmd-body" id="cmd-panel-1" hidden>
+       <div class="code-card" data-lang="cli">
+        <div class="code-card-head">
+         <span class="code-lang-label">Azure CLI (az)</span> <button type="button" class="copy-btn" onclick="copyCodeBlock(this)">Copy</button>
+        </div>
+        <pre class="code-pre"><span class="code-comment"># Assign Contributor role at Resource Group scope</span>
+az role assignment create \
+  --assignee "devops-team@contoso.com" \
+  --role "Contributor" \
+  --scope "/subscriptions/&lt;sub-id&gt;/resourceGroups/RG-Workloads"
+
+<span class="code-comment"># List effective role assignments including inherited ones</span>
+az role assignment list \
+  --resource-group "RG-Workloads" \
+  --include-inherited --output table
+
+<span class="code-comment"># Create a custom RBAC role from JSON definition</span>
+az role definition create --role-definition @custom-vm-op.json</pre>
+       </div>
+       <div class="code-card" data-lang="ps">
+        <div class="code-card-head">
+         <span class="code-lang-label">Azure PowerShell (Az)</span> <button type="button" class="copy-btn" onclick="copyCodeBlock(this)">Copy</button>
+        </div>
+        <pre class="code-pre"><span class="code-comment"># Assign Contributor role at Resource Group scope</span>
+New-AzRoleAssignment `
+  -SignInName "devops-team@contoso.com" `
+  -RoleDefinitionName "Contributor" `
+  -ResourceGroupName "RG-Workloads"
+
+<span class="code-comment"># List effective role assignments at Resource Group scope</span>
+Get-AzRoleAssignment -ResourceGroupName "RG-Workloads"
+
+<span class="code-comment"># Create a custom RBAC role from JSON definition</span>
+New-AzRoleDefinition -InputFile "custom-vm-op.json"</pre>
+       </div>
+      </div>
+     </div>
+     <!-- Group 3: Azure Policy -->
+     <div class="cmd-group">
+      <button type="button" class="cmd-trigger" aria-expanded="false" aria-controls="cmd-panel-2" onclick="toggleCommandGroup(2)"> <span class="cmd-trigger-left"> <span class="cmd-trigger-title">3. Azure Policy Assignments, Initiatives &amp; Exemptions</span> <span class="cmd-trigger-sub">Assign built-in policies, bundle initiatives, exempt child scopes, and trigger remediation</span> </span> <span class="cmd-chevron" id="cmd-chev-2">+</span> </button>
+      <div class="cmd-body" id="cmd-panel-2" hidden>
+       <div class="code-card" data-lang="cli">
+        <div class="code-card-head">
+         <span class="code-lang-label">Azure CLI (az)</span> <button type="button" class="copy-btn" onclick="copyCodeBlock(this)">Copy</button>
+        </div>
+        <pre class="code-pre"><span class="code-comment"># Assign built-in 'Require a tag on resources' policy at Sub scope</span>
+az policy assignment create \
+  --name "require-costcenter" \
+  --display-name "Require CostCenter Tag" \
+  --scope "/subscriptions/&lt;sub-id&gt;" \
+  --policy "871b6d14-10aa-478d-b590-94f262ecfa99" \
+  --params '{"tagName": {"value": "CostCenter"}}'
+
+<span class="code-comment"># Create an exemption on a sandbox Resource Group</span>
+az policy exemption create \
+  --name "exempt-rg-experiments" \
+  --policy-assignment "require-costcenter" \
+  --exemption-category "Waiver" \
+  --resource-group "RG-Experiments"
+
+<span class="code-comment"># Trigger a remediation task for Modify/DINE policies</span>
+az policy remediation create \
+  --name "remediate-tags" \
+  --policy-assignment "inherit-costcenter"</pre>
+       </div>
+       <div class="code-card" data-lang="ps">
+        <div class="code-card-head">
+         <span class="code-lang-label">Azure PowerShell (Az)</span> <button type="button" class="copy-btn" onclick="copyCodeBlock(this)">Copy</button>
+        </div>
+        <pre class="code-pre"><span class="code-comment"># Look up built-in policy and assign at Subscription scope</span>
+$policy = Get-AzPolicyDefinition |
+  Where-Object { $_.Properties.DisplayName -eq "Require a tag on resources" }
+
+New-AzPolicyAssignment `
+  -Name "require-costcenter" `
+  -Scope "/subscriptions/&lt;sub-id&gt;" `
+  -PolicyDefinition $policy `
+  -PolicyParameterObject @{ tagName = "CostCenter" }
+
+<span class="code-comment"># Create a Waiver exemption on a sandbox Resource Group</span>
+$assign = Get-AzPolicyAssignment -Name "require-costcenter"
+New-AzPolicyExemption `
+  -Name "exempt-rg-experiments" `
+  -PolicyAssignment $assign `
+  -ExemptionCategory "Waiver" `
+  -Scope "/subscriptions/&lt;sub-id&gt;/resourceGroups/RG-Experiments"
+
+<span class="code-comment"># Start remediation for Modify/DINE policy assignments</span>
+Start-AzPolicyRemediation -Name "remediate-tags" -PolicyAssignmentName "inherit-costcenter"</pre>
+       </div>
+      </div>
+     </div>
+     <!-- Group 4: Resource Locks -->
+     <div class="cmd-group">
+      <button type="button" class="cmd-trigger" aria-expanded="false" aria-controls="cmd-panel-3" onclick="toggleCommandGroup(3)"> <span class="cmd-trigger-left"> <span class="cmd-trigger-title">4. Resource Locks (CanNotDelete &amp; ReadOnly)</span> <span class="cmd-trigger-sub">Apply protective locks, audit inherited locks, and remove locks prior to planned deletes</span> </span> <span class="cmd-chevron" id="cmd-chev-3">+</span> </button>
+      <div class="cmd-body" id="cmd-panel-3" hidden>
+       <div class="code-card" data-lang="cli">
+        <div class="code-card-head">
+         <span class="code-lang-label">Azure CLI (az)</span> <button type="button" class="copy-btn" onclick="copyCodeBlock(this)">Copy</button>
+        </div>
+        <pre class="code-pre"><span class="code-comment"># Apply a CanNotDelete lock to a production Resource Group</span>
+az lock create \
+  --name "lock-prod-network" \
+  --lock-type "CanNotDelete" \
+  --resource-group "RG-Network" \
+  --notes "Protects hub VNet from accidental deletion"
+
+<span class="code-comment"># List all locks across a Resource Group</span>
+az lock list --resource-group "RG-Network" --output table
+
+<span class="code-comment"># Remove a lock (requires Owner or User Access Admin)</span>
+az lock delete \
+  --name "lock-prod-network" \
+  --resource-group "RG-Network"</pre>
+       </div>
+       <div class="code-card" data-lang="ps">
+        <div class="code-card-head">
+         <span class="code-lang-label">Azure PowerShell (Az)</span> <button type="button" class="copy-btn" onclick="copyCodeBlock(this)">Copy</button>
+        </div>
+        <pre class="code-pre"><span class="code-comment"># Apply a CanNotDelete lock to a production Resource Group</span>
+New-AzResourceLock `
+  -LockName "lock-prod-network" `
+  -LockLevel "CanNotDelete" `
+  -ResourceGroupName "RG-Network" `
+  -LockNotes "Protects hub VNet from accidental deletion" -Force
+
+<span class="code-comment"># List all locks in the Resource Group</span>
+Get-AzResourceLock -ResourceGroupName "RG-Network"
+
+<span class="code-comment"># Remove a lock (requires Owner or User Access Admin)</span>
+Remove-AzResourceLock `
+  -LockName "lock-prod-network" `
+  -ResourceGroupName "RG-Network" -Force</pre>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <footer class="artifact-footer">
+    <span class="mono-label">Source &amp; Curriculum Alignment</span>
+    <p class="callout-text">Synthesized from Microsoft Learn <em>Course AZ-104T00-A: Microsoft Azure Administrator</em> (Learning Path: AZ-104 Manage identities and governance in Azure) and the Microsoft Learn <em>AZ-104: Azure Administrator</em> video series (Episodes 1–7 covering Microsoft Entra ID, core architectural components, Azure Policy initiatives, Azure RBAC, and Portal/PowerShell/CLI tooling).</p>
+   </footer>
+  </main>
+  <script>
+    /* ============================================================
+       DATA MODELS (Using backtick template literals)
+    ============================================================ */
+    const hierarchyNodes = [
+      {
+        id: `mg-root`,
+        tier: `L0 · Root MG`,
+        name: `Tenant Root Group`,
+        parentId: null,
+        scopePath: `/providers/Microsoft.Management/managementGroups/tenant-root`,
+        desc: `Single top-level management group created automatically for the Microsoft Entra tenant. Any RBAC or Policy applied here cascades to every subscription in the organization.`,
+        allowLock: false
+      },
+      {
+        id: `mg-prod`,
+        tier: `L1 · Management Group`,
+        name: `Production MG`,
+        parentId: `mg-root`,
+        scopePath: `/providers/Microsoft.Management/managementGroups/mg-prod`,
+        desc: `Groups production subscriptions for uniform compliance baselines, strict region restrictions, and platform security oversight.`,
+        allowLock: false
+      },
+      {
+        id: `sub-prod-core`,
+        tier: `L2 · Subscription`,
+        name: `Prod-Core Subscription`,
+        parentId: `mg-prod`,
+        scopePath: `/subscriptions/8a1f2c00-prod-core`,
+        desc: `Billing, quota, and tenant-linked boundary hosting core hub networking and tier-1 workloads.`,
+        allowLock: true
+      },
+      {
+        id: `rg-network`,
+        tier: `L3 · Resource Group`,
+        name: `RG-Network`,
+        parentId: `sub-prod-core`,
+        scopePath: `/subscriptions/8a1f2c00-prod-core/resourceGroups/RG-Network`,
+        desc: `Lifecycle container holding shared hub networking infrastructure. Cannot be nested inside another Resource Group.`,
+        allowLock: true
+      },
+      {
+        id: `res-vnet`,
+        tier: `L4 · Resource`,
+        name: `vnet-hub-eastus`,
+        parentId: `rg-network`,
+        scopePath: `/subscriptions/8a1f2c00-prod-core/resourceGroups/RG-Network/providers/Microsoft.Network/virtualNetworks/vnet-hub-eastus`,
+        desc: `Hub Virtual Network resource. Inherits RBAC, Policies, and Locks from RG-Network, Prod-Core Sub, Production MG, and Tenant Root Group.`,
+        allowLock: true
+      },
+      {
+        id: `rg-workloads`,
+        tier: `L3 · Resource Group`,
+        name: `RG-Workloads`,
+        parentId: `sub-prod-core`,
+        scopePath: `/subscriptions/8a1f2c00-prod-core/resourceGroups/RG-Workloads`,
+        desc: `Lifecycle container for application compute workloads. Ideal boundary for delegating app-team Contributor access.`,
+        allowLock: true
+      },
+      {
+        id: `res-vm`,
+        tier: `L4 · Resource`,
+        name: `vm-app-01`,
+        parentId: `rg-workloads`,
+        scopePath: `/subscriptions/8a1f2c00-prod-core/resourceGroups/RG-Workloads/providers/Microsoft.Compute/virtualMachines/vm-app-01`,
+        desc: `Production Virtual Machine. Evaluated against every inherited Policy and protected by any inherited Subscription or RG lock.`,
+        allowLock: true
+      },
+      {
+        id: `sub-prod-data`,
+        tier: `L2 · Subscription`,
+        name: `Prod-Data Subscription`,
+        parentId: `mg-prod`,
+        scopePath: `/subscriptions/9b4e7d11-prod-data`,
+        desc: `Dedicated subscription isolating regulated data stores and analytics storage accounts.`,
+        allowLock: true
+      },
+      {
+        id: `rg-storage`,
+        tier: `L3 · Resource Group`,
+        name: `RG-Storage`,
+        parentId: `sub-prod-data`,
+        scopePath: `/subscriptions/9b4e7d11-prod-data/resourceGroups/RG-Storage`,
+        desc: `Container for enterprise blob and file storage accounts.`,
+        allowLock: true
+      },
+      {
+        id: `res-storage`,
+        tier: `L4 · Resource`,
+        name: `stproddata01`,
+        parentId: `rg-storage`,
+        scopePath: `/subscriptions/9b4e7d11-prod-data/resourceGroups/RG-Storage/providers/Microsoft.Storage/storageAccounts/stproddata01`,
+        desc: `Storage Account resource. Note: applying a ReadOnly lock here blocks POST listKeys operations!`,
+        allowLock: true
+      },
+      {
+        id: `mg-sandbox`,
+        tier: `L1 · Management Group`,
+        name: `Sandbox MG`,
+        parentId: `mg-root`,
+        scopePath: `/providers/Microsoft.Management/managementGroups/mg-sandbox`,
+        desc: `Non-production management group isolated from production workloads, often granted targeted policy exemptions.`,
+        allowLock: false
+      },
+      {
+        id: `sub-dev`,
+        tier: `L2 · Subscription`,
+        name: `Dev-Test Subscription`,
+        parentId: `mg-sandbox`,
+        scopePath: `/subscriptions/4c2d9a55-dev-test`,
+        desc: `Developer experimentation subscription under Sandbox MG.`,
+        allowLock: true
+      },
+      {
+        id: `rg-exp`,
+        tier: `L3 · Resource Group`,
+        name: `RG-Experiments`,
+        parentId: `sub-dev`,
+        scopePath: `/subscriptions/4c2d9a55-dev-test/resourceGroups/RG-Experiments`,
+        desc: `Sandbox Resource Group for proof-of-concept deployments.`,
+        allowLock: true
+      }
+    ];
+
+    const presets = {
+      baseline: {
+        selected: `res-vm`,
+        rbac: {
+          "mg-root": [`Reader (Security Team)`],
+          "rg-workloads": [`Contributor (App DevOps)`]
+        },
+        policies: {
+          "mg-root": [`CIS Azure Initiative (Audit)`],
+          "mg-prod": [`Allowed Locations: East US only`]
+        },
+        exemptions: {},
+        locks: {
+          "rg-network": `CanNotDelete`,
+          "res-storage": `CanNotDelete`
+        }
+      },
+      leastpriv: {
+        selected: `rg-workloads`,
+        rbac: {
+          "mg-root": [`Reader (Security Team)`],
+          "mg-prod": [`User Access Administrator (IAM Ops)`],
+          "rg-workloads": [`Virtual Machine Contributor (Compute Ops)`]
+        },
+        policies: {
+          "mg-prod": [`Require Tag: CostCenter`]
+        },
+        exemptions: {},
+        locks: {
+          "sub-prod-core": `CanNotDelete`
+        }
+      },
+      exemption: {
+        selected: `rg-exp`,
+        rbac: {
+          "mg-root": [`Reader (Security Team)`],
+          "sub-dev": [`Contributor (App DevOps)`]
+        },
+        policies: {
+          "mg-root": [`Require Tag: CostCenter`, `Allowed Locations: East US only`]
+        },
+        exemptions: {
+          "mg-sandbox": [`Require Tag: CostCenter`]
+        },
+        locks: {}
+      }
+    };
+
+    let currentPresetKey = `baseline`;
+    let activeNodeId = `res-vm`;
+    let stateRbac = {};
+    let statePolicies = {};
+    let stateExemptions = {};
+    let stateLocks = {};
+
+    const roleScenarios = [
+      {
+        plane: `Microsoft Entra ID`,
+        title: `Reset MFA methods and create new employee accounts`,
+        role: `User Administrator`,
+        scope: `Microsoft Entra Tenant (or an Administrative Unit)`,
+        reason: `User objects, passwords, and MFA authentication methods live in the Microsoft Entra directory plane, managed via Microsoft Graph.`,
+        trap: `Assigning Azure RBAC Owner on a Subscription grants zero ability to create Entra users or reset passwords.`
+      },
+      {
+        plane: `Azure RBAC`,
+        title: `Deploy and resize VMs inside RG-Workloads only`,
+        role: `Virtual Machine Contributor`,
+        scope: `Resource Group: RG-Workloads`,
+        reason: `Virtual Machine Contributor grants compute management actions without allowing the user to alter virtual networks, storage accounts outside compute needs, or grant RBAC access.`,
+        trap: `Avoid granting Subscription-level Contributor when the team only needs to manage VMs in one Resource Group.`
+      },
+      {
+        plane: `Azure RBAC`,
+        title: `Delegate RBAC permissions without modifying or deleting resources`,
+        role: `User Access Administrator`,
+        scope: `Management Group, Subscription, or Resource Group`,
+        reason: `User Access Administrator grants Microsoft.Authorization/roleAssignments/* and lock management without granting write access to VMs, networks, or storage.`,
+        trap: `Contributor can manage all resources, yet CANNOT assign RBAC roles or create Resource Locks—only Owner and User Access Administrator can.`
+      },
+      {
+        plane: `Cross-Plane Elevation Bridge`,
+        title: `Recover an orphaned subscription that has no active RBAC Owner`,
+        role: `Global Administrator -> User Access Administrator`,
+        scope: `Tenant Root Group (/)`,
+        reason: `Enabling "Access management for Azure resources" in Entra ID elevates a Global Administrator into the Azure RBAC User Access Administrator role at Root scope so they can assign an Owner.`,
+        trap: `Always disable the elevation toggle once recovery is complete to uphold least privilege.`
+      },
+      {
+        plane: `Azure RBAC (Data Plane)`,
+        title: `Read and write blob files inside a Storage Account`,
+        role: `Storage Blob Data Contributor`,
+        scope: `Storage Account or Blob Container`,
+        reason: `Azure Storage separates control-plane management (Contributor) from data-plane access (Storage Blob Data Contributor) when authenticating with Entra ID credentials.`,
+        trap: `Holding Subscription Owner or Contributor alone does NOT grant Entra-authenticated read/write access to blob data!`
+      },
+      {
+        plane: `Microsoft Entra ID`,
+        title: `Manage dynamic security groups for the Sales department`,
+        role: `Groups Administrator`,
+        scope: `Microsoft Entra Tenant (or Sales Administrative Unit)`,
+        reason: `Security groups and dynamic membership rules are directory entities inside Microsoft Entra ID, governed by Groups Administrator without needing Global Admin.`,
+        trap: `Using Global Administrator for routine group administration violates least privilege.`
+      }
+    ];
+
+    let activeLockLevel = `CanNotDelete`;
+
+    /* ============================================================
+       SECTION 1: HIERARCHY FUNCTIONS
+    ============================================================ */
+    function deepCloneMap(obj) {
+      const out = {};
+      Object.keys(obj).forEach(function(k) {
+        out[k] = Array.isArray(obj[k]) ? obj[k].slice() : obj[k];
+      });
+      return out;
+    }
+
+    function applyHierarchyPreset(key) {
+      const p = presets[key];
+      if (!p) return;
+      currentPresetKey = key;
+      activeNodeId = p.selected;
+      stateRbac = deepCloneMap(p.rbac);
+      statePolicies = deepCloneMap(p.policies);
+      stateExemptions = deepCloneMap(p.exemptions);
+      stateLocks = deepCloneMap(p.locks);
+
+      [`baseline`, `leastpriv`, `exemption`].forEach(function(k) {
+        const btn = document.getElementById(`preset-` + k);
+        if (btn) {
+          if (k === key) btn.classList.add(`is-active`);
+          else btn.classList.remove(`is-active`);
+        }
+      });
+
+      renderHierarchy();
+    }
+
+    function resetHierarchyPreset() {
+      applyHierarchyPreset(currentPresetKey);
+    }
+
+    function getNodeById(id) {
+      for (let i = 0; i < hierarchyNodes.length; i++) {
+        if (hierarchyNodes[i].id === id) return hierarchyNodes[i];
+      }
+      return null;
+    }
+
+    function getAncestorChain(nodeId) {
+      const chain = [];
+      let curr = getNodeById(nodeId);
+      while (curr) {
+        chain.unshift(curr);
+        curr = curr.parentId ? getNodeById(curr.parentId) : null;
+      }
+      return chain;
+    }
+
+    function computeEffectiveGovernance(nodeId) {
+      const chain = getAncestorChain(nodeId);
+      const rbac = [];
+      const policies = [];
+      const exemptedNames = {};
+      const locks = [];
+
+      chain.forEach(function(anc) {
+        const isDirect = anc.id === nodeId;
+        const rList = stateRbac[anc.id] || [];
+        rList.forEach(function(role) {
+          rbac.push({
+            label: role,
+            sourceId: anc.id,
+            sourceName: anc.name,
+            direct: isDirect
+          });
+        });
+
+        const exList = stateExemptions[anc.id] || [];
+        exList.forEach(function(exName) {
+          exemptedNames[exName] = anc.name;
+        });
+
+        const pList = statePolicies[anc.id] || [];
+        pList.forEach(function(pol) {
+          policies.push({
+            label: pol,
+            sourceId: anc.id,
+            sourceName: anc.name,
+            direct: isDirect,
+            exemptedBy: null
+          });
+        });
+
+        if (stateLocks[anc.id]) {
+          locks.push({
+            level: stateLocks[anc.id],
+            sourceId: anc.id,
+            sourceName: anc.name,
+            direct: isDirect
+          });
+        }
+      });
+
+      policies.forEach(function(p) {
+        if (exemptedNames[p.label]) {
+          p.exemptedBy = exemptedNames[p.label];
+        }
+      });
+
+      return { rbac: rbac, policies: policies, locks: locks };
+    }
+
+    function buildTreeNodeHtml(node, selectedPathIds) {
+      const children = hierarchyNodes.filter(function(n) { return n.parentId === node.id; });
+      const eff = computeEffectiveGovernance(node.id);
+      const isSelected = node.id === activeNodeId;
+      const isInPath = selectedPathIds.indexOf(node.id) !== -1;
+
+      const directRbacCount = (stateRbac[node.id] || []).length;
+      const directPolicyCount = (statePolicies[node.id] || []).length;
+      const directExemptCount = (stateExemptions[node.id] || []).length;
+      const directLock = stateLocks[node.id] || null;
+
+      let badgesHtml = ``;
+      if (directRbacCount > 0) {
+        badgesHtml += `<span class="tag tag-blue">+` + directRbacCount + ` RBAC</span>`;
+      } else if (eff.rbac.length > 0) {
+        badgesHtml += `<span class="tag tag-neutral">` + eff.rbac.length + ` Inherited RBAC</span>`;
+      }
+
+      if (directPolicyCount > 0) {
+        badgesHtml += `<span class="tag tag-purple">+` + directPolicyCount + ` Policy</span>`;
+      }
+      if (directExemptCount > 0) {
+        badgesHtml += `<span class="tag tag-amber">Exempt</span>`;
+      }
+
+      const hasReadOnly = eff.locks.some(function(l) { return l.level === `ReadOnly`; });
+      const hasDelete = eff.locks.some(function(l) { return l.level === `CanNotDelete`; });
+      if (directLock) {
+        badgesHtml += `<span class="tag tag-red">Lock: ` + directLock + `</span>`;
+      } else if (hasReadOnly) {
+        badgesHtml += `<span class="tag tag-red">Inherited ReadOnly</span>`;
+      } else if (hasDelete) {
+        badgesHtml += `<span class="tag tag-amber">Inherited CanNotDelete</span>`;
+      }
+
+      let btnClass = `tree-node-btn`;
+      if (isInPath) btnClass += ` is-in-path`;
+      if (isSelected) btnClass += ` is-selected`;
+
+      let html = `<div class="tree-node-wrap">`;
+      html += `<button type="button" class="` + btnClass + `" onclick="selectHierarchyNode('` + node.id + `')">`;
+      html += `<span class="node-identity">`;
+      html += `<span class="node-tier">` + node.tier + `</span>`;
+      html += `<span class="node-name">` + node.name + `</span>`;
+      html += `</span>`;
+      html += `<span class="node-badges">` + badgesHtml + `</span>`;
+      html += `</button>`;
+
+      if (children.length > 0) {
+        const branchClass = isInPath ? `tree-children is-ancestor-branch` : `tree-children`;
+        html += `<div class="` + branchClass + `">`;
+        children.forEach(function(ch) {
+          html += buildTreeNodeHtml(ch, selectedPathIds);
+        });
+        html += `</div>`;
+      }
+      html += `</div>`;
+      return html;
+    }
+
+    function renderHierarchy() {
+      const rootContainer = document.getElementById(`hierarchy-tree-root`);
+      if (!rootContainer) return;
+
+      const rootNode = getNodeById(`mg-root`);
+      const pathNodes = getAncestorChain(activeNodeId);
+      const selectedPathIds = pathNodes.map(function(n) { return n.id; });
+
+      if (rootNode) {
+        rootContainer.innerHTML = buildTreeNodeHtml(rootNode, selectedPathIds);
+      }
+
+      renderInspector();
+    }
+
+    function renderInspector() {
+      const node = getNodeById(activeNodeId);
+      if (!node) return;
+      const eff = computeEffectiveGovernance(activeNodeId);
+
+      const tierEl = document.getElementById(`insp-tier-label`);
+      const nameEl = document.getElementById(`insp-node-name`);
+      const pathEl = document.getElementById(`insp-scope-path`);
+      const descEl = document.getElementById(`insp-node-desc`);
+      const rbacEl = document.getElementById(`insp-rbac-list`);
+      const polEl = document.getElementById(`insp-policy-list`);
+      const lockEl = document.getElementById(`insp-lock-list`);
+      const lockSel = document.getElementById(`sel-assign-lock`);
+      const lockNote = document.getElementById(`insp-lock-note`);
+
+      if (tierEl) tierEl.textContent = node.tier + ` · Inspector`;
+      if (nameEl) nameEl.textContent = node.name;
+      if (pathEl) pathEl.textContent = node.scopePath;
+      if (descEl) descEl.textContent = node.desc;
+
+      if (rbacEl) {
+        if (eff.rbac.length === 0) {
+          rbacEl.innerHTML = `<li class="effective-item"><span class="effective-meta">No RBAC assignments at or above this scope.</span></li>`;
+        } else {
+          rbacEl.innerHTML = eff.rbac.map(function(item, idx) {
+            const badge = item.direct
+              ? `<span class="tag tag-blue">Assigned Here</span>`
+              : `<span class="tag tag-neutral">From ` + item.sourceName + `</span>`;
+            const removeBtn = item.direct
+              ? `<button type="button" class="btn btn-ghost btn-compact" onclick="removeRbacAtSelected('` + item.label + `')">Remove</button>`
+              : ``;
+            return `<li class="effective-item"><div><strong>` + item.label + `</strong><div class="effective-meta">` + (item.direct ? `Direct assignment` : `Inherited downward`) + `</div></div><div class="item-actions">` + badge + removeBtn + `</div></li>`;
+          }).join(``);
+        }
+      }
+
+      if (polEl) {
+        if (eff.policies.length === 0) {
+          polEl.innerHTML = `<li class="effective-item"><span class="effective-meta">No Azure Policies assigned at or above this scope.</span></li>`;
+        } else {
+          polEl.innerHTML = eff.policies.map(function(item) {
+            let statusTag = ``;
+            if (item.exemptedBy) {
+              statusTag = `<span class="tag tag-amber">Exempted at ` + item.exemptedBy + `</span>`;
+            } else if (item.direct) {
+              statusTag = `<span class="tag tag-purple">Enforced Here</span>`;
+            } else {
+              statusTag = `<span class="tag tag-neutral">From ` + item.sourceName + `</span>`;
+            }
+            const removeBtn = item.direct
+              ? `<button type="button" class="btn btn-ghost btn-compact" onclick="removePolicyAtSelected('` + item.label + `')">Remove</button>`
+              : ``;
+            return `<li class="effective-item"><div><strong>` + item.label + `</strong><div class="effective-meta">` + (item.exemptedBy ? `Policy waived for this branch` : (item.direct ? `Direct assignment` : `Inherited downward`)) + `</div></div><div class="item-actions">` + statusTag + removeBtn + `</div></li>`;
+          }).join(``);
+        }
+      }
+
+      if (lockEl) {
+        if (eff.locks.length === 0) {
+          lockEl.innerHTML = `<li class="effective-item"><span class="effective-meta">No Resource Locks active on this scope.</span></li>`;
+        } else {
+          lockEl.innerHTML = eff.locks.map(function(item) {
+            const tagCls = item.level === `ReadOnly` ? `tag-red` : `tag-amber`;
+            const origin = item.direct ? `Direct lock` : `Inherited from ` + item.sourceName;
+            const removeBtn = item.direct
+              ? `<button type="button" class="btn btn-ghost btn-compact" onclick="removeLockAtSelected()">Unlock</button>`
+              : ``;
+            return `<li class="effective-item"><div><strong>` + item.level + `</strong><div class="effective-meta">` + origin + `</div></div><div class="item-actions"><span class="tag ` + tagCls + `">` + item.level + `</span>` + removeBtn + `</div></li>`;
+          }).join(``);
+        }
+      }
+
+      if (lockSel && lockNote) {
+        if (!node.allowLock) {
+          lockSel.disabled = true;
+          lockNote.textContent = `Note: Resource Locks apply only to Subscriptions, Resource Groups, and Resources (not Management Groups).`;
+        } else {
+          lockSel.disabled = false;
+          lockNote.textContent = `Locks applied here protect this scope and all child nodes below it.`;
+        }
+      }
+    }
+
+    function selectHierarchyNode(id) {
+      activeNodeId = id;
+      renderHierarchy();
+    }
+
+    function addRbacAtSelected() {
+      const sel = document.getElementById(`sel-assign-rbac`);
+      if (!sel) return;
+      const val = sel.value;
+      if (!stateRbac[activeNodeId]) stateRbac[activeNodeId] = [];
+      if (stateRbac[activeNodeId].indexOf(val) === -1) {
+        stateRbac[activeNodeId].push(val);
+      }
+      renderHierarchy();
+    }
+
+    function removeRbacAtSelected(roleName) {
+      if (!stateRbac[activeNodeId]) return;
+      stateRbac[activeNodeId] = stateRbac[activeNodeId].filter(function(r) { return r !== roleName; });
+      renderHierarchy();
+    }
+
+    function addPolicyAtSelected() {
+      const sel = document.getElementById(`sel-assign-policy`);
+      if (!sel) return;
+      const val = sel.value;
+      if (!statePolicies[activeNodeId]) statePolicies[activeNodeId] = [];
+      if (statePolicies[activeNodeId].indexOf(val) === -1) {
+        statePolicies[activeNodeId].push(val);
+      }
+      if (stateExemptions[activeNodeId]) {
+        stateExemptions[activeNodeId] = stateExemptions[activeNodeId].filter(function(e) { return e !== val; });
+      }
+      renderHierarchy();
+    }
+
+    function exemptPolicyAtSelected() {
+      const sel = document.getElementById(`sel-assign-policy`);
+      if (!sel) return;
+      const val = sel.value;
+      if (!stateExemptions[activeNodeId]) stateExemptions[activeNodeId] = [];
+      if (stateExemptions[activeNodeId].indexOf(val) === -1) {
+        stateExemptions[activeNodeId].push(val);
+      }
+      renderHierarchy();
+    }
+
+    function removePolicyAtSelected(polName) {
+      if (!statePolicies[activeNodeId]) return;
+      statePolicies[activeNodeId] = statePolicies[activeNodeId].filter(function(p) { return p !== polName; });
+      renderHierarchy();
+    }
+
+    function setLockAtSelected() {
+      const node = getNodeById(activeNodeId);
+      if (!node || !node.allowLock) return;
+      const sel = document.getElementById(`sel-assign-lock`);
+      if (!sel) return;
+      stateLocks[activeNodeId] = sel.value;
+      renderHierarchy();
+    }
+
+    function removeLockAtSelected() {
+      delete stateLocks[activeNodeId];
+      renderHierarchy();
+    }
+
+    /* ============================================================
+       SECTION 2: ENTRA ID VS RBAC FUNCTIONS
+    ============================================================ */
+    function filterEntraComparison(cat) {
+      [`all`, `scope`, `roles`, `bridge`].forEach(function(k) {
+        const tab = document.getElementById(`tab-comp-` + k);
+        if (tab) {
+          if (k === cat) tab.classList.add(`is-active`);
+          else tab.classList.remove(`is-active`);
+        }
+      });
+
+      const table = document.getElementById(`entra-rbac-table`);
+      if (!table) return;
+      const rows = table.querySelectorAll(`tbody tr`);
+      rows.forEach(function(row) {
+        const rowCat = row.getAttribute(`data-cat`);
+        if (cat === `all` || rowCat === cat) {
+          row.classList.remove(`is-hidden`);
+        } else {
+          row.classList.add(`is-hidden`);
+        }
+      });
+    }
+
+    function selectRoleScenario(index) {
+      const item = roleScenarios[index];
+      if (!item) return;
+
+      for (let i = 0; i < roleScenarios.length; i++) {
+        const btn = document.getElementById(`sc-btn-` + i);
+        if (btn) {
+          if (i === index) btn.classList.add(`is-active`);
+          else btn.classList.remove(`is-active`);
+        }
+      }
+
+      const planeEl = document.getElementById(`md-plane-label`);
+      const titleEl = document.getElementById(`md-title`);
+      const roleEl = document.getElementById(`md-role`);
+      const scopeEl = document.getElementById(`md-scope`);
+      const reasonEl = document.getElementById(`md-reason`);
+      const trapEl = document.getElementById(`md-trap`);
+
+      if (planeEl) planeEl.textContent = `Authorization Plane · ` + item.plane;
+      if (titleEl) titleEl.textContent = item.title;
+      if (roleEl) roleEl.textContent = item.role;
+      if (scopeEl) scopeEl.textContent = item.scope;
+      if (reasonEl) reasonEl.textContent = item.reason;
+      if (trapEl) trapEl.textContent = item.trap;
+    }
+
+    /* ============================================================
+       SECTION 3: AZURE POLICY VS RBAC SIMULATOR
+    ============================================================ */
+    function setPipeStep(num, state, verdictText, descText) {
+      const stepEl = document.getElementById(`pipe-step-` + num);
+      const vEl = document.getElementById(`pipe-v-` + num);
+      const dEl = document.getElementById(`pipe-d-` + num);
+      if (!stepEl || !vEl || !dEl) return;
+
+      stepEl.className = `pipe-step is-` + state;
+      vEl.className = `pipe-verdict ` + state;
+      vEl.textContent = verdictText;
+      dEl.textContent = descText;
+    }
+
+    function updatePolicySimulator() {
+      const rbacEl = document.getElementById(`sim-rbac`);
+      const polEl = document.getElementById(`sim-policy`);
+      const actEl = document.getElementById(`sim-action`);
+      const boxEl = document.getElementById(`sim-outcome-box`);
+      const titleEl = document.getElementById(`sim-outcome-title`);
+      const descEl = document.getElementById(`sim-outcome-desc`);
+
+      if (!rbacEl || !polEl || !actEl || !boxEl || !titleEl || !descEl) return;
+
+      const rbac = rbacEl.value;
+      const pol = polEl.value;
+      const act = actEl.value;
+
+      // Gate 2: RBAC check
+      let rbacPass = false;
+      let rbacDesc = ``;
+
+      if (act === `read-vm`) {
+        rbacPass = true;
+        rbacDesc = `All selected roles (including Reader) permit Microsoft.Compute/virtualMachines/read.`;
+      } else if (act === `update-tags`) {
+        if (rbac === `reader`) {
+          rbacPass = false;
+          rbacDesc = `Reader lacks Microsoft.Resources/tags/write permission.`;
+        } else {
+          rbacPass = true;
+          rbacDesc = `Caller holds write permission for resource tags (` + rbac + `).`;
+        }
+      } else {
+        // deploy-west or deploy-east-tagged
+        if (rbac === `contributor` || rbac === `owner`) {
+          rbacPass = true;
+          rbacDesc = rbac.toUpperCase() + ` permits Microsoft.Compute/virtualMachines/write.`;
+        } else {
+          rbacPass = false;
+          rbacDesc = rbac + ` lacks virtualMachines/write action on ARM.`;
+        }
+      }
+
+      if (!rbacPass) {
+        setPipeStep(2, `fail`, `DENIED (403)`, rbacDesc);
+        setPipeStep(3, `skip`, `NOT REACHED`, `Request stopped at RBAC authorization.`);
+        setPipeStep(4, `skip`, `NOT REACHED`, `Azure Policy is not evaluated when RBAC denies the caller.`);
+        boxEl.className = `sim-outcome-box is-fail`;
+        titleEl.textContent = `Blocked by Azure RBAC (HTTP 403 AuthorizationFailed)`;
+        descEl.textContent = `The caller lacks the required RBAC Actions to perform this operation. Azure Policy never needs to run because the user is not authorized.`;
+        return;
+      }
+
+      setPipeStep(2, `pass`, `PASS`, rbacDesc);
+      setPipeStep(3, `pass`, `PASS`, `No blocking resource lock on target scope.`);
+
+      // Gate 4: Policy check
+      if (act === `read-vm`) {
+        setPipeStep(4, `pass`, `PASS`, `GET read operations are not blocked by resource write policies.`);
+        boxEl.className = `sim-outcome-box is-pass`;
+        titleEl.textContent = `Allowed (HTTP 200 OK)`;
+        descEl.textContent = `Read operations pass RBAC and do not create or mutate resource state.`;
+        return;
+      }
+
+      if (pol === `none`) {
+        setPipeStep(4, `pass`, `PASS`, `No active policies restrict this operation.`);
+        boxEl.className = `sim-outcome-box is-pass`;
+        titleEl.textContent = `Deployment / Update Succeeded (HTTP 200 / 201)`;
+        descEl.textContent = `Caller is RBAC-authorized and no policy rules block the resource payload.`;
+      } else if (pol === `locations`) {
+        if (act === `deploy-west`) {
+          setPipeStep(4, `fail`, `DENY (403)`, `Location 'westus' violates Allowed Locations: East US only.`);
+          boxEl.className = `sim-outcome-box is-fail`;
+          titleEl.textContent = `Blocked by Azure Policy (RequestDisallowedByPolicy)`;
+          descEl.textContent = `Even as ` + rbac.toUpperCase() + `, Azure Policy rejects the deployment because West US is outside the allowed region list.`;
+        } else {
+          setPipeStep(4, `pass`, `PASS`, `Payload complies with Allowed Locations: East US.`);
+          boxEl.className = `sim-outcome-box is-pass`;
+          titleEl.textContent = `Deployment / Update Succeeded (Compliant)`;
+          descEl.textContent = `Both RBAC authorization and the Allowed Locations policy checks succeeded.`;
+        }
+      } else if (pol === `reqtag`) {
+        if (act === `deploy-west` || act === `update-tags`) {
+          setPipeStep(4, `fail`, `DENY (403)`, `Payload lacks required 'CostCenter' tag.`);
+          boxEl.className = `sim-outcome-box is-fail`;
+          titleEl.textContent = `Blocked by Azure Policy (Missing Required Tag)`;
+          descEl.textContent = `RBAC allowed the write, but the Require Tag policy rejected the ARM payload before provisioning.`;
+        } else {
+          setPipeStep(4, `pass`, `PASS`, `Resource includes 'CostCenter=ENG'.`);
+          boxEl.className = `sim-outcome-box is-pass`;
+          titleEl.textContent = `Deployment Succeeded (Compliant)`;
+          descEl.textContent = `Required CostCenter tag is present and caller holds valid RBAC permissions.`;
+        }
+      } else if (pol === `audit`) {
+        setPipeStep(4, `warn`, `AUDIT`, `Operation allowed, but resource is flagged Non-Compliant until Backup is enabled.`);
+        boxEl.className = `sim-outcome-box is-warn`;
+        titleEl.textContent = `Succeeded with Compliance Warning (Audit Effect)`;
+        descEl.textContent = `Audit policies never block deployments; they log a non-compliance event for governance reporting.`;
+      } else if (pol === `modify`) {
+        setPipeStep(4, `warn`, `MODIFY`, `Policy engine injects parent RG's CostCenter tag during ARM write.`);
+        boxEl.className = `sim-outcome-box is-pass`;
+        titleEl.textContent = `Succeeded & Mutated by Policy (Modify Effect)`;
+        descEl.textContent = `Before persisting the resource, Azure Policy's Modify effect automatically adds the inherited CostCenter tag from the parent Resource Group.`;
+      }
+    }
+
+    /* ============================================================
+       SECTION 4: RESOURCE LOCKS SIMULATOR
+    ============================================================ */
+    function setLockSim(level) {
+      activeLockLevel = level;
+      [`none`, `delete`, `readonly`].forEach(function(k) {
+        const btn = document.getElementById(`lock-btn-` + k);
+        if (btn) {
+          const match = (k === `none` && level === `none`) ||
+                        (k === `delete` && level === `CanNotDelete`) ||
+                        (k === `readonly` && level === `ReadOnly`);
+          if (match) btn.classList.add(`is-active`);
+          else btn.classList.remove(`is-active`);
+        }
+      });
+      updateLockMatrix();
+    }
+
+    function updateLockMatrix() {
+      const roleEl = document.getElementById(`lock-sim-role`);
+      const scopeEl = document.getElementById(`lock-sim-scope`);
+      const listEl = document.getElementById(`lock-matrix-list`);
+      const cavTitle = document.getElementById(`lock-caveat-title`);
+      const cavText = document.getElementById(`lock-caveat-text`);
+      if (!roleEl || !scopeEl || !listEl || !cavTitle || !cavText) return;
+
+      const role = roleEl.value;
+      const scope = scopeEl.value;
+      const canWrite = role === `Owner` || role === `Contributor`;
+      const canManageLocks = role === `Owner`;
+
+      if (activeLockLevel === `none`) {
+        cavTitle.textContent = `No Resource Lock Active`;
+        cavText.textContent = `Operations are governed strictly by RBAC permissions and Azure Policy.`;
+      } else if (activeLockLevel === `CanNotDelete`) {
+        cavTitle.textContent = `CanNotDelete Lock Active (` + (scope === `rg` ? `Inherited from RG` : `Direct`) + `)`;
+        cavText.textContent = `Routine modifications, scaling, and POST operations still work for Contributors/Owners, while DELETE requests fail with HTTP 409 ScopeLocked.`;
+      } else {
+        cavTitle.textContent = `ReadOnly Lock Active (` + (scope === `rg` ? `Inherited from RG` : `Direct`) + `)`;
+        cavText.textContent = `Every user is constrained to GET read calls. Even Owner cannot modify tags, restart VMs, or call POST listKeys on a Storage Account until the lock is removed.`;
+      }
+
+      const ops = [
+        {
+          name: `Read Resource Properties (GET)`,
+          detail: `View configuration, metrics, and resource metadata.`,
+          allowed: true,
+          tag: `Allowed`,
+          cls: `tag-green`
+        },
+        {
+          name: `Update Tags or Resize VM (PATCH / PUT)`,
+          detail: `Modify resource settings without deleting.`,
+          allowed: canWrite && activeLockLevel !== `ReadOnly`,
+          tag: !canWrite ? `Blocked (RBAC)` : (activeLockLevel === `ReadOnly` ? `Blocked (409 ReadOnly Lock)` : `Allowed`),
+          cls: !canWrite || activeLockLevel === `ReadOnly` ? `tag-red` : `tag-green`
+        },
+        {
+          name: `List Storage Keys / Restart VM (POST)`,
+          detail: `Control-plane POST actions that return secrets or alter runtime state.`,
+          allowed: canWrite && activeLockLevel !== `ReadOnly`,
+          tag: !canWrite ? `Blocked (RBAC)` : (activeLockLevel === `ReadOnly` ? `Blocked (409 ReadOnly Lock)` : `Allowed`),
+          cls: !canWrite || activeLockLevel === `ReadOnly` ? `tag-red` : `tag-green`
+        },
+        {
+          name: `Delete Resource or Parent RG (DELETE)`,
+          detail: `Permanent removal of the resource.`,
+          allowed: canWrite && activeLockLevel === `none`,
+          tag: !canWrite ? `Blocked (RBAC)` : (activeLockLevel !== `none` ? `Blocked (409 ScopeLocked)` : `Allowed`),
+          cls: !canWrite || activeLockLevel !== `none` ? `tag-red` : `tag-green`
+        },
+        {
+          name: `Remove the Resource Lock`,
+          detail: scope === `rg` ? `Must be deleted at parent RG scope (locks cannot be bypassed on a child).` : `Requires Microsoft.Authorization/locks/delete.`,
+          allowed: activeLockLevel === `none` ? true : canManageLocks,
+          tag: activeLockLevel === `none` ? `No Lock Present` : (canManageLocks ? `Allowed (Owner)` : `Blocked (Needs Owner / UAA)`),
+          cls: activeLockLevel === `none` ? `tag-neutral` : (canManageLocks ? `tag-green` : `tag-red`)
+        }
+      ];
+
+      listEl.innerHTML = ops.map(function(op) {
+        return `<div class="lock-op-row"><div class="lock-op-info"><span class="lock-op-name">` + op.name + `</span><span class="lock-op-detail">` + op.detail + `</span></div><span class="tag ` + op.cls + `">` + op.tag + `</span></div>`;
+      }).join(``);
+    }
+
+    /* ============================================================
+       SECTION 5: EXPANDABLE COMMAND REFERENCE
+    ============================================================ */
+    function toggleCommandGroup(idx) {
+      const panel = document.getElementById(`cmd-panel-` + idx);
+      const chev = document.getElementById(`cmd-chev-` + idx);
+      if (!panel || !chev) return;
+      const trigger = panel.previousElementSibling;
+      const isHidden = panel.hasAttribute(`hidden`);
+
+      if (isHidden) {
+        panel.removeAttribute(`hidden`);
+        if (trigger) trigger.setAttribute(`aria-expanded`, `true`);
+        chev.textContent = `−`;
+      } else {
+        panel.setAttribute(`hidden`, ``);
+        if (trigger) trigger.setAttribute(`aria-expanded`, `false`);
+        chev.textContent = `+`;
+      }
+    }
+
+    function toggleAllCommandGroups(expand) {
+      for (let i = 0; i < 4; i++) {
+        const panel = document.getElementById(`cmd-panel-` + i);
+        const chev = document.getElementById(`cmd-chev-` + i);
+        if (!panel || !chev) continue;
+        const trigger = panel.previousElementSibling;
+        if (expand) {
+          panel.removeAttribute(`hidden`);
+          if (trigger) trigger.setAttribute(`aria-expanded`, `true`);
+          chev.textContent = `−`;
+        } else {
+          panel.setAttribute(`hidden`, ``);
+          if (trigger) trigger.setAttribute(`aria-expanded`, `false`);
+          chev.textContent = `+`;
+        }
+      }
+    }
+
+    function setCommandLang(mode) {
+      [`both`, `cli`, `ps`].forEach(function(k) {
+        const btn = document.getElementById(`lang-btn-` + k);
+        if (btn) {
+          if (k === mode) btn.classList.add(`is-active`);
+          else btn.classList.remove(`is-active`);
+        }
+      });
+
+      const cards = document.querySelectorAll(`.code-card`);
+      cards.forEach(function(card) {
+        const lang = card.getAttribute(`data-lang`);
+        if (mode === `both` || mode === lang) {
+          card.classList.remove(`is-hidden`);
+        } else {
+          card.classList.add(`is-hidden`);
+        }
+      });
+    }
+
+    function copyCodeBlock(btn) {
+      const card = btn.closest(`.code-card`);
+      if (!card) return;
+      const pre = card.querySelector(`.code-pre`);
+      if (!pre) return;
+      const text = pre.textContent;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function() {
+          showCopyFeedback(btn);
+        }).catch(function() {
+          fallbackCopy(text, btn);
+        });
+      } else {
+        fallbackCopy(text, btn);
+      }
+    }
+
+    function fallbackCopy(text, btn) {
+      const ta = document.createElement(`textarea`);
+      ta.value = text;
+      ta.style.position = `fixed`;
+      ta.style.left = `-9999px`;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand(`copy`);
+      } catch (e) {}
+      document.body.removeChild(ta);
+      showCopyFeedback(btn);
+    }
+
+    function showCopyFeedback(btn) {
+      btn.textContent = `Copied`;
+      btn.classList.add(`is-copied`);
+      setTimeout(function() {
+        btn.textContent = `Copy`;
+        btn.classList.remove(`is-copied`);
+      }, 1500);
+    }
+
+    /* ============================================================
+       INITIALIZE ON LOAD
+    ============================================================ */
+    document.addEventListener(`DOMContentLoaded`, function() {
+      applyHierarchyPreset(`baseline`);
+      selectRoleScenario(0);
+      updatePolicySimulator();
+      updateLockMatrix();
+    });
+  </script>
+ </body>
+</html>

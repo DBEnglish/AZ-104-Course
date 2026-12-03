@@ -1,0 +1,2627 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'unsafe-inline' blob: https://cdn.tailwindcss.com/3.4.17 https://unpkg.com/lucide@1.43.0/dist/umd/ https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/ https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/ https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/ https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.32.0/ https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/ https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/ https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/ https://cdn.jsdelivr.net/npm/mathjs@12.4.3/lib/browser/ https://cdn.jsdelivr.net/npm/three@0.160.0/build/ https://cdn.jsdelivr.net/npm/tone@14.9.17/build/ https://cdn.jsdelivr.net/npm/matter-js@0.19.0/build/ https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/ https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/ https://cdn.jsdelivr.net/npm/cytoscape@3.34.3/dist/ https://unpkg.com/roughjs@4.6.6/bundled/;style-src 'self' 'unsafe-inline' https://fonts.googleapis.com/css https://fonts.googleapis.com/css2 https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/ https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/ https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.46.0/dist/ https://cdn.jsdelivr.net/npm/iconoir@7.12.1/css/;img-src 'self' blob: data: https://unpkg.com/leaflet@1.9.4/dist/images/ https://cdn.jsdelivr.net/npm/heroicons@2.2.0/ https://lh3.googleusercontent.com https://contribution.usercontent.google.com https://lh3.google.com/rd-notebooklm/ https://lh3-dz.googleusercontent.com/notebooklm-qual/ https://lh3-dz.sandbox.google.com/rd-notebooklm-qual/ https://lh3-dy.googleusercontent.com/notebooklm/ https://lh3-dy.sandbox.google.com/rd-notebooklm/;font-src 'self' data: https://fonts.gstatic.com/s/ https://fonts.gstatic.com/l/ https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/fonts/ https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/ https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.46.0/dist/fonts/ https://www.gstatic.com/external_hosted/katex/dist/fonts/;connect-src 'self' https://cdn.jsdelivr.net/npm/us-atlas@3.0.1/ https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/ https://cdn.jsdelivr.net/npm/plotly.js@2.32.0/dist/topojson/;frame-src 'none';media-src 'self' blob: data:;object-src 'none';base-uri 'none';form-action 'none';worker-src 'self' blob:">
+  <script>document.addEventListener('securitypolicyviolation',function(e){try{var u=e.blockedURI||'',s=e.sourceFile||'';if(!/^https?:/i.test(u)||/^(chrome|moz|safari|safari-web)-extension(:|$)/i.test(s)){return;}window.parent.postMessage({version:'1.0',action:'ResourceBlocked',payload:{uri:u,directive:e.effectiveDirective||''}},'*');}catch(_){}});</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="carbon">
+  <title>AZ-104 Module 2: Virtual Networking &amp; Traffic Management</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&amp;family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Carbon gray ramp) */
+      --background: #ffffff;
+      --surface-container-low: #f4f4f4;
+      --surface-container: #f4f4f4;
+      --surface-container-high: #e0e0e0;
+
+      /* Ink */
+      --on-surface: #161616;
+      --on-surface-variant: #525252;
+
+      /* Rules */
+      --outline: #8d8d8d;
+      --outline-variant: #e0e0e0;
+
+      /* Accents */
+      --primary: #0f62fe;
+      --primary-hover: #0353e9;
+      --on-primary: #ffffff;
+      --primary-container: #d0e2ff;
+      --on-primary-container: #161616;
+      --secondary: #6f6f6f;
+      --tertiary: #198038;
+      --error: #da1e28;
+      --on-error: #ffffff;
+
+      /* Semantic containers */
+      --positive: #198038;
+      --positive-container: #defbe6;
+      --on-positive-container: #0e6027;
+      --warning: #8e6a00;
+      --warning-container: #fcf4d6;
+      --on-warning-container: #6e4e00;
+      --error-container: #fff1f1;
+      --on-error-container: #a2191f;
+
+      /* Data series */
+      --data-1: #0f62fe;
+      --data-2: #6929c4;
+      --data-2-container: #f6f2ff;
+      --on-data-2-container: #491d8b;
+      --data-3: #005d5d;
+      --data-3-container: #d9fbfb;
+      --on-data-3-container: #004144;
+      --data-4: #9f1853;
+      --data-context: #8d8d8d;
+
+      /* Fonts */
+      --font-headline: 'IBM Plex Sans', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
+      --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+      --rule: 1px solid var(--outline-variant);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 2px solid var(--primary);
+      --indicator-positive: 3px solid var(--positive);
+      --indicator-error: 3px solid var(--error);
+      --indicator-warning: 3px solid var(--warning);
+
+      /* Focus */
+      --focus: var(--primary);
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.75rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Page layout */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Carbon Typography */
+    .headline-display {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 300;
+      letter-spacing: 0;
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .headline-display strong { font-weight: 600; }
+
+    .headline {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 300;
+      letter-spacing: 0;
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .headline strong { font-weight: 600; }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.3;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .mono-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    .mono-inline {
+      font-family: var(--font-label);
+      font-size: 0.875em;
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      padding: 0.1em 0.35em;
+      border-radius: var(--rounded);
+    }
+
+    .key-value {
+      font-family: var(--font-label);
+      font-weight: 300;
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .helper-text {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    /* Carbon Flat Gray Layers */
+    .layer {
+      background: var(--surface-container);
+      border-radius: 0;
+      padding: var(--space-md);
+    }
+    .layer .layer {
+      background: var(--surface-container-high);
+    }
+
+    /* Hairline Section Header */
+    .section-block {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+    .section-head {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .section-head-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    /* Hero Masthead & Summary Tiles */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--indicator);
+    }
+    .hero-top {
+      display: grid;
+      grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .hero-lede {
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin: 0;
+    }
+    .hero-meta-panel {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .hero-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+      border-top: var(--rule);
+    }
+    .hero-meta-row:first-child { border-top: 0; padding-top: 0; }
+    .hero-meta-val {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      color: var(--on-surface);
+      text-align: right;
+    }
+
+    /* 4-Tile KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-tile {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .kpi-tile.key-tile {
+      border-bottom: var(--indicator);
+    }
+
+    /* Jump Bar (in-page section navigation) */
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-top: var(--rule);
+      border-bottom: var(--rule);
+      padding: var(--space-sm) 0;
+    }
+    .jump-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      color: var(--primary);
+      background: transparent;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .jump-link:hover {
+      background: var(--surface-container);
+      text-decoration: underline;
+    }
+
+    /* Curriculum Module Strip (Ep 8-15) */
+    .curriculum-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-xs);
+      background: var(--outline-variant);
+      border: var(--rule);
+    }
+    .curriculum-item {
+      background: var(--background);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .curriculum-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .curriculum-title {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Tags (Carbon 24px pill ONLY) */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-body);
+      font-size: var(--label-size);
+      font-weight: 400;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      white-space: nowrap;
+    }
+    .tag-positive {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+    .tag-error {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+    .tag-warning {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+    }
+    .tag-purple {
+      background: var(--data-2-container);
+      color: var(--on-data-2-container);
+    }
+    .tag-teal {
+      background: var(--data-3-container);
+      color: var(--on-data-3-container);
+    }
+    .tag-neutral {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    /* Carbon Buttons (Square corners, >= 44px touch target) */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg) var(--space-sm) var(--space-md);
+      border-radius: 0;
+      border: 1px solid transparent;
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 400;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover { background: var(--primary-container); color: var(--on-primary-container); }
+    .btn-ghost {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-bottom: 2px solid transparent;
+    }
+    .btn-ghost:hover { background: var(--surface-container-high); }
+    .btn-ghost.is-active {
+      background: var(--surface-container-high);
+      font-weight: 600;
+      border-bottom: var(--indicator);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Carbon Tab Strip */
+    .tab-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-bottom: var(--rule);
+    }
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 400;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: color var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      color: var(--on-surface);
+      background: var(--surface-container);
+    }
+    .tab-btn.is-active {
+      color: var(--on-surface);
+      font-weight: 600;
+      border-bottom: var(--indicator);
+    }
+
+    /* Form Controls (Carbon underline inputs, 44px height) */
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field {
+      display: grid;
+      gap: var(--space-xs);
+      align-content: end;
+    }
+    .field label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+    .field input,
+    .field select {
+      width: 100%;
+      height: 44px;
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      border: 0;
+      border-bottom: var(--field-rule);
+      border-radius: var(--rounded) var(--rounded) 0 0;
+      padding: 0 var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+    }
+    .field select {
+      padding-right: var(--space-xl);
+    }
+    .field input.has-error {
+      border-bottom: 2px solid var(--error);
+    }
+    .field-error {
+      font-size: 0.75rem;
+      color: var(--error);
+      min-height: 1rem;
+    }
+
+    /* Checkboxes / Toggles */
+    .toggle-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .toggle-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--background);
+      border-left: 2px solid var(--outline-variant);
+      cursor: pointer;
+    }
+    .toggle-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .toggle-item.is-checked {
+      border-left: var(--indicator);
+    }
+
+    /* Asymmetric Split Layouts */
+    .split-8-4 {
+      display: grid;
+      grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-7-5 {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-5-7 {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-6-6 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Carbon Notification Strip */
+    .notice {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-left: 3px solid var(--primary);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .notice.is-positive { border-left: var(--indicator-positive); }
+    .notice.is-error { border-left: var(--indicator-error); }
+    .notice.is-warning { border-left: var(--indicator-warning); }
+    .notice-title {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    /* Carbon Data Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-top: var(--rule);
+      border-bottom: var(--rule);
+    }
+    table.carbon-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.875rem;
+    }
+    table.carbon-table th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      white-space: nowrap;
+    }
+    table.carbon-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-top: var(--rule);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+    table.carbon-table tbody tr:nth-child(even) {
+      background: var(--surface-container);
+    }
+    table.carbon-table tbody tr.row-selected {
+      background: var(--primary-container);
+      font-weight: 600;
+    }
+    table.carbon-table tbody tr.row-denied {
+      background: var(--error-container);
+      font-weight: 600;
+    }
+    table.carbon-table tbody tr.row-allowed {
+      background: var(--positive-container);
+      font-weight: 600;
+    }
+    table.carbon-table tbody tr.row-dimmed {
+      opacity: 0.55;
+      text-decoration: line-through;
+    }
+    .num-col {
+      font-family: var(--font-label);
+      text-align: right;
+      white-space: nowrap;
+    }
+    .mono-cell {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      white-space: nowrap;
+    }
+
+    /* SVG Diagram Canvas Container */
+    .diagram-frame {
+      background: var(--background);
+      border: var(--rule);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .diagram-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .swatch-blue { background: var(--primary); }
+    .swatch-green { background: var(--positive); }
+    .swatch-red { background: var(--error); }
+    .swatch-purple { background: var(--data-2); }
+    .swatch-teal { background: var(--data-3); }
+    .swatch-gray { background: var(--data-context); }
+
+    svg.arch-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-node-interactive {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .svg-node-interactive:hover {
+      opacity: 0.88;
+    }
+    .svg-text-label {
+      font-family: var(--font-label);
+      font-size: 10px;
+      fill: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .svg-text-title {
+      font-family: var(--font-headline);
+      font-size: 13px;
+      font-weight: 600;
+      fill: var(--on-surface);
+    }
+    .svg-text-mono {
+      font-family: var(--font-label);
+      font-size: 11px;
+      fill: var(--on-surface);
+    }
+    .svg-text-white {
+      font-family: var(--font-label);
+      font-size: 10px;
+      font-weight: 600;
+      fill: var(--on-primary);
+    }
+
+    /* NSG Pipeline Stage Boxes */
+    .nsg-pipeline {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: stretch;
+    }
+    .pipeline-stage {
+      background: var(--background);
+      border: var(--rule);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .pipeline-stage.is-allow {
+      border-top: var(--indicator-positive);
+      background: var(--positive-container);
+    }
+    .pipeline-stage.is-deny {
+      border-top: var(--indicator-error);
+      background: var(--error-container);
+    }
+    .pipeline-stage.is-skipped {
+      opacity: 0.55;
+      border-top: 3px solid var(--outline);
+    }
+    .pipeline-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 1.125rem;
+      padding: 0 var(--space-xs);
+    }
+
+    /* Code Block & Console Output */
+    .code-panel {
+      background: var(--surface-container);
+      border: var(--rule);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .code-panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+    }
+    pre.code-pre {
+      margin: 0;
+      overflow-x: auto;
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+      white-space: pre;
+    }
+
+    /* Container Queries for adaptive cards */
+    .card-wrapper { container-type: inline-size; }
+    .detail-kv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    @container (max-width: 399px) {
+      .detail-kv-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Footer */
+    .page-footer {
+      border-top: var(--rule);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-2xl);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .hero-top,
+      .split-8-4,
+      .split-7-5,
+      .split-5-7,
+      .split-6-6 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .nsg-pipeline {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .pipeline-arrow {
+        transform: rotate(90deg);
+        padding: var(--space-xs) 0;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .btn {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+ </head>
+ <body>
+  <main class="page-grid">
+   <!-- HERO / HEADER -->
+   <header class="hero">
+    <div class="section-head-meta">
+     <span class="mono-label">Course AZ-104T00-A · Learning Path 02</span> <span class="tag">Episodes 8–15</span> <span class="tag tag-neutral">Administrator Reference</span>
+    </div>
+    <div class="hero-top">
+     <div style="display: grid; gap: var(--space-md);">
+      <h1 class="headline-display">AZ-104 Module 2: <strong>Virtual Networking &amp; Traffic Management</strong></h1>
+      <p class="hero-lede">An interactive architectural guide to designing, routing, securing, load balancing, and troubleshooting Azure virtual networks — mapping packet paths across hub-and-spoke VNets, User-Defined Routes, Network Security Groups, Layer 4/7 balancers, and Network Watcher.</p>
+     </div>
+     <div class="hero-meta-panel" aria-label="Module Metadata">
+      <span class="mono-label">Certification Scope</span>
+      <div class="hero-meta-row">
+       <span class="helper-text">Credential</span> <span class="hero-meta-val">Azure Administrator Associate</span>
+      </div>
+      <div class="hero-meta-row">
+       <span class="helper-text">Learning Path</span> <span class="hero-meta-val">8 Modules · 2h 30m Video</span>
+      </div>
+      <div class="hero-meta-row">
+       <span class="helper-text">Focus Layers</span> <span class="hero-meta-val">L3 Routing · L4/L7 Traffic</span>
+      </div>
+      <div class="hero-meta-row">
+       <span class="helper-text">Tooling</span> <span class="hero-meta-val">Azure CLI &amp; Az.Network</span>
+      </div>
+     </div>
+    </div>
+    <!-- 4 Key Figures -->
+    <div class="kpi-grid">
+     <div class="kpi-tile key-tile">
+      <span class="mono-label">Core Modules Covered</span> <span class="key-value">08</span> <span class="helper-text">VNets, NSGs, Azure DNS, Peering, UDRs, LB, AppGW, Network Watcher</span>
+     </div>
+     <div class="kpi-tile">
+      <span class="mono-label">NSG Rule Evaluation</span> <span class="key-value">5-Tuple</span> <span class="helper-text">Src IP, Src Port, Dst IP, Dst Port, Protocol (priority 100–4096)</span>
+     </div>
+     <div class="kpi-tile">
+      <span class="mono-label">Route Precedence</span> <span class="key-value">LPM → UDR</span> <span class="helper-text">Longest Prefix Match first; ties break by UDR &gt; BGP &gt; System</span>
+     </div>
+     <div class="kpi-tile">
+      <span class="mono-label">Azure Infrastructure IP</span> <span class="key-value">168.63.129.16</span> <span class="helper-text">Virtual public IP for DNS, DHCP, and Load Balancer health probes</span>
+     </div>
+    </div>
+    <!-- Section Jump Navigation -->
+    <nav class="jump-nav" aria-label="Section Jump Links">
+     <a class="jump-link" href="#sec-peering">01 Peering &amp; DNS</a> <a class="jump-link" href="#sec-udr">02 UDR &amp; Next Hop</a> <a class="jump-link" href="#sec-nsg">03 NSG 5-Tuple Engine</a> <a class="jump-link" href="#sec-lb-appgw">04 L4 LB vs L7 AppGW</a> <a class="jump-link" href="#sec-watcher">05 Network Watcher</a> <a class="jump-link" href="#sec-cli">06 CLI &amp; PowerShell</a>
+    </nav>
+    <!-- 8-Module Curriculum Matrix -->
+    <div>
+     <span class="mono-label" style="margin-bottom: var(--space-sm);">AZ-104 Learning Path Curriculum Map (Episodes 8–15)</span>
+     <div class="curriculum-grid">
+      <div class="curriculum-item">
+       <div class="curriculum-item-head">
+        <span class="mono-label">Ep. 08 · 23:58</span> <span class="tag tag-neutral">L3 Topology</span>
+       </div>
+       <p class="curriculum-title">Configure virtual networks</p>
+       <p class="helper-text">CIDR address spaces, subnet segmentation, reserved Azure IPs (.0–.3, .255).</p>
+      </div>
+      <div class="curriculum-item">
+       <div class="curriculum-item-head">
+        <span class="mono-label">Ep. 09 · 28:52</span> <span class="tag tag-neutral">Security</span>
+       </div>
+       <p class="curriculum-title">Configure network security groups</p>
+       <p class="helper-text">Subnet &amp; NIC NSGs, 5-tuple rules, Service Tags, Application Security Groups.</p>
+      </div>
+      <div class="curriculum-item">
+       <div class="curriculum-item-head">
+        <span class="mono-label">Ep. 10 · 15:59</span> <span class="tag tag-neutral">Name Resolution</span>
+       </div>
+       <p class="curriculum-title">Host your domain on Azure DNS</p>
+       <p class="helper-text">Public DNS zones, Private DNS VNet links, auto-registration.</p>
+      </div>
+      <div class="curriculum-item">
+       <div class="curriculum-item-head">
+        <span class="mono-label">Ep. 11 · 20:08</span> <span class="tag tag-neutral">Connectivity</span>
+       </div>
+       <p class="curriculum-title">Configure VNet peering</p>
+       <p class="helper-text">Regional &amp; global peering, hub-and-spoke, gateway transit, non-transitivity.</p>
+      </div>
+      <div class="curriculum-item">
+       <div class="curriculum-item-head">
+        <span class="mono-label">Ep. 12 · 22:45</span> <span class="tag tag-neutral">Routing</span>
+       </div>
+       <p class="curriculum-title">Control traffic flow with routes</p>
+       <p class="helper-text">System routes, User-Defined Routes (UDR), NVA &amp; Azure Firewall next hops.</p>
+      </div>
+      <div class="curriculum-item">
+       <div class="curriculum-item-head">
+        <span class="mono-label">Ep. 13 · 17:20</span> <span class="tag tag-neutral">Layer 4</span>
+       </div>
+       <p class="curriculum-title">Azure Load Balancer</p>
+       <p class="helper-text">Standard SKU, 5-tuple distribution, front-end/backend pools, health probes.</p>
+      </div>
+      <div class="curriculum-item">
+       <div class="curriculum-item-head">
+        <span class="mono-label">Ep. 14 · 09:09</span> <span class="tag tag-neutral">Layer 7</span>
+       </div>
+       <p class="curriculum-title">Azure Application Gateway</p>
+       <p class="helper-text">HTTP/HTTPS routing, TLS termination, URL path rules, WAF protection.</p>
+      </div>
+      <div class="curriculum-item">
+       <div class="curriculum-item-head">
+        <span class="mono-label">Ep. 15 · 12:05</span> <span class="tag tag-neutral">Diagnostics</span>
+       </div>
+       <p class="curriculum-title">Azure Network Watcher</p>
+       <p class="helper-text">IP Flow Verify, Next Hop, Packet Capture, NSG Flow Logs, Connection Troubleshoot.</p>
+      </div>
+     </div>
+    </div>
+   </header>
+   <!-- SECTION 1: HUB-AND-SPOKE VNET PEERING & AZURE DNS -->
+   <section id="sec-peering" class="section-block">
+    <div class="section-head">
+     <div class="section-head-meta">
+      <span class="mono-label">01 · VNet Peering &amp; Azure DNS (Episodes 8, 10, 11)</span> <span class="tag">Non-Transitive Backbone</span>
+     </div>
+     <h2 class="headline">VNet peering is <strong>non-transitive</strong> — spoke-to-spoke traffic requires hub transit</h2>
+     <p class="prose">Peering connects two Azure virtual networks directly over Microsoft’s private backbone with zero gateway overhead and non-overlapping RFC 1918 CIDR blocks. However, if Spoke 1 peers with Hub and Hub peers with Spoke 2, Spoke 1 cannot reach Spoke 2 automatically unless you route traffic through a hub Network Virtual Appliance (NVA) or enable Gateway Transit for on-premises connectivity.</p>
+    </div>
+    <div class="layer" style="display: grid; gap: var(--space-md);">
+     <div style="display: grid; gap: var(--space-xs);">
+      <span class="mono-label">Select Peering &amp; Transit Mode</span>
+      <div class="btn-row" role="group" aria-label="Peering Topology Scenarios">
+       <button type="button" class="btn btn-ghost is-active" id="peer-btn-default" onclick="setPeeringMode('default')">1. Default Peering (Non-Transitive)</button> <button type="button" class="btn btn-ghost" id="peer-btn-gateway" onclick="setPeeringMode('gateway')">2. Hub Gateway Transit (On-Prem)</button> <button type="button" class="btn btn-ghost" id="peer-btn-nva" onclick="setPeeringMode('nva')">3. Hub NVA / Firewall Transit</button> <button type="button" class="btn btn-ghost" id="peer-btn-dns" onclick="setPeeringMode('dns')">4. Private DNS Zone Linking</button>
+      </div>
+     </div>
+     <div class="split-8-4">
+      <div class="diagram-frame">
+       <div class="diagram-legend">
+        <span class="legend-item"><span class="legend-swatch swatch-blue"></span>Active Peering / Allowed Flow</span> <span class="legend-item"><span class="legend-swatch swatch-green"></span>Inspected / Transit Path</span> <span class="legend-item"><span class="legend-swatch swatch-red"></span>Blocked (Non-Transitive)</span> <span class="legend-item"><span class="legend-swatch swatch-purple"></span>Private DNS Resolution</span>
+       </div>
+       <svg class="arch-svg" viewBox="0 0 760 400" role="img" aria-label="Hub and Spoke VNet Peering Topology Diagram">
+        <defs>
+         <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)" />
+         </marker>
+         <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--positive)" />
+         </marker>
+         <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--error)" />
+         </marker>
+         <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--data-2)" />
+         </marker>
+        </defs>
+        <!-- On-Premises Site -->
+        <g class="svg-node-interactive" onclick="inspectNode('onprem')" onkeydown="handleNodeKey(event, 'onprem')" tabindex="0" role="button" aria-label="Inspect On-Premises Network">
+         <rect x="20" y="135" width="135" height="120" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" /> <text x="32" y="157" class="svg-text-label">ON-PREMISES</text> <text x="32" y="176" class="svg-text-title">Corp Datacenter</text> <text x="32" y="195" class="svg-text-mono">192.168.0.0/16</text> <rect x="32" y="210" width="110" height="30" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1" /> <text x="40" y="229" class="svg-text-mono">VPN / ER Device</text>
+        </g>
+        <!-- Hub VNet -->
+        <g class="svg-node-interactive" onclick="inspectNode('hub')" onkeydown="handleNodeKey(event, 'hub')" tabindex="0" role="button" aria-label="Inspect Hub Virtual Network">
+         <rect x="215" y="70" width="235" height="250" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="2" /> <text x="229" y="92" class="svg-text-label">HUB VNET · EAST US</text> <text x="229" y="112" class="svg-text-title">vnet-hub-prod</text> <text x="229" y="130" class="svg-text-mono">10.0.0.0/16</text> <!-- GatewaySubnet -->
+         <rect x="229" y="144" width="207" height="46" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1" /> <text x="239" y="162" class="svg-text-label">GatewaySubnet</text> <text x="239" y="179" class="svg-text-mono">VPN GW · 10.0.0.0/27</text> <!-- AzureFirewallSubnet -->
+         <rect x="229" y="200" width="207" height="52" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1" /> <text x="239" y="218" class="svg-text-label">AzureFirewallSubnet</text> <text x="239" y="236" class="svg-text-mono">NVA / AzFW · 10.0.1.4</text> <!-- Shared Services / DNS -->
+         <rect x="229" y="262" width="207" height="44" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1" /> <text x="239" y="280" class="svg-text-label">Private DNS Zone</text> <text x="239" y="297" class="svg-text-mono">corp.contoso.internal</text>
+        </g>
+        <!-- Spoke 1 VNet -->
+        <g class="svg-node-interactive" onclick="inspectNode('spoke1')" onkeydown="handleNodeKey(event, 'spoke1')" tabindex="0" role="button" aria-label="Inspect Spoke 1 Virtual Network">
+         <rect x="525" y="25" width="215" height="145" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" /> <text x="539" y="47" class="svg-text-label">SPOKE 1 · WORKLOAD</text> <text x="539" y="66" class="svg-text-title">vnet-spoke-app</text> <text x="539" y="84" class="svg-text-mono">10.1.0.0/16</text> <rect x="539" y="96" width="187" height="28" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1" /> <text x="547" y="114" class="svg-text-mono">snet-web: 10.1.1.0/24</text> <rect x="539" y="130" width="187" height="28" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1" /> <text x="547" y="148" class="svg-text-mono">snet-app: 10.1.2.0/24</text>
+        </g>
+        <!-- Spoke 2 VNet -->
+        <g class="svg-node-interactive" onclick="inspectNode('spoke2')" onkeydown="handleNodeKey(event, 'spoke2')" tabindex="0" role="button" aria-label="Inspect Spoke 2 Virtual Network">
+         <rect x="525" y="230" width="215" height="145" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" /> <text x="539" y="252" class="svg-text-label">SPOKE 2 · DATA</text> <text x="539" y="271" class="svg-text-title">vnet-spoke-data</text> <text x="539" y="289" class="svg-text-mono">10.2.0.0/16</text> <rect x="539" y="301" width="187" height="28" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1" /> <text x="547" y="319" class="svg-text-mono">snet-db: 10.2.1.0/24</text> <rect x="539" y="335" width="187" height="28" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1" /> <text x="547" y="353" class="svg-text-mono">snet-pe: 10.2.2.0/24</text>
+        </g>
+        <!-- Dynamic Connection Lines (controlled by JS) -->
+        <!-- On-Prem to Hub VPN GW -->
+        <line id="svg-link-onprem" x1="155" y1="175" x2="229" y2="167" stroke="var(--data-context)" stroke-width="2" stroke-dasharray="4 3" /> <text id="svg-lbl-onprem" x="160" y="155" class="svg-text-mono">S2S VPN</text> <!-- Hub to Spoke 1 Peering -->
+        <line id="svg-link-s1" x1="450" y1="140" x2="525" y2="98" stroke="var(--primary)" stroke-width="2.5" marker-start="url(#arrow-blue)" marker-end="url(#arrow-blue)" /> <text x="456" y="106" class="svg-text-mono">Peering 1</text> <!-- Hub to Spoke 2 Peering -->
+        <line id="svg-link-s2" x1="450" y1="255" x2="525" y2="295" stroke="var(--primary)" stroke-width="2.5" marker-start="url(#arrow-blue)" marker-end="url(#arrow-blue)" /> <text x="456" y="295" class="svg-text-mono">Peering 2</text> <!-- Spoke 1 to Spoke 2 Direct / Blocked / Transit -->
+        <line id="svg-link-s1-s2" x1="632" y1="170" x2="632" y2="230" stroke="var(--error)" stroke-width="2" stroke-dasharray="5 4" /> <rect id="svg-badge-s1-s2" x="564" y="188" width="136" height="22" fill="var(--error-container)" stroke="var(--error)" stroke-width="1" /> <text id="svg-txt-s1-s2" x="632" y="203" text-anchor="middle" class="svg-text-mono">NO DIRECT TRANSIT</text> <!-- NVA Detour Path (visible in NVA mode) -->
+        <path id="svg-path-nva" d="M 539 144 L 468 144 L 468 226 L 436 226 M 436 232 L 480 232 L 480 315 L 539 315" fill="none" stroke="var(--positive)" stroke-width="2.5" marker-end="url(#arrow-green)" style="display: none;" /> <!-- DNS Link Overlay (visible in DNS mode) -->
+        <path id="svg-path-dns" d="M 436 284 L 502 284 L 502 112 L 539 112 M 502 284 L 502 348 L 539 348" fill="none" stroke="var(--data-2)" stroke-width="2" stroke-dasharray="4 2" marker-end="url(#arrow-purple)" style="display: none;" />
+       </svg>
+       <p class="helper-text">Click any network block (Corp Datacenter, Hub VNet, Spoke 1, or Spoke 2) to inspect CIDR sizing, subnets, and peering configuration flags.</p>
+      </div>
+      <!-- Right Inspection Panel -->
+      <div class="card-wrapper" style="display: grid; gap: var(--space-md);">
+       <div id="peering-status-notice" class="notice">
+        <div class="notice-title" id="peering-mode-title">Default VNet Peering (Non-Transitive)</div>
+        <p class="helper-text" id="peering-mode-desc">Hub-to-Spoke 1 and Hub-to-Spoke 2 peerings allow bidirectional VNet traffic. However, Spoke 1 cannot reach Spoke 2 or On-Premises because Azure peering does not propagate transitive routes without a hub gateway or NVA.</p>
+       </div>
+       <div class="layer" style="background: var(--background); border: var(--rule); display: grid; gap: var(--space-sm);">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+         <span class="mono-label" id="node-inspector-label">Selected Node Inspector</span> <span class="tag" id="node-inspector-tag">vnet-hub-prod</span>
+        </div>
+        <h3 class="subhead" id="node-inspector-title">Hub Virtual Network</h3>
+        <p class="helper-text" id="node-inspector-summary">Central transit and shared services network hosting VPN Gateway, Azure Firewall, and Private DNS.</p>
+        <div class="detail-kv-grid" id="node-inspector-flags" style="padding-top: var(--space-sm); border-top: var(--rule);">
+         <div>
+          <span class="mono-label">Address Space</span> <span class="mono-cell">10.0.0.0/16</span>
+         </div>
+         <div>
+          <span class="mono-label">Gateway Transit</span> <span class="mono-cell">AllowGatewayTransit: false</span>
+         </div>
+         <div>
+          <span class="mono-label">Forwarded Traffic</span> <span class="mono-cell">AllowForwardedTraffic: false</span>
+         </div>
+         <div>
+          <span class="mono-label">Azure Reserved IPs</span> <span class="mono-cell">.0 .1 .2 .3 &amp; .255 / subnet</span>
+         </div>
+        </div>
+       </div>
+       <div class="layer" style="background: var(--background); border: var(--rule); display: grid; gap: var(--space-xs);">
+        <span class="mono-label">Administrator Guardrails (Ep. 8 &amp; 10)</span>
+        <ul style="margin: 0; padding-left: var(--space-lg); font-size: 0.875rem; color: var(--on-surface-variant); display: grid; gap: var(--space-xs);">
+         <li>Azure reserves <strong>5 IPs</strong> per subnet (<span class="mono-inline">.0</span> Network, <span class="mono-inline">.1</span> Gateway, <span class="mono-inline">.2/.3</span> DNS, <span class="mono-inline">.255</span> Broadcast) — minimum subnet is <span class="mono-inline">/29</span> (3 usable IPs).</li>
+         <li>Address spaces across peered VNets <strong>must never overlap</strong>.</li>
+         <li><strong>Private DNS Zones</strong> require VNet Links; enable Auto-Registration on workload spokes to register VM A-records automatically.</li>
+        </ul>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <!-- SECTION 2: USER-DEFINED ROUTES (UDR) & NEXT-HOP ROUTING -->
+   <section id="sec-udr" class="section-block">
+    <div class="section-head">
+     <div class="section-head-meta">
+      <span class="mono-label">02 · Packet Routing &amp; User-Defined Routes (Episode 12)</span> <span class="tag">LPM → UDR &gt; BGP &gt; System</span>
+     </div>
+     <h2 class="headline">Azure resolves routes by <strong>Longest Prefix Match</strong>, then overrides system defaults with UDRs</h2>
+     <p class="prose">Every Azure subnet inherits System Default routes for local VNet, peered VNet, and Internet traffic. When compliance requires forcing traffic through a Network Virtual Appliance (NVA) or Azure Firewall (<span class="mono-inline">10.0.1.4</span>), you attach a Route Table with User-Defined Routes. Azure picks the most specific CIDR prefix first; on an exact CIDR tie, <strong>UDR beats BGP, and BGP beats System</strong>.</p>
+    </div>
+    <div class="layer" style="display: grid; gap: var(--space-lg);">
+     <!-- Controls Bar -->
+     <div class="split-7-5">
+      <div style="display: grid; gap: var(--space-md);">
+       <div class="controls-grid">
+        <div class="field">
+         <label for="udr-dest-select">Destination Preset</label> <select id="udr-dest-select" onchange="selectUdrPreset(this.value)"> <option value="10.2.1.20">10.2.1.20 (Spoke 2 DB VM)</option> <option value="10.1.2.50">10.1.2.50 (Same Subnet Peer)</option> <option value="192.168.10.5">192.168.10.5 (On-Premises via BGP)</option> <option value="20.112.52.29">20.112.52.29 (Public Internet)</option> <option value="custom">Custom IPv4 Address…</option> </select>
+        </div>
+        <div class="field">
+         <label for="udr-dest-ip">Target Destination IPv4</label> <input type="text" id="udr-dest-ip" value="10.2.1.20" oninput="evaluateUdrRouting()"> <span class="field-error" id="udr-ip-error"></span>
+        </div>
+       </div>
+       <div>
+        <span class="mono-label" style="margin-bottom: var(--space-xs);">Active User-Defined Routes in Route Table (rt-spoke1-app)</span>
+        <div class="toggle-list">
+         <label class="toggle-item is-checked" id="toggle-wrap-udr-spoke2"> <input type="checkbox" id="chk-udr-spoke2" checked onchange="evaluateUdrRouting()"> <span style="font-size: 0.875rem;"><strong>Route Spoke-to-Spoke via Firewall:</strong> <span class="mono-inline">10.2.0.0/16</span> → Next Hop: <span class="mono-inline">VirtualAppliance (10.0.1.4)</span></span> </label> <label class="toggle-item is-checked" id="toggle-wrap-udr-default"> <input type="checkbox" id="chk-udr-default" checked onchange="evaluateUdrRouting()"> <span style="font-size: 0.875rem;"><strong>Forced Tunnel Default Route:</strong> <span class="mono-inline">0.0.0.0/0</span> → Next Hop: <span class="mono-inline">VirtualAppliance (10.0.1.4)</span></span> </label> <label class="toggle-item" id="toggle-wrap-udr-drop"> <input type="checkbox" id="chk-udr-drop" onchange="evaluateUdrRouting()"> <span style="font-size: 0.875rem;"><strong>Blackhole Public Internet (/0 Drop):</strong> <span class="mono-inline">0.0.0.0/0</span> → Next Hop: <span class="mono-inline">None (Drop)</span></span> </label> <label class="toggle-item is-checked" id="toggle-wrap-ipfwd"> <input type="checkbox" id="chk-nva-ipfwd" checked onchange="evaluateUdrRouting()"> <span style="font-size: 0.875rem;"><strong>NVA NIC IP Forwarding Enabled:</strong> Required for custom Linux/Vendor NVAs to forward packets not destined for <span class="mono-inline">10.0.1.4</span></span> </label>
+        </div>
+       </div>
+      </div>
+      <!-- Next-Hop Verdict & SVG Flow -->
+      <div style="display: grid; gap: var(--space-md);">
+       <div id="udr-verdict-notice" class="notice is-positive">
+        <div class="notice-title">
+         <span id="udr-verdict-badge" class="tag tag-positive">VirtualAppliance</span> <span id="udr-verdict-headline">Next Hop: 10.0.1.4 (Azure Firewall)</span>
+        </div>
+        <p class="helper-text" id="udr-verdict-explain">Both System (VNetPeering) and UDR (VirtualAppliance) match 10.2.0.0/16 (/16 tie). UDR takes precedence over System routes, forwarding the packet to 10.0.1.4.</p>
+       </div>
+       <div class="diagram-frame">
+        <span class="mono-label">Live Packet Forwarding Path</span>
+        <svg class="arch-svg" viewBox="0 0 460 190" role="img" aria-label="UDR Next Hop Packet Flow">
+         <defs>
+          <marker id="udr-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)" />
+          </marker>
+          <marker id="udr-arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--error)" />
+          </marker>
+         </defs>
+         <!-- Source VM -->
+         <rect x="12" y="60" width="115" height="72" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="2" /> <text x="20" y="80" class="svg-text-label">SOURCE NIC</text> <text x="20" y="98" class="svg-text-title">vm-app-01</text> <text x="20" y="116" class="svg-text-mono">10.1.2.10</text> <!-- Hub NVA -->
+         <rect id="udr-svg-nva-box" x="172" y="15" width="120" height="65" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" /> <text x="180" y="34" class="svg-text-label">HUB NVA / AZFW</text> <text x="180" y="51" class="svg-text-title">azfw-hub</text> <text x="180" y="68" class="svg-text-mono">10.0.1.4</text> <!-- Direct / Bypass Cloud -->
+         <rect x="172" y="112" width="120" height="58" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1" /> <text x="180" y="131" class="svg-text-label">AZURE BACKBONE</text> <text id="udr-svg-direct-type" x="180" y="150" class="svg-text-mono">Direct System Path</text> <!-- Destination -->
+         <rect id="udr-svg-dst-box" x="332" y="60" width="116" height="72" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" /> <text x="340" y="80" class="svg-text-label">DESTINATION</text> <text id="udr-svg-dst-ip" x="340" y="99" class="svg-text-mono">10.2.1.20</text> <text id="udr-svg-dst-status" x="340" y="118" class="svg-text-mono">REACHABLE</text> <!-- Dynamic Paths -->
+         <path id="udr-path-nva" d="M 127 84 L 150 84 L 150 48 L 172 48 M 292 48 L 312 48 L 312 84 L 332 84" fill="none" stroke="var(--primary)" stroke-width="2.5" marker-end="url(#udr-arr)" /> <path id="udr-path-direct" d="M 127 108 L 150 108 L 150 140 L 172 140 M 292 140 L 312 140 L 312 108 L 332 108" fill="none" stroke="var(--data-context)" stroke-width="2" stroke-dasharray="4 3" /> <line id="udr-path-drop" x1="127" y1="96" x2="215" y2="96" stroke="var(--error)" stroke-width="2.5" marker-end="url(#udr-arr-red)" style="display: none;" />
+        </svg>
+       </div>
+      </div>
+     </div>
+     <!-- Effective Route Table -->
+     <div style="display: grid; gap: var(--space-xs);">
+      <span class="mono-label">Effective Route Table Evaluation (snet-app → vm-app-01 NIC)</span>
+      <div class="table-wrap">
+       <table class="carbon-table">
+        <thead>
+         <tr>
+          <th>Source</th>
+          <th>State</th>
+          <th>Address Prefix</th>
+          <th class="num-col">Prefix Len</th>
+          <th>Next Hop Type</th>
+          <th>Next Hop IP</th>
+          <th>Evaluation Result</th>
+         </tr>
+        </thead>
+        <tbody id="udr-table-body">
+         <!-- Populated dynamically by JS -->
+        </tbody>
+       </table>
+      </div>
+     </div>
+    </div>
+   </section>
+   <!-- SECTION 3: NETWORK SECURITY GROUP (NSG) EVALUATION ORDER & 5-TUPLE ENGINE -->
+   <section id="sec-nsg" class="section-block">
+    <div class="section-head">
+     <div class="section-head-meta">
+      <span class="mono-label">03 · Network Security Groups (Episode 9)</span> <span class="tag">Stateful · Dual-Boundary</span>
+     </div>
+     <h2 class="headline">Packets must clear <strong>both Subnet and NIC NSGs</strong> — in opposite order for inbound vs outbound</h2>
+     <p class="prose">NSGs evaluate traffic using a <strong>5-tuple</strong> (Source IP, Source Port, Destination IP, Destination Port, Protocol) against rules ordered by priority (<span class="mono-inline">100</span>–<span class="mono-inline">4096</span>; lowest number wins). Because NSGs are <strong>stateful</strong>, return traffic for an established session is automatically permitted. Crucially, inbound traffic hits the <strong>Subnet NSG first</strong> and then the <strong>NIC NSG</strong>, whereas outbound traffic reverses that order.</p>
+    </div>
+    <div class="layer" style="display: grid; gap: var(--space-lg);">
+     <!-- Preset Scenarios -->
+     <div style="display: grid; gap: var(--space-xs);">
+      <span class="mono-label">Test Common Admin Traffic Scenarios</span>
+      <div class="btn-row" role="group" aria-label="NSG Test Presets">
+       <button type="button" class="btn btn-ghost is-active" id="nsg-preset-https" onclick="applyNsgPreset('https')">HTTPS Web → App (Allow Both)</button> <button type="button" class="btn btn-ghost" id="nsg-preset-ssh" onclick="applyNsgPreset('ssh')">SSH from Internet (Subnet Deny)</button> <button type="button" class="btn btn-ghost" id="nsg-preset-nicdeny" onclick="applyNsgPreset('nicdeny')">VNet SQL 1433 (Subnet Allow, NIC Deny)</button> <button type="button" class="btn btn-ghost" id="nsg-preset-probe" onclick="applyNsgPreset('probe')">Azure LB Health Probe (65001)</button> <button type="button" class="btn btn-ghost" id="nsg-preset-outbound" onclick="applyNsgPreset('outbound')">Outbound Internet 443</button>
+      </div>
+     </div>
+     <!-- 5-Tuple Input Bar -->
+     <div class="controls-grid">
+      <div class="field">
+       <label for="nsg-direction">Direction</label> <select id="nsg-direction" onchange="evaluateNsg()"> <option value="Inbound">Inbound (Subnet → NIC)</option> <option value="Outbound">Outbound (NIC → Subnet)</option> </select>
+      </div>
+      <div class="field">
+       <label for="nsg-proto">Protocol</label> <select id="nsg-proto" onchange="evaluateNsg()"> <option value="TCP">TCP</option> <option value="UDP">UDP</option> <option value="ICMP">ICMP</option> </select>
+      </div>
+      <div class="field">
+       <label for="nsg-src-ip">Source IP / Tag</label> <select id="nsg-src-ip" onchange="evaluateNsg()"> <option value="10.1.1.15">10.1.1.15 (VirtualNetwork / Web)</option> <option value="10.1.2.10">10.1.2.10 (VirtualNetwork / App VM)</option> <option value="198.51.100.42">198.51.100.42 (Internet)</option> <option value="168.63.129.16">168.63.129.16 (AzureLoadBalancer)</option> </select>
+      </div>
+      <div class="field">
+       <label for="nsg-dst-ip">Destination IP / ASG</label> <select id="nsg-dst-ip" onchange="evaluateNsg()"> <option value="10.1.2.10">10.1.2.10 (AsgAppServers)</option> <option value="10.2.1.20">10.2.1.20 (VirtualNetwork / DB)</option> <option value="20.112.52.29">20.112.52.29 (Internet)</option> </select>
+      </div>
+      <div class="field">
+       <label for="nsg-dst-port">Destination Port</label> <input type="number" id="nsg-dst-port" value="443" min="1" max="65535" oninput="evaluateNsg()">
+      </div>
+     </div>
+     <!-- Visual Evaluation Pipeline -->
+     <div class="nsg-pipeline" id="nsg-pipeline-box" aria-live="polite">
+      <!-- Populated dynamically by JS -->
+     </div>
+     <!-- Rule Tables Side-by-Side -->
+     <div class="split-6-6">
+      <div style="display: grid; gap: var(--space-xs);">
+       <div style="display: flex; justify-content: space-between; align-items: center;">
+        <span class="mono-label" id="nsg-stage1-title">Stage 1: Subnet NSG (nsg-snet-app)</span> <span class="tag" id="nsg-stage1-tag">Evaluating</span>
+       </div>
+       <div class="table-wrap">
+        <table class="carbon-table">
+         <thead>
+          <tr>
+           <th class="num-col">Prio</th>
+           <th>Rule Name</th>
+           <th>Match (Src → Dst:Port)</th>
+           <th>Action</th>
+          </tr>
+         </thead>
+         <tbody id="nsg-stage1-tbody"></tbody>
+        </table>
+       </div>
+      </div>
+      <div style="display: grid; gap: var(--space-xs);">
+       <div style="display: flex; justify-content: space-between; align-items: center;">
+        <span class="mono-label" id="nsg-stage2-title">Stage 2: NIC NSG (nsg-nic-app01)</span> <span class="tag" id="nsg-stage2-tag">Evaluating</span>
+       </div>
+       <div class="table-wrap">
+        <table class="carbon-table">
+         <thead>
+          <tr>
+           <th class="num-col">Prio</th>
+           <th>Rule Name</th>
+           <th>Match (Src → Dst:Port)</th>
+           <th>Action</th>
+          </tr>
+         </thead>
+         <tbody id="nsg-stage2-tbody"></tbody>
+        </table>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <!-- SECTION 4: LAYER 4 LOAD BALANCER VS LAYER 7 APPLICATION GATEWAY -->
+   <section id="sec-lb-appgw" class="section-block">
+    <div class="section-head">
+     <div class="section-head-meta">
+      <span class="mono-label">04 · Layer 4 vs Layer 7 Traffic Distribution (Episodes 13 &amp; 14)</span> <span class="tag tag-purple">OSI L4 vs L7</span>
+     </div>
+     <h2 class="headline">Load Balancer hashes <strong>5-tuple TCP/UDP flows</strong> while Application Gateway inspects <strong>HTTP paths &amp; TLS</strong></h2>
+     <p class="prose">Choose <strong>Azure Load Balancer (Standard SKU)</strong> for ultra-low-latency Layer 4 passthrough across any TCP/UDP protocol. Choose <strong>Azure Application Gateway v2</strong> when you need an OSI Layer 7 HTTP(S) reverse proxy capable of TLS termination, URL path-based routing, cookie session affinity, and Web Application Firewall (WAF) inspection.</p>
+    </div>
+    <div class="layer" style="display: grid; gap: var(--space-lg);">
+     <div style="display: grid; gap: var(--space-xs);">
+      <span class="mono-label">Simulate Incoming Client Payload</span>
+      <div class="btn-row" role="group" aria-label="Traffic Distribution Scenarios">
+       <button type="button" class="btn btn-ghost is-active" id="lb-btn-media" onclick="setTrafficScenario('media')">GET https://contoso.com/images/hero.png</button> <button type="button" class="btn btn-ghost" id="lb-btn-api" onclick="setTrafficScenario('api')">POST https://contoso.com/api/orders</button> <button type="button" class="btn btn-ghost" id="lb-btn-sql" onclick="setTrafficScenario('sql')">TCP:1433 SQL AlwaysOn Query</button> <button type="button" class="btn btn-ghost" id="lb-btn-sqli" onclick="setTrafficScenario('sqli')">GET /api?id=1%20OR%201=1 (SQLi)</button>
+      </div>
+     </div>
+     <div class="split-6-6">
+      <!-- Layer 4 Card -->
+      <div class="diagram-frame">
+       <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+        <div>
+         <span class="mono-label">OSI Layer 4 · Transport</span>
+         <h3 class="subhead">Azure Load Balancer (Standard)</h3>
+        </div>
+        <span class="tag" id="l4-result-tag">5-Tuple Hash Forward</span>
+       </div>
+       <svg class="arch-svg" viewBox="0 0 480 210" role="img" aria-label="Azure Load Balancer Layer 4 Flow">
+        <defs>
+         <marker id="l4-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)" />
+         </marker>
+        </defs>
+        <rect x="10" y="65" width="110" height="76" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1" /> <text x="20" y="85" class="svg-text-label">FRONTEND IP</text> <text x="20" y="103" class="svg-text-mono">20.44.10.5</text> <text id="l4-svg-port" x="20" y="122" class="svg-text-mono">TCP : 443</text> <rect x="165" y="45" width="145" height="116" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="2" /> <text x="175" y="67" class="svg-text-label">L4 DISTRIBUTION</text> <text x="175" y="86" class="svg-text-title">5-Tuple Hash</text> <text x="175" y="105" class="svg-text-mono">No TLS decrypt</text> <text x="175" y="122" class="svg-text-mono">No URL inspect</text> <text x="175" y="142" class="svg-text-mono">Probe: TCP/HTTP</text> <rect id="l4-pool-a" x="355" y="25" width="115" height="46" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5" /> <text x="364" y="44" class="svg-text-label">BACKEND VM 1</text> <text x="364" y="60" class="svg-text-mono">10.1.2.10</text> <rect id="l4-pool-b" x="355" y="82" width="115" height="46" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1" /> <text x="364" y="101" class="svg-text-label">BACKEND VM 2</text> <text x="364" y="117" class="svg-text-mono">10.1.2.11</text> <rect id="l4-pool-c" x="355" y="139" width="115" height="46" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1" /> <text x="364" y="158" class="svg-text-label">BACKEND VM 3</text> <text x="364" y="174" class="svg-text-mono">10.1.2.12</text> <line x1="120" y1="103" x2="165" y2="103" stroke="var(--primary)" stroke-width="2" marker-end="url(#l4-arr)" /> <line id="l4-route-line" x1="310" y1="103" x2="355" y2="48" stroke="var(--primary)" stroke-width="2.5" marker-end="url(#l4-arr)" />
+       </svg>
+       <p class="helper-text" id="l4-explain">Load Balancer sees only TCP port 443 and IP addresses. It hashes the 5-tuple to pick VM 1 and passes the encrypted TLS stream directly to the VM.</p>
+      </div>
+      <!-- Layer 7 Card -->
+      <div class="diagram-frame">
+       <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+        <div>
+         <span class="mono-label">OSI Layer 7 · Application Proxy</span>
+         <h3 class="subhead">Azure Application Gateway v2 + WAF</h3>
+        </div>
+        <span class="tag tag-purple" id="l7-result-tag">Path Rule: /images/*</span>
+       </div>
+       <svg class="arch-svg" viewBox="0 0 480 210" role="img" aria-label="Azure Application Gateway Layer 7 Flow">
+        <defs>
+         <marker id="l7-arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--data-2)" />
+         </marker>
+         <marker id="l7-arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--error)" />
+         </marker>
+        </defs>
+        <rect x="10" y="65" width="110" height="76" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1" /> <text x="20" y="85" class="svg-text-label">LISTENER</text> <text x="20" y="103" class="svg-text-mono">HTTPS : 443</text> <text id="l7-svg-tls" x="20" y="122" class="svg-text-mono">TLS Terminate</text> <rect id="l7-engine-box" x="160" y="35" width="155" height="136" fill="var(--surface-container)" stroke="var(--data-2)" stroke-width="2" /> <text x="170" y="57" class="svg-text-label">L7 PROXY &amp; WAF</text> <text id="l7-svg-waf" x="170" y="77" class="svg-text-mono">WAF OWASP: PASS</text> <text id="l7-svg-host" x="170" y="97" class="svg-text-mono">Host: contoso.com</text> <text id="l7-svg-path" x="170" y="117" class="svg-text-mono">Path: /images/*</text> <text x="170" y="137" class="svg-text-mono">Cookie Affinity</text> <text x="170" y="155" class="svg-text-mono">X-Forwarded-For</text> <rect id="l7-pool-media" x="355" y="32" width="115" height="62" fill="var(--data-2-container)" stroke="var(--data-2)" stroke-width="1.5" /> <text x="364" y="51" class="svg-text-label">POOL: MEDIA</text> <text x="364" y="69" class="svg-text-mono">/images/*</text> <text x="364" y="84" class="svg-text-mono">Storage / CDN</text> <rect id="l7-pool-api" x="355" y="116" width="115" height="62" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1" /> <text x="364" y="135" class="svg-text-label">POOL: API</text> <text x="364" y="153" class="svg-text-mono">/api/*</text> <text x="364" y="168" class="svg-text-mono">App Service / VMSS</text> <line x1="120" y1="103" x2="160" y2="103" stroke="var(--data-2)" stroke-width="2" marker-end="url(#l7-arr-purple)" /> <line id="l7-route-line" x1="315" y1="103" x2="355" y2="63" stroke="var(--data-2)" stroke-width="2.5" marker-end="url(#l7-arr-purple)" />
+       </svg>
+       <p class="helper-text" id="l7-explain">Application Gateway terminates TLS, inspects the HTTP GET path /images/hero.png, passes WAF validation, and routes specifically to the Media backend pool.</p>
+      </div>
+     </div>
+     <!-- Comparison Matrix -->
+     <div class="table-wrap">
+      <table class="carbon-table">
+       <thead>
+        <tr>
+         <th>Capability</th>
+         <th>Azure Load Balancer (Standard)</th>
+         <th>Azure Application Gateway v2</th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr>
+         <td><strong>OSI Layer &amp; Protocols</strong></td>
+         <td class="mono-cell">Layer 4 (Any TCP / UDP)</td>
+         <td class="mono-cell">Layer 7 (HTTP, HTTPS, HTTP/2, WebSocket)</td>
+        </tr>
+        <tr>
+         <td><strong>Routing Decision</strong></td>
+         <td>5-tuple hash (or 2/3-tuple Source IP affinity)</td>
+         <td>URL path (<span class="mono-inline">/api/*</span>), Host header, HTTP headers</td>
+        </tr>
+        <tr>
+         <td><strong>TLS / SSL Handling</strong></td>
+         <td>Passthrough (backend VMs decrypt)</td>
+         <td>SSL/TLS termination &amp; end-to-end re-encryption</td>
+        </tr>
+        <tr>
+         <td><strong>Security &amp; WAF</strong></td>
+         <td>Requires subnet/NIC NSGs (Default-deny inbound on Standard Public LB)</td>
+         <td>Integrated Web Application Firewall (OWASP Core Rule Set)</td>
+        </tr>
+        <tr>
+         <td><strong>Backend Targets</strong></td>
+         <td>VMs, VMSS in same VNet</td>
+         <td>VMs, VMSS, App Service, AKS, On-Prem IPs, FQDNs</td>
+        </tr>
+        <tr>
+         <td><strong>Zone Redundancy</strong></td>
+         <td>Zone-redundant Frontend + Zonal/Zone-redundant backends</td>
+         <td>Autoscaling &amp; Zone-redundant across Availability Zones</td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </section>
+   <!-- SECTION 5: NETWORK WATCHER DIAGNOSTICS -->
+   <section id="sec-watcher" class="section-block">
+    <div class="section-head">
+     <div class="section-head-meta">
+      <span class="mono-label">05 · Azure Network Watcher Diagnostics (Episode 15)</span> <span class="tag tag-teal">IP Flow Verify &amp; Next Hop</span>
+     </div>
+     <h2 class="headline"><strong>IP Flow Verify</strong> and <strong>Next Hop</strong> pinpoint the exact blocking rule or winning route</h2>
+     <p class="prose">When traffic fails inside an Azure VNet, administrators rely on two non-intrusive control-plane diagnostics in Network Watcher: <strong>IP Flow Verify</strong> evaluates effective NSG rules for a 5-tuple without capturing packets, while <strong>Next Hop</strong> reports the exact winning route and next-hop IP from a VM’s effective route table.</p>
+    </div>
+    <div class="layer" style="display: grid; gap: var(--space-md);">
+     <div class="tab-strip" role="tablist" aria-label="Network Watcher Diagnostic Incidents">
+      <button type="button" class="tab-btn is-active" id="nw-tab-0" onclick="selectWatcherIncident(0)">Incident 01: SQL Port 1433 Blocked (IP Flow Verify)</button> <button type="button" class="tab-btn" id="nw-tab-1" onclick="selectWatcherIncident(1)">Incident 02: Firewall Bypassed (Next Hop)</button> <button type="button" class="tab-btn" id="nw-tab-2" onclick="selectWatcherIncident(2)">Incident 03: Egress Dropped (Next Hop)</button> <button type="button" class="tab-btn" id="nw-tab-3" onclick="selectWatcherIncident(3)">Incident 04: LB Probe Check (IP Flow Verify)</button>
+     </div>
+     <div class="split-5-7">
+      <div style="display: grid; gap: var(--space-md);">
+       <div class="layer" style="background: var(--background); border: var(--rule); display: grid; gap: var(--space-sm);">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+         <span class="mono-label">Diagnostic Input Parameters</span> <span class="tag tag-teal" id="nw-tool-badge">IP Flow Verify</span>
+        </div>
+        <div class="detail-kv-grid" id="nw-params-grid">
+         <!-- Populated by JS -->
+        </div>
+       </div>
+       <div id="nw-remediation-notice" class="notice is-error">
+        <div class="notice-title" id="nw-remediation-title">Root Cause &amp; Remediation</div>
+        <p class="helper-text" id="nw-remediation-body"></p>
+       </div>
+      </div>
+      <div class="code-panel">
+       <div class="code-panel-header">
+        <span class="mono-label" id="nw-output-title">Network Watcher JSON Diagnostic Output</span> <span class="tag tag-error" id="nw-result-pill">access: Deny</span>
+       </div>
+       <pre class="code-pre" id="nw-json-output"></pre>
+      </div>
+     </div>
+    </div>
+   </section>
+   <!-- SECTION 6: PRACTICAL OPERATIONAL WORKFLOWS (AZURE CLI & POWERSHELL) -->
+   <section id="sec-cli" class="section-block">
+    <div class="section-head">
+     <div class="section-head-meta">
+      <span class="mono-label">06 · Operational Runbooks (Episode 7 &amp; Module 2 Workflows)</span> <span class="tag">Azure CLI &amp; PowerShell</span>
+     </div>
+     <h2 class="headline">Repeatable <strong>Azure CLI &amp; PowerShell</strong> operational workflows for administrators</h2>
+     <p class="prose">Switch between <span class="mono-inline">az network</span> (Azure CLI) and <span class="mono-inline">Az.Network</span> (PowerShell) commands for provisioning hub-and-spoke peerings, UDR next hops, NSG rules, Standard Load Balancers, and running Network Watcher diagnostics.</p>
+    </div>
+    <div class="layer" style="display: grid; gap: var(--space-md);">
+     <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+      <div class="btn-row" role="group" aria-label="Shell Language">
+       <button type="button" class="btn btn-primary" id="lang-btn-cli" onclick="setScriptLang('cli')">Azure CLI (az)</button> <button type="button" class="btn btn-secondary" id="lang-btn-ps" onclick="setScriptLang('ps')">PowerShell (Az.Network)</button>
+      </div>
+      <div class="btn-row">
+       <button type="button" class="btn btn-secondary" id="copy-script-btn" onclick="copyCurrentScript()">Copy Workflow Script</button>
+      </div>
+     </div>
+     <div class="tab-strip" role="tablist" aria-label="Operational Workflow Category">
+      <button type="button" class="tab-btn is-active" id="wf-tab-peering" onclick="setScriptWorkflow('peering')">01 VNet &amp; Peering</button> <button type="button" class="tab-btn" id="wf-tab-udr" onclick="setScriptWorkflow('udr')">02 UDR &amp; NVA Route</button> <button type="button" class="tab-btn" id="wf-tab-nsg" onclick="setScriptWorkflow('nsg')">03 NSG 5-Tuple Rule</button> <button type="button" class="tab-btn" id="wf-tab-lb" onclick="setScriptWorkflow('lb')">04 Standard Load Balancer</button> <button type="button" class="tab-btn" id="wf-tab-watcher" onclick="setScriptWorkflow('watcher')">05 Network Watcher</button>
+     </div>
+     <div class="code-panel">
+      <div class="code-panel-header">
+       <span class="mono-label" id="script-panel-label">Azure CLI · Hub-and-Spoke Peering with Gateway Transit</span> <span class="helper-text" id="copy-feedback" role="status" aria-live="polite"></span>
+      </div>
+      <pre class="code-pre" id="script-code-pre"></pre>
+     </div>
+    </div>
+   </section>
+   <!-- FOOTER / SOURCES -->
+   <footer class="page-footer">
+    <span class="mono-label">Curriculum &amp; Source Attribution</span>
+    <p class="helper-text">Grounded in Microsoft Learn Course AZ-104T00-A: Microsoft Azure Administrator (Learning Path: AZ-104: Configure and manage virtual networks for Azure administrators) and the Microsoft Learn AZ-104: Azure Administrator video series (Episodes 8–15: Virtual Networks, Network Security Groups, Azure DNS, VNet Peering, Routes, Load Balancer, Application Gateway, and Network Watcher).</p>
+   </footer>
+  </main>
+  <script>
+    // =========================================================================
+    // 1. HUB-AND-SPOKE PEERING & DNS EXPLORER
+    // =========================================================================
+    const peeringScenarios = {
+      default: {
+        title: `Default VNet Peering (Non-Transitive)`,
+        noticeClass: `notice`,
+        desc: `Hub-to-Spoke 1 and Hub-to-Spoke 2 peerings allow direct VNet communication. However, Spoke 1 cannot reach Spoke 2 or On-Premises because Azure VNet peering is strictly non-transitive.`,
+        onpremStroke: `var(--data-context)`,
+        onpremDash: `4 3`,
+        onpremLabel: `S2S VPN (Hub Only)`,
+        s1Stroke: `var(--primary)`,
+        s2Stroke: `var(--primary)`,
+        s1s2Visible: true,
+        s1s2Stroke: `var(--error)`,
+        s1s2BadgeFill: `var(--error-container)`,
+        s1s2BadgeStroke: `var(--error)`,
+        s1s2Text: `NO DIRECT TRANSIT`,
+        nvaPath: false,
+        dnsPath: false,
+        flags: {
+          hub: { gw: `false`, fwd: `false` },
+          spoke1: { gw: `UseRemoteGateways: false`, fwd: `AllowForwardedTraffic: false` },
+          spoke2: { gw: `UseRemoteGateways: false`, fwd: `AllowForwardedTraffic: false` }
+        }
+      },
+      gateway: {
+        title: `Gateway Transit Enabled (On-Premises Hybrid)`,
+        noticeClass: `notice is-positive`,
+        desc: `Hub sets AllowGatewayTransit=true and Spokes set UseRemoteGateways=true. Spoke 1 and Spoke 2 now share the Hub VPN/ExpressRoute Gateway to reach 192.168.0.0/16 without deploying their own gateways.`,
+        onpremStroke: `var(--positive)`,
+        onpremDash: `none`,
+        onpremLabel: `Transit Active`,
+        s1Stroke: `var(--positive)`,
+        s2Stroke: `var(--positive)`,
+        s1s2Visible: true,
+        s1s2Stroke: `var(--error)`,
+        s1s2BadgeFill: `var(--error-container)`,
+        s1s2BadgeStroke: `var(--error)`,
+        s1s2Text: `STILL NON-TRANSITIVE`,
+        nvaPath: false,
+        dnsPath: false,
+        flags: {
+          hub: { gw: `AllowGatewayTransit: true`, fwd: `false` },
+          spoke1: { gw: `UseRemoteGateways: true`, fwd: `AllowForwardedTraffic: false` },
+          spoke2: { gw: `UseRemoteGateways: true`, fwd: `AllowForwardedTraffic: false` }
+        }
+      },
+      nva: {
+        title: `Hub NVA / Azure Firewall Transit + UDR`,
+        noticeClass: `notice is-positive`,
+        desc: `Spoke-to-Spoke traffic is enabled by pairing UDRs (10.2.0.0/16 -> 10.0.1.4) with AllowForwardedTraffic=true on the hub-spoke peerings. Azure Firewall inspects every packet between Spoke 1 and Spoke 2.`,
+        onpremStroke: `var(--data-context)`,
+        onpremDash: `4 3`,
+        onpremLabel: `S2S VPN`,
+        s1Stroke: `var(--primary)`,
+        s2Stroke: `var(--primary)`,
+        s1s2Visible: true,
+        s1s2Stroke: `var(--positive)`,
+        s1s2BadgeFill: `var(--positive-container)`,
+        s1s2BadgeStroke: `var(--positive)`,
+        s1s2Text: `VIA HUB NVA 10.0.1.4`,
+        nvaPath: true,
+        dnsPath: false,
+        flags: {
+          hub: { gw: `AllowGatewayTransit: true`, fwd: `AllowForwardedTraffic: true` },
+          spoke1: { gw: `UseRemoteGateways: true`, fwd: `AllowForwardedTraffic: true` },
+          spoke2: { gw: `UseRemoteGateways: true`, fwd: `AllowForwardedTraffic: true` }
+        }
+      },
+      dns: {
+        title: `Azure Private DNS Zone Resolution (Ep. 10)`,
+        noticeClass: `notice`,
+        desc: `Linking corp.contoso.internal Private DNS Zone to Hub, Spoke 1, and Spoke 2 lets workloads resolve internal FQDNs (e.g., db.corp.contoso.internal -> 10.2.1.20) across peered VNets without custom DNS VMs.`,
+        onpremStroke: `var(--data-context)`,
+        onpremDash: `4 3`,
+        onpremLabel: `DNS Forwarder`,
+        s1Stroke: `var(--primary)`,
+        s2Stroke: `var(--primary)`,
+        s1s2Visible: false,
+        s1s2Stroke: `var(--data-2)`,
+        s1s2BadgeFill: `var(--data-2-container)`,
+        s1s2BadgeStroke: `var(--data-2)`,
+        s1s2Text: `DNS LINKED`,
+        nvaPath: false,
+        dnsPath: true,
+        flags: {
+          hub: { gw: `DNS Zone Hosted`, fwd: `Link: Resolution Only` },
+          spoke1: { gw: `DNS Link: Enabled`, fwd: `Auto-Registration: true` },
+          spoke2: { gw: `DNS Link: Enabled`, fwd: `Auto-Registration: true` }
+        }
+      }
+    };
+
+    const nodeDetails = {
+      hub: {
+        tag: `vnet-hub-prod`,
+        title: `Hub Virtual Network`,
+        summary: `Central transit and shared services network hosting GatewaySubnet, AzureFirewallSubnet (10.0.1.4), and Private DNS.`,
+        cidr: `10.0.0.0/16`
+      },
+      spoke1: {
+        tag: `vnet-spoke-app`,
+        title: `Spoke 1: Application Workload`,
+        summary: `Hosts snet-web (10.1.1.0/24) and snet-app (10.1.2.0/24). Peers directly to Hub only.`,
+        cidr: `10.1.0.0/16`
+      },
+      spoke2: {
+        tag: `vnet-spoke-data`,
+        title: `Spoke 2: Data & Private Endpoints`,
+        summary: `Hosts snet-db (10.2.1.0/24) and Private Endpoints (10.2.2.0/24). Isolated from Spoke 1 unless routed via Hub NVA.`,
+        cidr: `10.2.0.0/16`
+      },
+      onprem: {
+        tag: `corp-datacenter`,
+        title: `On-Premises Corporate Network`,
+        summary: `Connected via Site-to-Site IPsec VPN or ExpressRoute to Hub GatewaySubnet; advertises 192.168.0.0/16 via BGP.`,
+        cidr: `192.168.0.0/16`
+      }
+    };
+
+    let currentPeeringMode = `default`;
+    let currentInspectedNode = `hub`;
+
+    function setPeeringMode(mode) {
+      if (!peeringScenarios[mode]) return;
+      currentPeeringMode = mode;
+      const sc = peeringScenarios[mode];
+
+      [`default`, `gateway`, `nva`, `dns`].forEach(function (k) {
+        const btn = document.getElementById(`peer-btn-${k}`);
+        if (btn) btn.classList.toggle(`is-active`, k === mode);
+      });
+
+      const notice = document.getElementById(`peering-status-notice`);
+      const titleEl = document.getElementById(`peering-mode-title`);
+      const descEl = document.getElementById(`peering-mode-desc`);
+      if (notice) notice.className = sc.noticeClass;
+      if (titleEl) titleEl.textContent = sc.title;
+      if (descEl) descEl.textContent = sc.desc;
+
+      const linkOnprem = document.getElementById(`svg-link-onprem`);
+      const lblOnprem = document.getElementById(`svg-lbl-onprem`);
+      const linkS1 = document.getElementById(`svg-link-s1`);
+      const linkS2 = document.getElementById(`svg-link-s2`);
+      const linkS1S2 = document.getElementById(`svg-link-s1-s2`);
+      const badgeS1S2 = document.getElementById(`svg-badge-s1-s2`);
+      const txtS1S2 = document.getElementById(`svg-txt-s1-s2`);
+      const pathNva = document.getElementById(`svg-path-nva`);
+      const pathDns = document.getElementById(`svg-path-dns`);
+
+      if (linkOnprem) {
+        linkOnprem.setAttribute(`stroke`, sc.onpremStroke);
+        linkOnprem.setAttribute(`stroke-dasharray`, sc.onpremDash === `none` ? `` : sc.onpremDash);
+      }
+      if (lblOnprem) lblOnprem.textContent = sc.onpremLabel;
+      if (linkS1) linkS1.setAttribute(`stroke`, sc.s1Stroke);
+      if (linkS2) linkS2.setAttribute(`stroke`, sc.s2Stroke);
+
+      if (linkS1S2) {
+        linkS1S2.style.display = sc.s1s2Visible ? `block` : `none`;
+        linkS1S2.setAttribute(`stroke`, sc.s1s2Stroke);
+      }
+      if (badgeS1S2) {
+        badgeS1S2.style.display = sc.s1s2Visible ? `block` : `none`;
+        badgeS1S2.setAttribute(`fill`, sc.s1s2BadgeFill);
+        badgeS1S2.setAttribute(`stroke`, sc.s1s2BadgeStroke);
+      }
+      if (txtS1S2) {
+        txtS1S2.style.display = sc.s1s2Visible ? `block` : `none`;
+        txtS1S2.textContent = sc.s1s2Text;
+      }
+      if (pathNva) pathNva.style.display = sc.nvaPath ? `block` : `none`;
+      if (pathDns) pathDns.style.display = sc.dnsPath ? `block` : `none`;
+
+      inspectNode(currentInspectedNode);
+    }
+
+    function handleNodeKey(event, nodeKey) {
+      if (event.key === `Enter` || event.key === ` `) {
+        event.preventDefault();
+        inspectNode(nodeKey);
+      }
+    }
+
+    function inspectNode(nodeKey) {
+      if (!nodeDetails[nodeKey]) return;
+      currentInspectedNode = nodeKey;
+      const info = nodeDetails[nodeKey];
+      const sc = peeringScenarios[currentPeeringMode];
+
+      const tagEl = document.getElementById(`node-inspector-tag`);
+      const titleEl = document.getElementById(`node-inspector-title`);
+      const sumEl = document.getElementById(`node-inspector-summary`);
+      const flagsEl = document.getElementById(`node-inspector-flags`);
+
+      if (tagEl) tagEl.textContent = info.tag;
+      if (titleEl) titleEl.textContent = info.title;
+      if (sumEl) sumEl.textContent = info.summary;
+
+      let f1 = `BGP Peer: 65010`;
+      let f2 = `Gateway: Site-to-Site IPsec`;
+      if (nodeKey !== `onprem` && sc.flags[nodeKey]) {
+        f1 = sc.flags[nodeKey].gw;
+        f2 = sc.flags[nodeKey].fwd;
+      }
+
+      if (flagsEl) {
+        flagsEl.innerHTML = `
+          <div>
+            <span class="mono-label">Address Space</span>
+            <span class="mono-cell">${info.cidr}</span>
+          </div>
+          <div>
+            <span class="mono-label">Peering / Transit Flag</span>
+            <span class="mono-cell">${f1}</span>
+          </div>
+          <div>
+            <span class="mono-label">Forwarding / DNS</span>
+            <span class="mono-cell">${f2}</span>
+          </div>
+          <div>
+            <span class="mono-label">Azure Reserved IPs</span>
+            <span class="mono-cell">.0 .1 .2 .3 &amp; .255 / subnet</span>
+          </div>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // 2. USER-DEFINED ROUTES (UDR) & LONGEST PREFIX MATCH ENGINE
+    // =========================================================================
+    function ipToUint32(ipStr) {
+      const parts = ipStr.trim().split(`.`);
+      if (parts.length !== 4) return null;
+      let val = 0;
+      for (let i = 0; i < 4; i++) {
+        if (!/^\d+$/.test(parts[i])) return null;
+        const n = Number(parts[i]);
+        if (n < 0 || n > 255) return null;
+        val = (val * 256) + n;
+      }
+      return val >>> 0;
+    }
+
+    function cidrMatches(ipUint, cidrStr) {
+      const segs = cidrStr.split(`/`);
+      const netUint = ipToUint32(segs[0]);
+      const prefix = Number(segs[1]);
+      if (netUint === null || isNaN(prefix)) return false;
+      if (prefix === 0) return true;
+      const mask = (~((1 << (32 - prefix)) - 1)) >>> 0;
+      return (ipUint & mask) === (netUint & mask);
+    }
+
+    function selectUdrPreset(val) {
+      const input = document.getElementById(`udr-dest-ip`);
+      if (!input) return;
+      if (val !== `custom`) {
+        input.value = val;
+        evaluateUdrRouting();
+      } else {
+        input.focus();
+      }
+    }
+
+    function evaluateUdrRouting() {
+      const ipInput = document.getElementById(`udr-dest-ip`);
+      const errEl = document.getElementById(`udr-ip-error`);
+      if (!ipInput) return;
+
+      const ipStr = ipInput.value.trim();
+      const ipUint = ipToUint32(ipStr);
+
+      if (ipUint === null) {
+        ipInput.classList.add(`has-error`);
+        if (errEl) errEl.textContent = `Enter a valid IPv4 address (e.g., 10.2.1.20).`;
+        return;
+      }
+      ipInput.classList.remove(`has-error`);
+      if (errEl) errEl.textContent = ``;
+
+      const useUdrSpoke2 = Boolean(document.getElementById(`chk-udr-spoke2`) && document.getElementById(`chk-udr-spoke2`).checked);
+      const useUdrDefault = Boolean(document.getElementById(`chk-udr-default`) && document.getElementById(`chk-udr-default`).checked);
+      const useUdrDrop = Boolean(document.getElementById(`chk-udr-drop`) && document.getElementById(`chk-udr-drop`).checked);
+      const ipFwdEnabled = Boolean(document.getElementById(`chk-nva-ipfwd`) && document.getElementById(`chk-nva-ipfwd`).checked);
+
+      // Update toggle border states
+      const wrapMap = [
+        [`toggle-wrap-udr-spoke2`, useUdrSpoke2],
+        [`toggle-wrap-udr-default`, useUdrDefault],
+        [`toggle-wrap-udr-drop`, useUdrDrop],
+        [`toggle-wrap-ipfwd`, ipFwdEnabled]
+      ];
+      wrapMap.forEach(function (pair) {
+        const el = document.getElementById(pair[0]);
+        if (el) el.classList.toggle(`is-checked`, pair[1]);
+      });
+
+      // Build active route list with precedence weights: UDR=3, BGP=2, System=1
+      const routes = [
+        { source: `System`, prioWeight: 1, prefix: `10.1.0.0/16`, len: 16, nextHopType: `VnetLocal`, nextHopIp: `—` },
+        { source: `System`, prioWeight: 1, prefix: `10.0.0.0/16`, len: 16, nextHopType: `VNetPeering`, nextHopIp: `—` },
+        { source: `System`, prioWeight: 1, prefix: `10.2.0.0/16`, len: 16, nextHopType: `VNetPeering`, nextHopIp: `—` },
+        { source: `BGP`, prioWeight: 2, prefix: `192.168.0.0/16`, len: 16, nextHopType: `VirtualNetworkGateway`, nextHopIp: `10.0.0.4` },
+        { source: `System`, prioWeight: 1, prefix: `0.0.0.0/0`, len: 0, nextHopType: `Internet`, nextHopIp: `—` }
+      ];
+
+      if (useUdrSpoke2) {
+        routes.unshift({ source: `User (UDR)`, prioWeight: 3, prefix: `10.2.0.0/16`, len: 16, nextHopType: `VirtualAppliance`, nextHopIp: `10.0.1.4` });
+      }
+      if (useUdrDrop) {
+        routes.unshift({ source: `User (UDR)`, prioWeight: 3, prefix: `0.0.0.0/0`, len: 0, nextHopType: `None`, nextHopIp: `—` });
+      } else if (useUdrDefault) {
+        routes.unshift({ source: `User (UDR)`, prioWeight: 3, prefix: `0.0.0.0/0`, len: 0, nextHopType: `VirtualAppliance`, nextHopIp: `10.0.1.4` });
+      }
+
+      // Evaluate matches
+      const matched = [];
+      routes.forEach(function (r, idx) {
+        r.id = idx;
+        r.matches = cidrMatches(ipUint, r.prefix);
+        if (r.matches) matched.push(r);
+      });
+
+      // Pick winner: highest prefix length, then highest prioWeight
+      matched.sort(function (a, b) {
+        if (b.len !== a.len) return b.len - a.len;
+        return b.prioWeight - a.prioWeight;
+      });
+      const winner = matched[0];
+
+      // Render table rows
+      const tbody = document.getElementById(`udr-table-body`);
+      if (tbody) {
+        tbody.innerHTML = routes.map(function (r) {
+          const isWinner = winner && r.id === winner.id;
+          const isShadowed = !isWinner && r.matches;
+          let rowClass = ``;
+          let stateText = `<span class="tag tag-neutral">Active</span>`;
+          let evalNote = `Does not match ${ipStr}`;
+
+          if (isWinner) {
+            rowClass = r.nextHopType === `None` ? `row-denied` : `row-allowed`;
+            stateText = `<span class="tag ${r.nextHopType === `None` ? `tag-error` : `tag-positive`}">Winner</span>`;
+            evalNote = `Selected (/${r.len} LPM, ${r.source})`;
+          } else if (isShadowed) {
+            rowClass = `row-dimmed`;
+            stateText = `<span class="tag tag-neutral">Invalidated</span>`;
+            evalNote = `Overridden by /${winner.len} ${winner.source}`;
+          }
+
+          return `
+            <tr class="${rowClass}">
+              <td>${r.source}</td>
+              <td>${stateText}</td>
+              <td class="mono-cell">${r.prefix}</td>
+              <td class="num-col">/${r.len}</td>
+              <td class="mono-cell">${r.nextHopType}</td>
+              <td class="mono-cell">${r.nextHopIp}</td>
+              <td>${evalNote}</td>
+            </tr>
+          `;
+        }).join(``);
+      }
+
+      // Update Verdict Notice & SVG
+      const notice = document.getElementById(`udr-verdict-notice`);
+      const badge = document.getElementById(`udr-verdict-badge`);
+      const headline = document.getElementById(`udr-verdict-headline`);
+      const explain = document.getElementById(`udr-verdict-explain`);
+      const svgDstIp = document.getElementById(`udr-svg-dst-ip`);
+      const svgDstStatus = document.getElementById(`udr-svg-dst-status`);
+      const svgDirectType = document.getElementById(`udr-svg-direct-type`);
+      const pathNva = document.getElementById(`udr-path-nva`);
+      const pathDirect = document.getElementById(`udr-path-direct`);
+      const pathDrop = document.getElementById(`udr-path-drop`);
+
+      if (svgDstIp) svgDstIp.textContent = ipStr;
+
+      if (!winner) return;
+
+      const isNva = winner.nextHopType === `VirtualAppliance`;
+      const isDrop = winner.nextHopType === `None`;
+
+      if (isDrop) {
+        if (notice) notice.className = `notice is-error`;
+        if (badge) { badge.className = `tag tag-error`; badge.textContent = `None (Blackhole)`; }
+        if (headline) headline.textContent = `Packet Dropped at Source NIC`;
+        if (explain) explain.textContent = `UDR ${winner.prefix} with NextHopType=None overrides the System Internet route and drops traffic to ${ipStr}.`;
+        if (svgDstStatus) svgDstStatus.textContent = `DROPPED`;
+        if (pathNva) pathNva.style.display = `none`;
+        if (pathDirect) pathDirect.style.display = `none`;
+        if (pathDrop) pathDrop.style.display = `block`;
+      } else if (isNva && !ipFwdEnabled) {
+        if (notice) notice.className = `notice is-warning`;
+        if (badge) { badge.className = `tag tag-warning`; badge.textContent = `VirtualAppliance (Blocked at NVA)`; }
+        if (headline) headline.textContent = `Next Hop: 10.0.1.4 — Dropped by NVA NIC!`;
+        if (explain) explain.textContent = `UDR sends packet to 10.0.1.4, but IP Forwarding is disabled on the NVA NIC, so Azure drops packets whose destination IP is ${ipStr}.`;
+        if (svgDstStatus) svgDstStatus.textContent = `NVA DROP`;
+        if (pathNva) pathNva.style.display = `block`;
+        if (pathDirect) pathDirect.style.display = `none`;
+        if (pathDrop) pathDrop.style.display = `none`;
+      } else if (isNva) {
+        if (notice) notice.className = `notice is-positive`;
+        if (badge) { badge.className = `tag tag-positive`; badge.textContent = `VirtualAppliance`; }
+        if (headline) headline.textContent = `Next Hop: 10.0.1.4 (Azure Firewall / NVA)`;
+        if (explain) explain.textContent = `Winning route ${winner.prefix} (${winner.source}) steers ${ipStr} through Hub NVA 10.0.1.4 with IP Forwarding enabled.`;
+        if (svgDstStatus) svgDstStatus.textContent = `INSPECTED`;
+        if (pathNva) pathNva.style.display = `block`;
+        if (pathDirect) pathDirect.style.display = `none`;
+        if (pathDrop) pathDrop.style.display = `none`;
+      } else {
+        if (notice) notice.className = `notice`;
+        if (badge) { badge.className = `tag`; badge.textContent = winner.nextHopType; }
+        if (headline) headline.textContent = `Next Hop: ${winner.nextHopType} ${winner.nextHopIp !== `—` ? `(${winner.nextHopIp})` : ``}`;
+        if (explain) explain.textContent = `No higher-precedence UDR matched ${ipStr} more specifically than ${winner.prefix} (${winner.source}). Traffic follows ${winner.nextHopType}.`;
+        if (svgDstStatus) svgDstStatus.textContent = `REACHABLE`;
+        if (svgDirectType) svgDirectType.textContent = winner.nextHopType;
+        if (pathNva) pathNva.style.display = `none`;
+        if (pathDirect) pathDirect.style.display = `block`;
+        if (pathDrop) pathDrop.style.display = `none`;
+      }
+    }
+
+    // =========================================================================
+    // 3. NSG 5-TUPLE & EVALUATION ORDER SIMULATOR
+    // =========================================================================
+    const nsgRulesData = {
+      Inbound: {
+        subnet: [
+          { prio: 100, name: `Allow-HTTPS-From-VNet`, proto: `TCP`, src: `VirtualNetwork`, dst: `Any`, port: `443`, action: `Allow` },
+          { prio: 200, name: `Allow-SQL-From-VNet`, proto: `TCP`, src: `VirtualNetwork`, dst: `Any`, port: `1433`, action: `Allow` },
+          { prio: 300, name: `Deny-SSH-From-Internet`, proto: `TCP`, src: `Internet`, dst: `Any`, port: `22`, action: `Deny` },
+          { prio: 65000, name: `AllowVnetInBound (Default)`, proto: `Any`, src: `VirtualNetwork`, dst: `VirtualNetwork`, port: `*`, action: `Allow` },
+          { prio: 65001, name: `AllowAzureLoadBalancerInBound`, proto: `Any`, src: `AzureLoadBalancer`, dst: `Any`, port: `*`, action: `Allow` },
+          { prio: 65500, name: `DenyAllInBound (Default)`, proto: `Any`, src: `Any`, dst: `Any`, port: `*`, action: `Deny` }
+        ],
+        nic: [
+          { prio: 100, name: `Allow-HTTPS-To-AppASG`, proto: `TCP`, src: `VirtualNetwork`, dst: `AsgAppServers`, port: `443`, action: `Allow` },
+          { prio: 200, name: `Deny-SQL-Direct-To-AppNIC`, proto: `TCP`, src: `VirtualNetwork`, dst: `Any`, port: `1433`, action: `Deny` },
+          { prio: 65000, name: `AllowVnetInBound (Default)`, proto: `Any`, src: `VirtualNetwork`, dst: `VirtualNetwork`, port: `*`, action: `Allow` },
+          { prio: 65001, name: `AllowAzureLoadBalancerInBound`, proto: `Any`, src: `AzureLoadBalancer`, dst: `Any`, port: `*`, action: `Allow` },
+          { prio: 65500, name: `DenyAllInBound (Default)`, proto: `Any`, src: `Any`, dst: `Any`, port: `*`, action: `Deny` }
+        ]
+      },
+      Outbound: {
+        nic: [
+          { prio: 100, name: `Allow-App-Outbound-HTTPS`, proto: `TCP`, src: `Any`, dst: `Internet`, port: `443`, action: `Allow` },
+          { prio: 200, name: `Deny-App-Outbound-RDP`, proto: `TCP`, src: `Any`, dst: `Any`, port: `3389`, action: `Deny` },
+          { prio: 65000, name: `AllowVnetOutBound (Default)`, proto: `Any`, src: `VirtualNetwork`, dst: `VirtualNetwork`, port: `*`, action: `Allow` },
+          { prio: 65001, name: `AllowInternetOutBound (Default)`, proto: `Any`, src: `Any`, dst: `Internet`, port: `*`, action: `Allow` },
+          { prio: 65500, name: `DenyAllOutBound (Default)`, proto: `Any`, src: `Any`, dst: `Any`, port: `*`, action: `Deny` }
+        ],
+        subnet: [
+          { prio: 100, name: `Allow-Subnet-HTTPS-Egress`, proto: `TCP`, src: `VirtualNetwork`, dst: `Internet`, port: `443`, action: `Allow` },
+          { prio: 65000, name: `AllowVnetOutBound (Default)`, proto: `Any`, src: `VirtualNetwork`, dst: `VirtualNetwork`, port: `*`, action: `Allow` },
+          { prio: 65001, name: `AllowInternetOutBound (Default)`, proto: `Any`, src: `Any`, dst: `Internet`, port: `*`, action: `Allow` },
+          { prio: 65500, name: `DenyAllOutBound (Default)`, proto: `Any`, src: `Any`, dst: `Any`, port: `*`, action: `Deny` }
+        ]
+      }
+    };
+
+    function ipTagsFor(ip) {
+      if (ip === `10.1.1.15` || ip === `10.1.2.10` || ip === `10.2.1.20`) {
+        const tags = [`Any`, `VirtualNetwork`];
+        if (ip === `10.1.2.10`) tags.push(`AsgAppServers`);
+        return tags;
+      }
+      if (ip === `168.63.129.16`) return [`Any`, `AzureLoadBalancer`];
+      return [`Any`, `Internet`];
+    }
+
+    function evalRuleList(rules, tuple) {
+      let matchedRule = null;
+      for (let i = 0; i < rules.length; i++) {
+        const r = rules[i];
+        const protoOk = r.proto === `Any` || r.proto === tuple.proto;
+        const srcOk = tuple.srcTags.indexOf(r.src) !== -1;
+        const dstOk = tuple.dstTags.indexOf(r.dst) !== -1;
+        const portOk = r.port === `*` || Number(r.port) === tuple.port;
+        if (protoOk && srcOk && dstOk && portOk) {
+          matchedRule = r;
+          break;
+        }
+      }
+      return matchedRule;
+    }
+
+    function applyNsgPreset(preset) {
+      [`https`, `ssh`, `nicdeny`, `probe`, `outbound`].forEach(function (k) {
+        const btn = document.getElementById(`nsg-preset-${k}`);
+        if (btn) btn.classList.toggle(`is-active`, k === preset);
+      });
+
+      const dir = document.getElementById(`nsg-direction`);
+      const proto = document.getElementById(`nsg-proto`);
+      const src = document.getElementById(`nsg-src-ip`);
+      const dst = document.getElementById(`nsg-dst-ip`);
+      const port = document.getElementById(`nsg-dst-port`);
+      if (!dir || !proto || !src || !dst || !port) return;
+
+      if (preset === `https`) {
+        dir.value = `Inbound`; proto.value = `TCP`; src.value = `10.1.1.15`; dst.value = `10.1.2.10`; port.value = `443`;
+      } else if (preset === `ssh`) {
+        dir.value = `Inbound`; proto.value = `TCP`; src.value = `198.51.100.42`; dst.value = `10.1.2.10`; port.value = `22`;
+      } else if (preset === `nicdeny`) {
+        dir.value = `Inbound`; proto.value = `TCP`; src.value = `10.1.1.15`; dst.value = `10.1.2.10`; port.value = `1433`;
+      } else if (preset === `probe`) {
+        dir.value = `Inbound`; proto.value = `TCP`; src.value = `168.63.129.16`; dst.value = `10.1.2.10`; port.value = `80`;
+      } else if (preset === `outbound`) {
+        dir.value = `Outbound`; proto.value = `TCP`; src.value = `10.1.2.10`; dst.value = `20.112.52.29`; port.value = `443`;
+      }
+      evaluateNsg();
+    }
+
+    function renderNsgTable(tbodyId, rules, matchedRule, skipped) {
+      const tbody = document.getElementById(tbodyId);
+      if (!tbody) return;
+      tbody.innerHTML = rules.map(function (r) {
+        const isMatch = !skipped && matchedRule && r.prio === matchedRule.prio && r.name === matchedRule.name;
+        let rowClass = skipped ? `row-dimmed` : ``;
+        if (isMatch) {
+          rowClass = r.action === `Allow` ? `row-allowed` : `row-denied`;
+        }
+        const badgeClass = r.action === `Allow` ? `tag-positive` : `tag-error`;
+        return `
+          <tr class="${rowClass}">
+            <td class="num-col">${r.prio}</td>
+            <td>${r.name}</td>
+            <td class="mono-cell">${r.proto} &middot; ${r.src} &rarr; ${r.dst}:${r.port}</td>
+            <td><span class="tag ${badgeClass}">${r.action}</span></td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    function evaluateNsg() {
+      const dirEl = document.getElementById(`nsg-direction`);
+      const protoEl = document.getElementById(`nsg-proto`);
+      const srcEl = document.getElementById(`nsg-src-ip`);
+      const dstEl = document.getElementById(`nsg-dst-ip`);
+      const portEl = document.getElementById(`nsg-dst-port`);
+      if (!dirEl || !protoEl || !srcEl || !dstEl || !portEl) return;
+
+      const direction = dirEl.value;
+      const portNum = Math.max(1, Math.min(65535, Number(portEl.value) || 443));
+      const tuple = {
+        proto: protoEl.value,
+        srcTags: ipTagsFor(srcEl.value),
+        dstTags: ipTagsFor(dstEl.value),
+        port: portNum
+      };
+
+      const isInbound = direction === `Inbound`;
+      const stage1Name = isInbound ? `Subnet NSG (nsg-snet-app)` : `NIC NSG (nsg-nic-app01)`;
+      const stage2Name = isInbound ? `NIC NSG (nsg-nic-app01)` : `Subnet NSG (nsg-snet-app)`;
+      const stage1Rules = isInbound ? nsgRulesData.Inbound.subnet : nsgRulesData.Outbound.nic;
+      const stage2Rules = isInbound ? nsgRulesData.Inbound.nic : nsgRulesData.Outbound.subnet;
+
+      const match1 = evalRuleList(stage1Rules, tuple);
+      const stage1Allowed = match1 && match1.action === `Allow`;
+      const match2 = stage1Allowed ? evalRuleList(stage2Rules, tuple) : null;
+      const finalAllow = Boolean(stage1Allowed && match2 && match2.action === `Allow`);
+
+      // Update Table Headers
+      const s1Title = document.getElementById(`nsg-stage1-title`);
+      const s2Title = document.getElementById(`nsg-stage2-title`);
+      const s1Tag = document.getElementById(`nsg-stage1-tag`);
+      const s2Tag = document.getElementById(`nsg-stage2-tag`);
+
+      if (s1Title) s1Title.textContent = `Stage 1: ${stage1Name}`;
+      if (s2Title) s2Title.textContent = `Stage 2: ${stage2Name}`;
+
+      if (s1Tag) {
+        s1Tag.className = `tag ${stage1Allowed ? `tag-positive` : `tag-error`}`;
+        s1Tag.textContent = stage1Allowed ? `Allow (${match1.prio})` : `Deny (${match1 ? match1.prio : `-`})`;
+      }
+      if (s2Tag) {
+        if (!stage1Allowed) {
+          s2Tag.className = `tag tag-neutral`;
+          s2Tag.textContent = `Skipped`;
+        } else {
+          s2Tag.className = `tag ${finalAllow ? `tag-positive` : `tag-error`}`;
+          s2Tag.textContent = finalAllow ? `Allow (${match2.prio})` : `Deny (${match2.prio})`;
+        }
+      }
+
+      renderNsgTable(`nsg-stage1-tbody`, stage1Rules, match1, false);
+      renderNsgTable(`nsg-stage2-tbody`, stage2Rules, match2, !stage1Allowed);
+
+      // Render Pipeline Box
+      const pipe = document.getElementById(`nsg-pipeline-box`);
+      if (pipe) {
+        const startLabel = isInbound ? `Source Packet` : `VM NIC Origin`;
+        const endLabel = isInbound ? `VM NIC Delivery` : `Network Egress`;
+
+        pipe.innerHTML = `
+          <div class="pipeline-stage">
+            <span class="mono-label">${startLabel}</span>
+            <strong>${tuple.proto} : ${tuple.port}</strong>
+            <span class="mono-cell">${srcEl.value}</span>
+            <span class="helper-text">&rarr; ${dstEl.value}</span>
+          </div>
+          <div class="pipeline-arrow">&rarr;</div>
+          <div class="pipeline-stage ${stage1Allowed ? `is-allow` : `is-deny`}">
+            <span class="mono-label">1. ${isInbound ? `Subnet NSG` : `NIC NSG`}</span>
+            <strong>${stage1Allowed ? `ALLOWED` : `DENIED`}</strong>
+            <span class="mono-cell">Rule ${match1.prio}: ${match1.name}</span>
+            <span class="helper-text">${stage1Allowed ? `Proceeds to Stage 2` : `Packet dropped at Stage 1`}</span>
+          </div>
+          <div class="pipeline-arrow">&rarr;</div>
+          <div class="pipeline-stage ${!stage1Allowed ? `is-skipped` : (finalAllow ? `is-allow` : `is-deny`)}">
+            <span class="mono-label">2. ${isInbound ? `NIC NSG` : `Subnet NSG`}</span>
+            <strong>${!stage1Allowed ? `SKIPPED` : (finalAllow ? `ALLOWED` : `DENIED`)}</strong>
+            <span class="mono-cell">${!stage1Allowed ? `Never evaluated` : `Rule ${match2.prio}: ${match2.name}`}</span>
+            <span class="helper-text">${!stage1Allowed ? `Blocked upstream` : (finalAllow ? `Passes both boundaries` : `Blocked at Stage 2`)}</span>
+          </div>
+          <div class="pipeline-arrow">&rarr;</div>
+          <div class="pipeline-stage ${finalAllow ? `is-allow` : `is-deny`}">
+            <span class="mono-label">${endLabel}</span>
+            <strong>${finalAllow ? `DELIVERED` : `DROPPED`}</strong>
+            <span class="helper-text">${finalAllow ? `Stateful: return traffic automatically permitted.` : `Connection fails; logged in NSG Flow Logs.`}</span>
+          </div>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // 4. LAYER 4 LOAD BALANCER VS LAYER 7 APPLICATION GATEWAY
+    // =========================================================================
+    const trafficScenarios = {
+      media: {
+        l4Port: `TCP : 443`,
+        l4Tag: `5-Tuple Hash Forward`,
+        l4TagClass: `tag`,
+        l4TargetY: `48`,
+        l4PoolHighlight: `a`,
+        l4Explain: `Load Balancer sees only TCP port 443 and IP addresses. It hashes the 5-tuple to pick Backend VM 1 and forwards the encrypted TLS stream directly.`,
+        l7Tag: `Path Rule: /images/*`,
+        l7TagClass: `tag tag-purple`,
+        l7Waf: `WAF OWASP: PASS`,
+        l7Path: `Path: /images/*`,
+        l7PoolHighlight: `media`,
+        l7TargetY: `63`,
+        l7Blocked: false,
+        l7Explain: `Application Gateway terminates TLS, inspects the HTTP GET path /images/hero.png, passes WAF validation, and routes specifically to the Media backend pool.`
+      },
+      api: {
+        l4Port: `TCP : 443`,
+        l4Tag: `5-Tuple Hash Forward`,
+        l4TagClass: `tag`,
+        l4TargetY: `105`,
+        l4PoolHighlight: `b`,
+        l4Explain: `Load Balancer cannot read the /api/orders URL. It hashes the client source port + IP and sends the TCP stream to Backend VM 2.`,
+        l7Tag: `Path Rule: /api/*`,
+        l7TagClass: `tag tag-purple`,
+        l7Waf: `WAF OWASP: PASS`,
+        l7Path: `Path: /api/*`,
+        l7PoolHighlight: `api`,
+        l7TargetY: `147`,
+        l7Blocked: false,
+        l7Explain: `Application Gateway decrypts HTTPS, matches the /api/* URL path rule, injects X-Forwarded-For, and forwards to the dedicated API Compute pool.`
+      },
+      sql: {
+        l4Port: `TCP : 1433`,
+        l4Tag: `L4 SQL Supported`,
+        l4TagClass: `tag tag-positive`,
+        l4TargetY: `162`,
+        l4PoolHighlight: `c`,
+        l4Explain: `Azure Load Balancer supports any TCP/UDP protocol — ideal for internal SQL Server AlwaysOn listeners on TCP port 1433.`,
+        l7Tag: `Unsupported Protocol`,
+        l7TagClass: `tag tag-error`,
+        l7Waf: `HTTP/HTTPS ONLY`,
+        l7Path: `TCP:1433 Rejected`,
+        l7PoolHighlight: `none`,
+        l7TargetY: `103`,
+        l7Blocked: true,
+        l7Explain: `Application Gateway only listens on HTTP/HTTPS/WebSocket (Layer 7). It cannot load-balance raw TCP database protocols like SQL TDS 1433.`
+      },
+      sqli: {
+        l4Port: `TCP : 443`,
+        l4Tag: `Forwards Malicious Payload`,
+        l4TagClass: `tag tag-warning`,
+        l4TargetY: `48`,
+        l4PoolHighlight: `a`,
+        l4Explain: `Because Load Balancer does not inspect Layer 7 HTTP bodies or query strings, the SQL injection payload passes straight through to Backend VM 1.`,
+        l7Tag: `WAF Blocked (403)`,
+        l7TagClass: `tag tag-error`,
+        l7Waf: `WAF: BLOCK SQLi (942100)`,
+        l7Path: `Path: /api?id=1 OR 1=1`,
+        l7PoolHighlight: `none`,
+        l7TargetY: `103`,
+        l7Blocked: true,
+        l7Explain: `Application Gateway WAF (Prevention Mode) detects OWASP SQL Injection rule 942100 in the decrypted query string and returns HTTP 403 before traffic reaches any backend.`
+      }
+    };
+
+    function setTrafficScenario(key) {
+      const sc = trafficScenarios[key];
+      if (!sc) return;
+
+      [`media`, `api`, `sql`, `sqli`].forEach(function (k) {
+        const btn = document.getElementById(`lb-btn-${k}`);
+        if (btn) btn.classList.toggle(`is-active`, k === key);
+      });
+
+      const l4Tag = document.getElementById(`l4-result-tag`);
+      const l4Port = document.getElementById(`l4-svg-port`);
+      const l4Line = document.getElementById(`l4-route-line`);
+      const l4Exp = document.getElementById(`l4-explain`);
+
+      if (l4Tag) { l4Tag.className = sc.l4TagClass; l4Tag.textContent = sc.l4Tag; }
+      if (l4Port) l4Port.textContent = sc.l4Port;
+      if (l4Line) l4Line.setAttribute(`y2`, sc.l4TargetY);
+      if (l4Exp) l4Exp.textContent = sc.l4Explain;
+
+      [`a`, `b`, `c`].forEach(function (p) {
+        const el = document.getElementById(`l4-pool-${p}`);
+        if (el) {
+          const active = p === sc.l4PoolHighlight;
+          el.setAttribute(`fill`, active ? `var(--primary-container)` : `var(--surface-container)`);
+          el.setAttribute(`stroke`, active ? `var(--primary)` : `var(--outline)`);
+          el.setAttribute(`stroke-width`, active ? `1.5` : `1`);
+        }
+      });
+
+      const l7Tag = document.getElementById(`l7-result-tag`);
+      const l7Waf = document.getElementById(`l7-svg-waf`);
+      const l7Path = document.getElementById(`l7-svg-path`);
+      const l7Line = document.getElementById(`l7-route-line`);
+      const l7Exp = document.getElementById(`l7-explain`);
+      const l7Eng = document.getElementById(`l7-engine-box`);
+      const poolMedia = document.getElementById(`l7-pool-media`);
+      const poolApi = document.getElementById(`l7-pool-api`);
+
+      if (l7Tag) { l7Tag.className = sc.l7TagClass; l7Tag.textContent = sc.l7Tag; }
+      if (l7Waf) l7Waf.textContent = sc.l7Waf;
+      if (l7Path) l7Path.textContent = sc.l7Path;
+      if (l7Exp) l7Exp.textContent = sc.l7Explain;
+      if (l7Eng) l7Eng.setAttribute(`stroke`, sc.l7Blocked ? `var(--error)` : `var(--data-2)`);
+
+      if (l7Line) {
+        l7Line.style.display = sc.l7Blocked ? `none` : `block`;
+        l7Line.setAttribute(`y2`, sc.l7TargetY);
+      }
+
+      if (poolMedia) {
+        const active = sc.l7PoolHighlight === `media`;
+        poolMedia.setAttribute(`fill`, active ? `var(--data-2-container)` : `var(--surface-container)`);
+        poolMedia.setAttribute(`stroke`, active ? `var(--data-2)` : `var(--outline)`);
+      }
+      if (poolApi) {
+        const active = sc.l7PoolHighlight === `api`;
+        poolApi.setAttribute(`fill`, active ? `var(--data-2-container)` : `var(--surface-container)`);
+        poolApi.setAttribute(`stroke`, active ? `var(--data-2)` : `var(--outline)`);
+      }
+    }
+
+    // =========================================================================
+    // 5. NETWORK WATCHER DIAGNOSTICS
+    // =========================================================================
+    const watcherIncidents = [
+      {
+        tool: `IP Flow Verify`,
+        pillText: `access: Deny`,
+        pillClass: `tag tag-error`,
+        noticeClass: `notice is-error`,
+        remTitle: `Root Cause: NIC-Level NSG Overrides Permissive Subnet NSG`,
+        remBody: `Subnet NSG allowed 1433, but NIC NSG rule Deny-SQL-Direct-To-AppNIC (Priority 200) explicitly blocked it. Remove or raise priority of the allow rule on nsg-nic-app01.`,
+        params: [
+          [`Target VM`, `vm-app-01 (nic-app01)`],
+          [`Direction / Proto`, `Inbound / TCP`],
+          [`Local Endpoint`, `10.1.2.10 : 1433`],
+          [`Remote Endpoint`, `10.1.1.15 : 51420`]
+        ],
+        json: `{
+  "access": "Deny",
+  "ruleName": "securityRules/Deny-SQL-Direct-To-AppNIC",
+  "nsgId": "/subscriptions/.../networkSecurityGroups/nsg-nic-app01",
+  "priority": 200,
+  "direction": "Inbound",
+  "evaluatedStage": "NIC"
+}`
+      },
+      {
+        tool: `Next Hop`,
+        pillText: `nextHopType: VNetPeering`,
+        pillClass: `tag tag-warning`,
+        noticeClass: `notice is-warning`,
+        remTitle: `Root Cause: Route Table Not Associated with Source Subnet`,
+        remBody: `Traffic to Spoke 2 (10.2.1.20) is taking the System VNetPeering route directly, bypassing Azure Firewall (10.0.1.4). Associate rt-spoke1-app with snet-web.`,
+        params: [
+          [`Target VM`, `vm-web-01 (nic-web01)`],
+          [`Source IP`, `10.1.1.15`],
+          [`Destination IP`, `10.2.1.20`],
+          [`Expected Hop`, `10.0.1.4 (AzFW)`]
+        ],
+        json: `{
+  "nextHopType": "VNetPeering",
+  "nextHopIpAddress": "",
+  "routeTableId": "System Route",
+  "addressPrefix": "10.2.0.0/16",
+  "diagnosis": "No UDR associated with snet-web"
+}`
+      },
+      {
+        tool: `Next Hop`,
+        pillText: `nextHopType: None`,
+        pillClass: `tag tag-error`,
+        noticeClass: `notice is-error`,
+        remTitle: `Root Cause: Explicit UDR Blackhole (0.0.0.0/0 -> None)`,
+        remBody: `An administrator attached a default route with NextHopType=None to block internet egress. Update the 0.0.0.0/0 route to point to VirtualAppliance 10.0.1.4 if inspected egress is needed.`,
+        params: [
+          [`Target VM`, `vm-app-01 (nic-app01)`],
+          [`Source IP`, `10.1.2.10`],
+          [`Destination IP`, `20.112.52.29`],
+          [`Route Table`, `rt-spoke1-app`]
+        ],
+        json: `{
+  "nextHopType": "None",
+  "nextHopIpAddress": "",
+  "routeTableId": "/subscriptions/.../routeTables/rt-spoke1-app",
+  "addressPrefix": "0.0.0.0/0",
+  "routeName": "Blackhole-Internet"
+}`
+      },
+      {
+        tool: `IP Flow Verify`,
+        pillText: `access: Allow`,
+        pillClass: `tag tag-positive`,
+        noticeClass: `notice is-positive`,
+        remTitle: `Healthy: Azure Load Balancer Probe Permitted by Rule 65001`,
+        remBody: `Default rule AllowAzureLoadBalancerInBound (65001) allows probes from 168.63.129.16. If the backend still shows unhealthy, verify the OS firewall or web process inside vm-web-01.`,
+        params: [
+          [`Target VM`, `vm-web-01 (nic-web01)`],
+          [`Direction / Proto`, `Inbound / TCP`],
+          [`Local Endpoint`, `10.1.1.15 : 80`],
+          [`Remote Endpoint`, `168.63.129.16 : 44910`]
+        ],
+        json: `{
+  "access": "Allow",
+  "ruleName": "defaultSecurityRules/AllowAzureLoadBalancerInBound",
+  "priority": 65001,
+  "serviceTag": "AzureLoadBalancer",
+  "diagnosis": "NSG permits health probe; check guest OS listener"
+}`
+      }
+    ];
+
+    function selectWatcherIncident(idx) {
+      const inc = watcherIncidents[idx];
+      if (!inc) return;
+
+      for (let i = 0; i < watcherIncidents.length; i++) {
+        const tab = document.getElementById(`nw-tab-${i}`);
+        if (tab) tab.classList.toggle(`is-active`, i === idx);
+      }
+
+      const toolBadge = document.getElementById(`nw-tool-badge`);
+      const paramsGrid = document.getElementById(`nw-params-grid`);
+      const notice = document.getElementById(`nw-remediation-notice`);
+      const remTitle = document.getElementById(`nw-remediation-title`);
+      const remBody = document.getElementById(`nw-remediation-body`);
+      const resPill = document.getElementById(`nw-result-pill`);
+      const jsonPre = document.getElementById(`nw-json-output`);
+
+      if (toolBadge) toolBadge.textContent = inc.tool;
+      if (notice) notice.className = inc.noticeClass;
+      if (remTitle) remTitle.textContent = inc.remTitle;
+      if (remBody) remBody.textContent = inc.remBody;
+      if (resPill) { resPill.className = inc.pillClass; resPill.textContent = inc.pillText; }
+      if (jsonPre) jsonPre.textContent = inc.json;
+
+      if (paramsGrid) {
+        paramsGrid.innerHTML = inc.params.map(function (p) {
+          return `
+            <div>
+              <span class="mono-label">${p[0]}</span>
+              <span class="mono-cell">${p[1]}</span>
+            </div>
+          `;
+        }).join(``);
+      }
+    }
+
+    // =========================================================================
+    // 6. AZURE CLI & POWERSHELL OPERATIONAL WORKBENCH
+    // =========================================================================
+    const scriptBank = {
+      peering: {
+        labelCli: `Azure CLI · Hub-and-Spoke VNet Peering with Gateway Transit & Private DNS`,
+        labelPs: `Azure PowerShell · Hub-and-Spoke VNet Peering with Gateway Transit & Private DNS`,
+        cli: `# 1. Peer Hub -> Spoke 1 (Enable Gateway Transit & Forwarded Traffic)
+az network vnet peering create \\
+  --name peer-hub-to-spoke1 \\
+  --resource-group rg-network-prod \\
+  --vnet-name vnet-hub-prod \\
+  --remote-vnet vnet-spoke-app \\
+  --allow-vnet-access \\
+  --allow-forwarded-traffic \\
+  --allow-gateway-transit
+
+# 2. Peer Spoke 1 -> Hub (Use Remote Hub Gateway)
+az network vnet peering create \\
+  --name peer-spoke1-to-hub \\
+  --resource-group rg-network-prod \\
+  --vnet-name vnet-spoke-app \\
+  --remote-vnet vnet-hub-prod \\
+  --allow-vnet-access \\
+  --allow-forwarded-traffic \\
+  --use-remote-gateways
+
+# 3. Link Private DNS Zone to Spoke 1 with Auto-Registration
+az network private-dns link vnet create \\
+  --resource-group rg-network-prod \\
+  --zone-name corp.contoso.internal \\
+  --name link-spoke1 \\
+  --virtual-network vnet-spoke-app \\
+  --registration-enabled true`,
+        ps: `# 1. Retrieve VNet objects
+$hub    = Get-AzVirtualNetwork -Name "vnet-hub-prod"  -ResourceGroupName "rg-network-prod"
+$spoke1 = Get-AzVirtualNetwork -Name "vnet-spoke-app" -ResourceGroupName "rg-network-prod"
+
+# 2. Peer Hub -> Spoke 1 (Allow Gateway Transit & Forwarded Traffic)
+Add-AzVirtualNetworkPeering \`
+  -Name "peer-hub-to-spoke1" \`
+  -VirtualNetwork $hub \`
+  -RemoteVirtualNetworkId $spoke1.Id \`
+  -AllowForwardedTraffic \`
+  -AllowGatewayTransit
+
+# 3. Peer Spoke 1 -> Hub (Use Remote Gateways)
+Add-AzVirtualNetworkPeering \`
+  -Name "peer-spoke1-to-hub" \`
+  -VirtualNetwork $spoke1 \`
+  -RemoteVirtualNetworkId $hub.Id \`
+  -AllowForwardedTraffic \`
+  -UseRemoteGateways
+
+# 4. Link Private DNS Zone with Auto-Registration
+New-AzPrivateDnsVirtualNetworkLink \`
+  -ResourceGroupName "rg-network-prod" \`
+  -ZoneName "corp.contoso.internal" \`
+  -Name "link-spoke1" \`
+  -VirtualNetworkId $spoke1.Id \`
+  -EnableRegistration`
+      },
+      udr: {
+        labelCli: `Azure CLI · Create Route Table, NVA Next Hop (10.0.1.4), & Enable IP Forwarding`,
+        labelPs: `Azure PowerShell · Create Route Table, NVA Next Hop (10.0.1.4), & Enable IP Forwarding`,
+        cli: `# 1. Create Route Table for Spoke 1 App Subnet
+az network route-table create \\
+  --name rt-spoke1-app \\
+  --resource-group rg-network-prod \\
+  --location eastus
+
+# 2. Add UDR steering Spoke 2 traffic via Hub Firewall/NVA
+az network route-table route create \\
+  --resource-group rg-network-prod \\
+  --route-table-name rt-spoke1-app \\
+  --name route-to-spoke2-via-nva \\
+  --address-prefix 10.2.0.0/16 \\
+  --next-hop-type VirtualAppliance \\
+  --next-hop-ip-address 10.0.1.4
+
+# 3. Associate Route Table with Spoke 1 snet-app
+az network vnet subnet update \\
+  --resource-group rg-network-prod \\
+  --vnet-name vnet-spoke-app \\
+  --name snet-app \\
+  --route-table rt-spoke1-app
+
+# 4. Enable IP Forwarding on custom NVA NIC (critical for transit)
+az network nic update \\
+  --resource-group rg-network-prod \\
+  --name nic-nva-01 \\
+  --ip-forwarding true`,
+        ps: `# 1. Define UDR Route Config toward Hub NVA (10.0.1.4)
+$route = New-AzRouteConfig \`
+  -Name "route-to-spoke2-via-nva" \`
+  -AddressPrefix "10.2.0.0/16" \`
+  -NextHopType "VirtualAppliance" \`
+  -NextHopIpAddress "10.0.1.4"
+
+# 2. Create Route Table & attach to snet-app
+$rt = New-AzRouteTable \`
+  -Name "rt-spoke1-app" \`
+  -ResourceGroupName "rg-network-prod" \`
+  -Location "eastus" \`
+  -Route $route
+
+$vnet = Get-AzVirtualNetwork -Name "vnet-spoke-app" -ResourceGroupName "rg-network-prod"
+Set-AzVirtualNetworkSubnetConfig \`
+  -Name "snet-app" \`
+  -VirtualNetwork $vnet \`
+  -AddressPrefix "10.1.2.0/24" \`
+  -RouteTable $rt
+$vnet | Set-AzVirtualNetwork
+
+# 3. Enable IP Forwarding on NVA NIC
+$nvaNic = Get-AzNetworkInterface -Name "nic-nva-01" -ResourceGroupName "rg-network-prod"
+$nvaNic.EnableIPForwarding = $true
+$nvaNic | Set-AzNetworkInterface`
+      },
+      nsg: {
+        labelCli: `Azure CLI · NSG 5-Tuple Rule with Service Tag & Application Security Group`,
+        labelPs: `Azure PowerShell · NSG 5-Tuple Rule with Service Tag & Application Security Group`,
+        cli: `# 1. Allow HTTPS (TCP 443) from VirtualNetwork to App ASG
+az network nsg rule create \\
+  --resource-group rg-network-prod \\
+  --nsg-name nsg-snet-app \\
+  --name Allow-HTTPS-From-VNet \\
+  --priority 100 \\
+  --direction Inbound \\
+  --access Allow \\
+  --protocol Tcp \\
+  --source-address-prefixes VirtualNetwork \\
+  --source-port-ranges '*' \\
+  --destination-asgs AsgAppServers \\
+  --destination-port-ranges 443
+
+# 2. Explicitly Deny Internet SSH (TCP 22)
+az network nsg rule create \\
+  --resource-group rg-network-prod \\
+  --nsg-name nsg-snet-app \\
+  --name Deny-SSH-From-Internet \\
+  --priority 300 \\
+  --direction Inbound \\
+  --access Deny \\
+  --protocol Tcp \\
+  --source-address-prefixes Internet \\
+  --destination-port-ranges 22`,
+        ps: `$nsg = Get-AzNetworkSecurityGroup -Name "nsg-snet-app" -ResourceGroupName "rg-network-prod"
+$asg = Get-AzApplicationSecurityGroup -Name "AsgAppServers" -ResourceGroupName "rg-network-prod"
+
+# 1. Add Inbound Allow Rule (Priority 100)
+Add-AzNetworkSecurityRuleConfig \`
+  -NetworkSecurityGroup $nsg \`
+  -Name "Allow-HTTPS-From-VNet" \`
+  -Priority 100 \`
+  -Direction Inbound \`
+  -Access Allow \`
+  -Protocol Tcp \`
+  -SourceAddressPrefix "VirtualNetwork" \`
+  -SourcePortRange "*" \`
+  -DestinationApplicationSecurityGroup $asg \`
+  -DestinationPortRange "443"
+
+# 2. Add Inbound Deny SSH Rule (Priority 300)
+Add-AzNetworkSecurityRuleConfig \`
+  -NetworkSecurityGroup $nsg \`
+  -Name "Deny-SSH-From-Internet" \`
+  -Priority 300 \`
+  -Direction Inbound \`
+  -Access Deny \`
+  -Protocol Tcp \`
+  -SourceAddressPrefix "Internet" \`
+  -SourcePortRange "*" \`
+  -DestinationAddressPrefix "*" \`
+  -DestinationPortRange "22"
+
+$nsg | Set-AzNetworkSecurityGroup`
+      },
+      lb: {
+        labelCli: `Azure CLI · Standard Layer 4 Load Balancer with TCP Health Probe`,
+        labelPs: `Azure PowerShell · Standard Layer 4 Load Balancer with TCP Health Probe`,
+        cli: `# 1. Create Zone-Redundant Public IP & Standard Load Balancer
+az network public-ip create \\
+  --resource-group rg-network-prod \\
+  --name pip-lb-web \\
+  --sku Standard \\
+  --zone 1 2 3
+
+az network lb create \\
+  --resource-group rg-network-prod \\
+  --name lb-web-prod \\
+  --sku Standard \\
+  --public-ip-address pip-lb-web \\
+  --frontend-ip-name fe-web \\
+  --backend-pool-name be-web-pool
+
+# 2. Create Health Probe & Layer 4 Load Balancing Rule (TCP 443)
+az network lb probe create \\
+  --resource-group rg-network-prod \\
+  --lb-name lb-web-prod \\
+  --name probe-https \\
+  --protocol Tcp \\
+  --port 443
+
+az network lb rule create \\
+  --resource-group rg-network-prod \\
+  --lb-name lb-web-prod \\
+  --name rule-https-l4 \\
+  --protocol Tcp \\
+  --frontend-port 443 \\
+  --backend-port 443 \\
+  --frontend-ip-name fe-web \\
+  --backend-pool-name be-web-pool \\
+  --probe-name probe-https`,
+        ps: `$pip = New-AzPublicIpAddress \`
+  -Name "pip-lb-web" -ResourceGroupName "rg-network-prod" \`
+  -Location "eastus" -Sku "Standard" -AllocationMethod "Static" -Zone 1,2,3
+
+$fe = New-AzLoadBalancerFrontendIpConfig -Name "fe-web" -PublicIpAddress $pip
+$be = New-AzLoadBalancerBackendAddressPoolConfig -Name "be-web-pool"
+$probe = New-AzLoadBalancerProbeConfig -Name "probe-https" -Protocol Tcp -Port 443 -IntervalInSeconds 15 -ProbeCount 2
+
+$rule = New-AzLoadBalancerRuleConfig \`
+  -Name "rule-https-l4" -FrontendIpConfiguration $fe -BackendAddressPool $be \`
+  -Probe $probe -Protocol Tcp -FrontendPort 443 -BackendPort 443
+
+New-AzLoadBalancer \`
+  -Name "lb-web-prod" -ResourceGroupName "rg-network-prod" \`
+  -Location "eastus" -Sku "Standard" \`
+  -FrontendIpConfiguration $fe -BackendAddressPool $be \`
+  -Probe $probe -LoadBalancingRule $rule`
+      },
+      watcher: {
+        labelCli: `Azure CLI · Network Watcher IP Flow Verify & Next Hop Diagnostics`,
+        labelPs: `Azure PowerShell · Network Watcher IP Flow Verify & Next Hop Diagnostics`,
+        cli: `# 1. Verify NSG 5-Tuple Evaluation (IP Flow Verify)
+az network watcher test-ip-flow \\
+  --resource-group rg-network-prod \\
+  --vm vm-app-01 \\
+  --direction Inbound \\
+  --protocol TCP \\
+  --local 10.1.2.10:1433 \\
+  --remote 10.1.1.15:51420
+
+# 2. Verify Effective Routing Next Hop (Next Hop)
+az network watcher show-next-hop \\
+  --resource-group rg-network-prod \\
+  --vm vm-app-01 \\
+  --source-ip 10.1.2.10 \\
+  --dest-ip 10.2.1.20`,
+        ps: `$nw = Get-AzNetworkWatcher -ResourceGroupName "NetworkWatcherRG" -Name "NetworkWatcher_eastus"
+$vm = Get-AzVM -ResourceGroupName "rg-network-prod" -Name "vm-app-01"
+
+# 1. Run IP Flow Verify against 5-tuple
+Test-AzNetworkWatcherIPFlow \`
+  -NetworkWatcher $nw \`
+  -TargetVirtualMachineId $vm.Id \`
+  -Direction Inbound \`
+  -Protocol TCP \`
+  -LocalIPAddress "10.1.2.10" -LocalPort "1433" \`
+  -RemoteIPAddress "10.1.1.15" -RemotePort "51420"
+
+# 2. Resolve Next Hop route for destination IP
+Get-AzNetworkWatcherNextHop \`
+  -NetworkWatcher $nw \`
+  -TargetVirtualMachineId $vm.Id \`
+  -SourceIPAddress "10.1.2.10" \`
+  -DestinationIPAddress "10.2.1.20"`
+      }
+    };
+
+    let currentScriptLang = `cli`;
+    let currentScriptWorkflow = `peering`;
+
+    function setScriptLang(lang) {
+      currentScriptLang = lang;
+      const btnCli = document.getElementById(`lang-btn-cli`);
+      const btnPs = document.getElementById(`lang-btn-ps`);
+      if (btnCli) btnCli.className = `btn ${lang === `cli` ? `btn-primary` : `btn-secondary`}`;
+      if (btnPs) btnPs.className = `btn ${lang === `ps` ? `btn-primary` : `btn-secondary`}`;
+      renderScriptPanel();
+    }
+
+    function setScriptWorkflow(wf) {
+      if (!scriptBank[wf]) return;
+      currentScriptWorkflow = wf;
+      [`peering`, `udr`, `nsg`, `lb`, `watcher`].forEach(function (k) {
+        const tab = document.getElementById(`wf-tab-${k}`);
+        if (tab) tab.classList.toggle(`is-active`, k === wf);
+      });
+      renderScriptPanel();
+    }
+
+    function renderScriptPanel() {
+      const wf = scriptBank[currentScriptWorkflow];
+      const lbl = document.getElementById(`script-panel-label`);
+      const pre = document.getElementById(`script-code-pre`);
+      const fb = document.getElementById(`copy-feedback`);
+      if (!wf) return;
+      if (lbl) lbl.textContent = currentScriptLang === `cli` ? wf.labelCli : wf.labelPs;
+      if (pre) pre.textContent = currentScriptLang === `cli` ? wf.cli : wf.ps;
+      if (fb) fb.textContent = ``;
+    }
+
+    function copyCurrentScript() {
+      const pre = document.getElementById(`script-code-pre`);
+      const fb = document.getElementById(`copy-feedback`);
+      if (!pre) return;
+      const text = pre.textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          if (fb) fb.textContent = `Copied to clipboard.`;
+        }).catch(function () {
+          if (fb) fb.textContent = `Select and copy from the code panel.`;
+        });
+      } else {
+        if (fb) fb.textContent = `Clipboard unavailable in this preview; select text directly.`;
+      }
+    }
+
+    // Initialize all interactive views on DOM load
+    document.addEventListener(`DOMContentLoaded`, function () {
+      setPeeringMode(`default`);
+      evaluateUdrRouting();
+      evaluateNsg();
+      setTrafficScenario(`media`);
+      selectWatcherIncident(0);
+      renderScriptPanel();
+    });
+  </script>
+ </body>
+</html>

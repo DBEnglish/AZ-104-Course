@@ -1,0 +1,292 @@
+{
+  "quiz": [
+    {
+      "type": "multiple_choice",
+      "question": "An Azure Administrator needs to restrict traffic between specific virtual machine subnets and enforce inbound filtering rules based on source IP addresses and port numbers. Which Azure component should be configured to meet this security requirement?",
+      "answerOptions": [
+        {
+          "text": "Network Security Group (NSG)",
+          "isCorrect": true,
+          "rationale": "Network Security Groups contain security rules that allow or deny inbound and outbound network traffic based on IP address, port, and protocol."
+        },
+        {
+          "text": "User-Defined Route (UDR)",
+          "isCorrect": false,
+          "rationale": "Custom routing tables control packet path destination next-hops rather than enforcing allow/deny firewall security rules."
+        },
+        {
+          "text": "Azure DNS Zone",
+          "isCorrect": false,
+          "rationale": "Domain Name System services resolve domain names to IP addresses rather than filtering or blocking network traffic."
+        },
+        {
+          "text": "Azure Application Gateway",
+          "isCorrect": false,
+          "rationale": "While it manages layer 7 web traffic and load balancing, simple IP/port filtering at the subnet level is primarily handled by network security groups."
+        }
+      ],
+      "hint": "Consider the core Azure security resource designed specifically for defining inbound and outbound firewall filtering rules at the subnet or NIC level."
+    },
+    {
+      "type": "multiple_choice",
+      "question": "An organization wants to connect two Azure Virtual Networks (VNets) in the same region so that workloads can communicate with low latency and private IP addressing. Which feature should be implemented?",
+      "answerOptions": [
+        {
+          "text": "Virtual Network Peering",
+          "isCorrect": true,
+          "rationale": "VNet peering directly links virtual networks using Microsoft's backbone network, allowing resources in both VNets to communicate seamlessly via private IP addresses."
+        },
+        {
+          "text": "Azure Network Watcher",
+          "isCorrect": false,
+          "rationale": "Network Watcher provides monitoring, diagnostic, and metrics tools for Azure networking rather than establishing private network connectivity."
+        },
+        {
+          "text": "Azure Load Balancer",
+          "isCorrect": false,
+          "rationale": "Load balancers distribute incoming traffic across backend instances within a pool, not connect separate virtual networks together."
+        },
+        {
+          "text": "ExpressRoute Gateway",
+          "isCorrect": false,
+          "rationale": "ExpressRoute connects on-premises networks directly to Microsoft cloud services over a dedicated private connection rather than connecting two Azure VNets directly."
+        }
+      ],
+      "hint": "Think about the mechanism used to link two virtual networks directly across the Azure private backbone infrastructure."
+    },
+    {
+      "type": "multiple_choice",
+      "question": "To force all outbound internet traffic from an Azure App Subnet to flow through a centralized virtual network firewall appliance, what component must be deployed and linked to the subnet?",
+      "answerOptions": [
+        {
+          "text": "User-Defined Route (UDR) table",
+          "isCorrect": true,
+          "rationale": "User-Defined Routes override Azure's default system routes, allowing administrators to direct outbound subnet traffic to a specific next-hop address such as a network virtual appliance."
+        },
+        {
+          "text": "Application Security Group (ASG)",
+          "isCorrect": false,
+          "rationale": "Application Security Groups group virtual machines logically for NSG rule simplified management rather than modifying network packet routing tables."
+        },
+        {
+          "text": "Azure DNS Private Resolver",
+          "isCorrect": false,
+          "rationale": "Private DNS resolvers assist with domain name resolution requests rather than rerouting outbound IP traffic flow."
+        },
+        {
+          "text": "Network Interface Controller (NIC) IP Forwarding disabled state",
+          "isCorrect": false,
+          "rationale": "Disabling IP forwarding prevents an interface from acting as a router, which would block packet routing through an appliance rather than direct traffic to it."
+        }
+      ],
+      "hint": "Focus on how Azure administrators customize system routing tables to redirect packet flow paths."
+    },
+    {
+      "type": "multiple_select",
+      "question": "Which of the following capabilities are provided by Azure Network Watcher to help administrators monitor and diagnose network performance?",
+      "answerOptions": [
+        {
+          "text": "IP Flow Verify to check if a packet is allowed or denied to/from a virtual machine.",
+          "isCorrect": true,
+          "rationale": "IP Flow Verify checks security rules in Network Security Groups to confirm whether traffic to or from a specific VM is permitted."
+        },
+        {
+          "text": "Next Hop diagnostic to determine if network traffic is being routed to the intended destination.",
+          "isCorrect": true,
+          "rationale": "Next Hop identifies routing misconfigurations by showing the designated path and target address for specific network packets."
+        },
+        {
+          "text": "Automated provisioning of User-Defined Routes across peering links.",
+          "isCorrect": false,
+          "rationale": "Routing tables must be manually configured or managed through automation scripts; Network Watcher is strictly a diagnostic and monitoring tool."
+        },
+        {
+          "text": "Automatic domain name registration for public web applications.",
+          "isCorrect": false,
+          "rationale": "Domain registration is handled through domain registrar services and Azure DNS, not through Network Watcher diagnostics."
+        }
+      ],
+      "hint": "Identify diagnostic tools designed to test routing paths and rule permissions for virtual machine traffic.",
+      "hasAllOfTheAbove": false,
+      "hasNoneOfTheAbove": false
+    },
+    {
+      "type": "multiple_choice",
+      "question": "An administrator needs to distribute incoming HTTP/HTTPS application traffic across multiple backend web servers based on the URL path (e.g., routing `/images` to one pool and `/video` to another). Which Azure service should be deployed?",
+      "answerOptions": [
+        {
+          "text": "Azure Application Gateway",
+          "isCorrect": true,
+          "rationale": "Azure Application Gateway is a Layer 7 web traffic load balancer that supports URL path-based routing, SSL termination, and web application firewall functions."
+        },
+        {
+          "text": "Azure Load Balancer",
+          "isCorrect": false,
+          "rationale": "Azure Load Balancer operates at Layer 4 (TCP/UDP) and cannot evaluate HTTP headers or URL paths for routing decisions."
+        },
+        {
+          "text": "Azure DNS",
+          "isCorrect": false,
+          "rationale": "Azure DNS hosts name resolution records and does not perform HTTP payload inspection or dynamic web application load balancing."
+        },
+        {
+          "text": "Network Security Group",
+          "isCorrect": false,
+          "rationale": "Network Security Groups filter traffic at Layers 3 and 4 without web request inspection capabilities."
+        }
+      ],
+      "hint": "Distinguish between Layer 4 network packet load balancing and Layer 7 web request application load balancing."
+    },
+    {
+      "type": "multiple_select",
+      "question": "Which of the following statements accurately describe key features of Azure DNS?",
+      "answerOptions": [
+        {
+          "text": "Azure DNS allows hosting of public DNS domains using Azure's global infrastructure.",
+          "isCorrect": true,
+          "rationale": "Azure DNS provides name resolution for public domains leveraging Microsoft's worldwide network of name servers."
+        },
+        {
+          "text": "Azure DNS supports Private DNS Zones for name resolution within custom virtual networks.",
+          "isCorrect": true,
+          "rationale": "Private DNS zones enable custom domain name management inside virtual networks without exposing DNS records to the public internet."
+        },
+        {
+          "text": "Azure DNS automatically purchases and registers domain names on behalf of users.",
+          "isCorrect": false,
+          "rationale": "Domain registration must be completed through a domain registrar; Azure DNS primarily hosts and manages zone records."
+        },
+        {
+          "text": "Azure DNS acts as a web application firewall to inspect HTTP packet payloads.",
+          "isCorrect": false,
+          "rationale": "Firewall functionality and HTTP inspection belong to services like Application Gateway WAF, not DNS name resolution services."
+        }
+      ],
+      "hint": "Consider both public domain hosting capabilities and internal virtual network name resolution options."
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Which Azure feature allows administrators to group virtual machines with similar security requirements into a logical collection, enabling Network Security Group rules to use that collection as a source or destination?",
+      "answerOptions": [
+        {
+          "text": "Application Security Group (ASG)",
+          "isCorrect": true,
+          "rationale": "ASGs let administrators define network security policies based on application structure, grouping VMs together to simplify NSG rule creation without explicit IP addresses."
+        },
+        {
+          "text": "Resource Group",
+          "isCorrect": false,
+          "rationale": "Resource groups manage lifecycle and access control for Azure assets rather than serving as dynamic targets inside NSG firewall rules."
+        },
+        {
+          "text": "Management Group",
+          "isCorrect": false,
+          "rationale": "Management groups provide governance and policy scope across multiple Azure subscriptions."
+        },
+        {
+          "text": "Virtual Network Peering Group",
+          "isCorrect": false,
+          "rationale": "Peering links virtual networks together for connectivity, but is not a firewall target object used in security rules."
+        }
+      ],
+      "hint": "Think of the feature that simplifies NSG rule management by grouping VMs logically without requiring individual IP addresses."
+    },
+    {
+      "type": "multiple_choice",
+      "question": "An Azure Administrator is configuring an Azure Load Balancer. Which component must be established to monitor the health of backend virtual machine instances before sending traffic to them?",
+      "answerOptions": [
+        {
+          "text": "Health Probe",
+          "isCorrect": true,
+          "rationale": "Health probes periodically monitor the status of backend instances on specified ports so the load balancer only routes traffic to healthy nodes."
+        },
+        {
+          "text": "Inbound NAT Rule",
+          "isCorrect": false,
+          "rationale": "Inbound NAT rules forward incoming traffic from a specific frontend port to a specific backend VM instance port, rather than checking node health."
+        },
+        {
+          "text": "Network Security Group Rule",
+          "isCorrect": false,
+          "rationale": "Security rules define traffic permission boundaries, not active heartbeat or service diagnostic monitoring."
+        },
+        {
+          "text": "Application Gateway WAF Rule",
+          "isCorrect": false,
+          "rationale": "WAF rules evaluate threat patterns against web requests rather than checking backend host availability on standard load balancers."
+        }
+      ],
+      "hint": "Recall the mechanism responsible for testing target endpoints to ensure service availability before forwarding traffic."
+    },
+    {
+      "type": "multiple_select",
+      "question": "When designing high availability for Azure Virtual Machines, which strategies help protect workloads against hardware failures within a single datacenter or entire zone outages?",
+      "answerOptions": [
+        {
+          "text": "Deploying virtual machines across Availability Zones within an Azure region.",
+          "isCorrect": true,
+          "rationale": "Availability Zones isolate workloads across physically separate datacenters within a single region to guard against datacenter-level failures."
+        },
+        {
+          "text": "Placing virtual machines in an Availability Set across multiple fault and update domains.",
+          "isCorrect": true,
+          "rationale": "Availability Sets protect against localized hardware failures and maintenance events by distributing VMs across separate racks within a single datacenter."
+        },
+        {
+          "text": "Configuring all virtual machines with identical private IP addresses on the same subnet.",
+          "isCorrect": false,
+          "rationale": "IP address conflicts occur if multiple active instances share the same private IP address within a single subnet."
+        },
+        {
+          "text": "Attaching the same managed OS disk to multiple running virtual machines simultaneously.",
+          "isCorrect": false,
+          "rationale": "Standard OS disks cannot be simultaneously mounted to multiple active virtual machines as boot drives."
+        }
+      ],
+      "hint": "Select compute features designed to provide fault isolation both within a datacenter and across datacenters in a region."
+    },
+    {
+      "type": "multiple_choice",
+      "question": "An IT department wants to continuously gather metric and log data from Azure resources, send proactive notifications when thresholds are breached, and analyze performance trends. Which service performs these operations?",
+      "answerOptions": [
+        {
+          "text": "Azure Monitor",
+          "isCorrect": true,
+          "rationale": "Azure Monitor collects, analyzes, and acts on telemetry data (metrics and logs) from cloud and on-premises environments, supporting alerts and analytics."
+        },
+        {
+          "text": "Azure Backup",
+          "isCorrect": false,
+          "rationale": "Azure Backup provides data protection and recovery solutions for virtual machines and files rather than telemetry monitoring and performance alerting."
+        },
+        {
+          "text": "Azure Policy",
+          "isCorrect": false,
+          "rationale": "Azure Policy enforces resource standards and compliance governance across subscriptions rather than gathering runtime performance metrics."
+        },
+        {
+          "text": "Azure App Service",
+          "isCorrect": false,
+          "rationale": "App Service is a platform-as-a-service host for web applications rather than a centralized infrastructure telemetry engine."
+        }
+      ],
+      "hint": "Identify the core monitoring, metric aggregation, and alerting service in Azure."
+    }
+  ],
+  "topics": {
+    "covered": [
+      "Virtual Networks and Subnets",
+      "Network Security Groups and Application Security Groups",
+      "VNet Peering and Routing Management",
+      "Azure Load Balancer and Application Gateway",
+      "Azure DNS and Network Watcher Diagnostics",
+      "Virtual Machine Availability and Azure Monitoring"
+    ],
+    "followUp": [
+      "Azure Firewall and Web Application Firewall (WAF) Configurations",
+      "Advanced ExpressRoute and VPN Gateway Hybrid Connectivity",
+      "Azure Monitor Log Analytics and Kusto Query Language (KQL)",
+      "Disaster Recovery with Azure Site Recovery"
+    ]
+  }
+}

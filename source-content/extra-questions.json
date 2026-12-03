@@ -1,0 +1,127 @@
+{
+  "_note": "Questions written to fill gaps in the notebook export (Modules 3 and 5 had only two questions each). Same shape as the Studio quiz files.",
+  "3": [
+    {
+      "question": "You are creating a new storage account. Which of the following names is valid?",
+      "answerOptions": [
+        { "text": "stcorpdata01", "isCorrect": true, "rationale": "Storage account names must be 3–24 characters, use only lowercase letters and numbers, and be globally unique." },
+        { "text": "stCorpData01", "isCorrect": false, "rationale": "Uppercase letters are not allowed in storage account names." },
+        { "text": "st-corp-data", "isCorrect": false, "rationale": "Hyphens are not allowed; only lowercase letters and numbers." },
+        { "text": "st", "isCorrect": false, "rationale": "Names must be at least 3 characters long." }
+      ],
+      "hint": "Think about character set and length limits."
+    },
+    {
+      "question": "A storage account must keep data available if one availability zone in the region fails. Data must not be copied to another region. Which redundancy option meets the requirement at the lowest cost?",
+      "answerOptions": [
+        { "text": "Zone-redundant storage (ZRS)", "isCorrect": true, "rationale": "ZRS replicates synchronously across three availability zones in the primary region and does not replicate to a secondary region." },
+        { "text": "Locally redundant storage (LRS)", "isCorrect": false, "rationale": "LRS keeps three copies inside a single datacenter, so a zone outage can make the data unavailable." },
+        { "text": "Geo-zone-redundant storage (GZRS)", "isCorrect": false, "rationale": "GZRS also copies data to a secondary region, which the requirement rules out and which costs more." },
+        { "text": "Geo-redundant storage (GRS)", "isCorrect": false, "rationale": "GRS copies data to a secondary region and uses LRS, not zones, in the primary region." }
+      ],
+      "hint": "You need protection across zones but not across regions."
+    },
+    {
+      "question": "An application must be able to read data from the secondary region at any time, without waiting for a failover. Which redundancy option should you choose?",
+      "answerOptions": [
+        { "text": "Read-access geo-redundant storage (RA-GRS)", "isCorrect": true, "rationale": "RA-GRS exposes a read-only secondary endpoint that is always available, without a failover." },
+        { "text": "Geo-redundant storage (GRS)", "isCorrect": false, "rationale": "With GRS the secondary copy can only be read after a failover to the secondary region." },
+        { "text": "Zone-redundant storage (ZRS)", "isCorrect": false, "rationale": "ZRS has no secondary region at all." },
+        { "text": "Locally redundant storage (LRS)", "isCorrect": false, "rationale": "LRS keeps all copies in one datacenter and has no secondary region." }
+      ],
+      "hint": "Look for the option with 'read access' in its name."
+    },
+    {
+      "question": "A user tries to download a blob that a lifecycle policy moved to the Archive tier, and the request fails. What must you do before the blob can be read?",
+      "answerOptions": [
+        { "text": "Rehydrate the blob by changing its tier to Hot or Cool, then wait for the rehydration to finish.", "isCorrect": true, "rationale": "Archive blobs are offline. They must be rehydrated to an online tier, which can take up to several hours." },
+        { "text": "Generate a SAS token with read permission for the blob.", "isCorrect": false, "rationale": "Permissions are not the problem; archived data cannot be read at all until it is rehydrated." },
+        { "text": "Enable anonymous public access on the container.", "isCorrect": false, "rationale": "Access level does not matter for an offline (archived) blob, and public access is a security risk." },
+        { "text": "Change the storage account redundancy to RA-GRS.", "isCorrect": false, "rationale": "Redundancy settings do not bring archived blobs back online." }
+      ],
+      "hint": "Archive is an offline tier."
+    },
+    {
+      "question": "You hand out service SAS tokens for a container and need to be able to revoke them early without regenerating the storage account keys. What should you configure?",
+      "answerOptions": [
+        { "text": "A stored access policy on the container, and issue SAS tokens that reference it", "isCorrect": true, "rationale": "Deleting or changing the stored access policy immediately invalidates every SAS that references it, with no key rotation." },
+        { "text": "A shorter key rotation schedule for the account keys", "isCorrect": false, "rationale": "Rotating keys does revoke SAS tokens signed with them, but it also breaks every other client that uses those keys." },
+        { "text": "A resource lock of type ReadOnly on the storage account", "isCorrect": false, "rationale": "Locks protect the resource's management plane; they do not revoke data-plane SAS tokens." },
+        { "text": "An Azure Policy that denies SAS usage", "isCorrect": false, "rationale": "Azure Policy governs resource configuration, not individual SAS tokens already issued." }
+      ],
+      "hint": "There is a container-level object that SAS tokens can point to."
+    },
+    {
+      "question": "You want on-premises Windows file servers to keep frequently used files locally while older files are tiered to an Azure file share. Which Azure resource do you create to manage this sync?",
+      "answerOptions": [
+        { "text": "A Storage Sync Service", "isCorrect": true, "rationale": "Azure File Sync uses a Storage Sync Service, a sync group linking the Azure file share to server endpoints, and the File Sync agent on each Windows Server. Cloud tiering keeps hot files local." },
+        { "text": "A Recovery Services vault", "isCorrect": false, "rationale": "Recovery Services vaults store backups; they do not sync file shares." },
+        { "text": "An Azure Data Box", "isCorrect": false, "rationale": "Data Box is for one-off offline bulk transfers, not continuous sync." },
+        { "text": "A blob lifecycle management policy", "isCorrect": false, "rationale": "Lifecycle policies move blobs between tiers inside Azure; they do not involve on-premises servers." }
+      ],
+      "hint": "The feature is called Azure File Sync."
+    }
+  ],
+  "5": [
+    {
+      "question": "You need to back up Azure VMs that run in West Europe. Where must the Recovery Services vault be created?",
+      "answerOptions": [
+        { "text": "In West Europe, the same region as the VMs", "isCorrect": true, "rationale": "Azure Backup for VMs requires the vault to be in the same region as the VMs it protects." },
+        { "text": "In the paired region, North Europe", "isCorrect": false, "rationale": "Cross-region protection comes from geo-redundant vault storage, not from placing the vault in another region." },
+        { "text": "In any region in the same geography", "isCorrect": false, "rationale": "The vault must be in the VMs' own region." },
+        { "text": "In the region of the subscription's billing account", "isCorrect": false, "rationale": "Billing location has nothing to do with vault placement." }
+      ],
+      "hint": "Vault and VMs must be co-located."
+    },
+    {
+      "question": "A Recovery Services vault was created with locally redundant storage (LRS) and is already protecting several VMs. Management now wants backups stored geo-redundantly. What is true?",
+      "answerOptions": [
+        { "text": "The redundancy cannot be changed while items are protected; you must stop protection and delete the backups, or use a new vault.", "isCorrect": true, "rationale": "Backup storage redundancy must be set before any item is protected. After that it is locked." },
+        { "text": "You can switch the vault to GRS at any time from the vault's properties.", "isCorrect": false, "rationale": "This only works before the first item is protected." },
+        { "text": "You need to switch each VM's managed disks to GRS.", "isCorrect": false, "rationale": "Managed disks don't support GRS, and disk redundancy is separate from vault storage redundancy." },
+        { "text": "Enable soft delete to replicate backups to the paired region.", "isCorrect": false, "rationale": "Soft delete protects against deletion; it does not replicate data." }
+      ],
+      "hint": "Remember the order of operations when setting up a vault."
+    },
+    {
+      "question": "An administrator accidentally deletes backup data for a VM. Soft delete is enabled with default settings. How long is the deleted backup data kept before it is permanently removed?",
+      "answerOptions": [
+        { "text": "14 days", "isCorrect": true, "rationale": "With default soft delete, deleted backup data is retained for 14 additional days and can be undeleted." },
+        { "text": "7 days", "isCorrect": false, "rationale": "Seven days is not the default soft-delete retention for Azure Backup." },
+        { "text": "30 days", "isCorrect": false, "rationale": "Thirty days is a common backup retention value, not the soft-delete period." },
+        { "text": "It is removed immediately", "isCorrect": false, "rationale": "Soft delete exists precisely to prevent immediate permanent deletion." }
+      ],
+      "hint": "Two weeks."
+    },
+    {
+      "question": "A user deleted one folder from a VM's data disk. You want to restore just that folder from last night's backup, without restoring the VM or its disks. Which option do you use?",
+      "answerOptions": [
+        { "text": "File Recovery (item-level restore), which mounts the recovery point as a volume inside the VM", "isCorrect": true, "rationale": "File Recovery runs a script that mounts the recovery point so you can copy individual files and folders." },
+        { "text": "Restore disks", "isCorrect": false, "rationale": "This restores whole disks to a storage account; it works but is far heavier than needed." },
+        { "text": "Replace existing disk", "isCorrect": false, "rationale": "This rolls back the whole disk, losing any changes made since the backup." },
+        { "text": "Create new VM", "isCorrect": false, "rationale": "Building a whole new VM is unnecessary to recover one folder." }
+      ],
+      "hint": "Look for the option that works at file level."
+    },
+    {
+      "question": "You need to find out who deleted a virtual network in your subscription yesterday. Which data source records this?",
+      "answerOptions": [
+        { "text": "The Azure Activity log", "isCorrect": true, "rationale": "The Activity log records subscription-level control-plane operations such as create, update and delete, with the caller and time. In Log Analytics it appears as the AzureActivity table." },
+        { "text": "VM performance counters (Perf table)", "isCorrect": false, "rationale": "Perf holds in-guest performance metrics, not management operations." },
+        { "text": "The Heartbeat table", "isCorrect": false, "rationale": "Heartbeat shows whether monitoring agents are reporting, not who changed resources." },
+        { "text": "NSG flow logs", "isCorrect": false, "rationale": "Flow logs record network traffic, not resource deletions." }
+      ],
+      "hint": "Think about the control plane: who did what to which resource."
+    },
+    {
+      "question": "Several alert rules must all email the operations team, text the on-call engineer and start an Automation runbook. What should you create so these notifications are defined once and reused?",
+      "answerOptions": [
+        { "text": "An action group", "isCorrect": true, "rationale": "Action groups hold a reusable set of notifications (email, SMS, push, voice) and actions (webhook, runbook, Logic App, ITSM) that any alert rule can reference." },
+        { "text": "A Log Analytics workspace", "isCorrect": false, "rationale": "Workspaces store and query logs; they don't send notifications." },
+        { "text": "A diagnostic setting", "isCorrect": false, "rationale": "Diagnostic settings route resource logs and metrics to destinations; they don't notify people." },
+        { "text": "A Recovery Services vault", "isCorrect": false, "rationale": "Vaults hold backups and have nothing to do with alert notifications." }
+      ],
+      "hint": "Alert rules decide when; this component decides who and how."
+    }
+  ]
+}

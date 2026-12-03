@@ -1,0 +1,2392 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'unsafe-inline' blob: https://cdn.tailwindcss.com/3.4.17 https://unpkg.com/lucide@1.43.0/dist/umd/ https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/ https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/ https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/ https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.32.0/ https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/ https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/ https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/ https://cdn.jsdelivr.net/npm/mathjs@12.4.3/lib/browser/ https://cdn.jsdelivr.net/npm/three@0.160.0/build/ https://cdn.jsdelivr.net/npm/tone@14.9.17/build/ https://cdn.jsdelivr.net/npm/matter-js@0.19.0/build/ https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/ https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/ https://cdn.jsdelivr.net/npm/cytoscape@3.34.3/dist/ https://unpkg.com/roughjs@4.6.6/bundled/;style-src 'self' 'unsafe-inline' https://fonts.googleapis.com/css https://fonts.googleapis.com/css2 https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/ https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/ https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.46.0/dist/ https://cdn.jsdelivr.net/npm/iconoir@7.12.1/css/;img-src 'self' blob: data: https://unpkg.com/leaflet@1.9.4/dist/images/ https://cdn.jsdelivr.net/npm/heroicons@2.2.0/ https://lh3.googleusercontent.com https://contribution.usercontent.google.com https://lh3.google.com/rd-notebooklm/ https://lh3-dz.googleusercontent.com/notebooklm-qual/ https://lh3-dz.sandbox.google.com/rd-notebooklm-qual/ https://lh3-dy.googleusercontent.com/notebooklm/ https://lh3-dy.sandbox.google.com/rd-notebooklm/;font-src 'self' data: https://fonts.gstatic.com/s/ https://fonts.gstatic.com/l/ https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/fonts/ https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/ https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.46.0/dist/fonts/ https://www.gstatic.com/external_hosted/katex/dist/fonts/;connect-src 'self' https://cdn.jsdelivr.net/npm/us-atlas@3.0.1/ https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/ https://cdn.jsdelivr.net/npm/plotly.js@2.32.0/dist/topojson/;frame-src 'none';media-src 'self' blob: data:;object-src 'none';base-uri 'none';form-action 'none';worker-src 'self' blob:">
+  <script>document.addEventListener('securitypolicyviolation',function(e){try{var u=e.blockedURI||'',s=e.sourceFile||'';if(!/^https?:/i.test(u)||/^(chrome|moz|safari|safari-web)-extension(:|$)/i.test(s)){return;}window.parent.postMessage({version:'1.0',action:'ResourceBlocked',payload:{uri:u,directive:e.effectiveDirective||''}},'*');}catch(_){}});</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="carbon">
+  <title>AZ-104 Module 3: Azure Storage Solutions — Interactive Reference Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&amp;family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Carbon) */
+      --background: #ffffff;
+      --surface-container-low: #f4f4f4;
+      --surface-container: #f4f4f4;
+      --surface-container-high: #e0e0e0;
+      --surface-code: #161616;
+      --surface-code-alt: #262626;
+
+      /* Ink */
+      --on-surface: #161616;
+      --on-surface-variant: #525252;
+      --on-code: #f4f4f4;
+      --on-code-muted: #c6c6c6;
+
+      /* Rules */
+      --outline: #8d8d8d;
+      --outline-variant: #e0e0e0;
+
+      /* Accents */
+      --primary: #0f62fe;
+      --primary-hover: #0043ce;
+      --on-primary: #ffffff;
+      --primary-container: #d0e2ff;
+      --on-primary-container: #161616;
+      --secondary: #6f6f6f;
+      --tertiary: #198038;
+      --tertiary-container: #defbe6;
+      --error: #da1e28;
+      --error-container: #fff1f1;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f62fe;
+      --data-2: #6929c4;
+      --data-3: #005d5d;
+      --data-4: #9f1853;
+      --data-context: #8d8d8d;
+
+      /* Fonts */
+      --font-headline: 'IBM Plex Sans', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
+      --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+      --rule: 1px solid var(--outline-variant);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 2px solid var(--primary);
+
+      /* Shared semantic & focus tokens */
+      --positive: #198038;
+      --warning: #b28600;
+      --warning-container: #fcf4d6;
+      --focus: #0f62fe;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.35rem, 1.4rem + 3.4vw, 3.75rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4, p { margin: 0; }
+    .headline {
+      font-family: var(--font-headline);
+      font-weight: 300;
+      letter-spacing: 0;
+      line-height: 1.15;
+    }
+    .headline strong { font-weight: 600; }
+    .display-title {
+      font-size: var(--display-size);
+      max-width: 24ch;
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      max-width: 34ch;
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+    }
+    .lede {
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      line-height: 1.55;
+    }
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+    }
+    .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .mono-num {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+    .key-value {
+      font-family: var(--font-label);
+      font-weight: 300;
+      font-size: clamp(1.6rem, 1.3rem + 1vw, 2.25rem);
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+    .helper {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    /* Carbon layers */
+    .layer {
+      background: var(--surface-container);
+      border-radius: 0;
+      padding: var(--space-lg);
+    }
+    .layer .layer {
+      background: var(--surface-container-high);
+    }
+    .layer-white {
+      background: var(--background);
+      border: var(--rule);
+      border-radius: 0;
+      padding: var(--space-lg);
+    }
+
+    /* Section chrome */
+    .section-block {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: var(--rule);
+    }
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule);
+    }
+
+    /* Header & Jump Nav */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule);
+    }
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+    }
+    .jump-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface);
+      text-decoration: none;
+      background: var(--surface-container);
+      border-bottom: 2px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .jump-link:hover {
+      background: var(--surface-container-high);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Metric strip */
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .metric-tile {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      border-bottom: 2px solid transparent;
+    }
+    .metric-tile.key-tile {
+      border-bottom: var(--indicator);
+    }
+
+    /* Carbon buttons & tabs */
+    .tab-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      border-bottom: var(--rule);
+    }
+    .tab-btn {
+      appearance: none;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 400;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .tab-btn.is-active {
+      color: var(--on-surface);
+      font-weight: 600;
+      border-bottom: var(--indicator);
+      background: var(--surface-container);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .btn {
+      appearance: none;
+      border-radius: 0;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg) var(--space-sm) var(--space-md);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 400;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+    .btn-secondary {
+      background: var(--background);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-secondary:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn-ghost {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid transparent;
+    }
+    .btn-ghost:hover {
+      background: var(--surface-container-high);
+    }
+    .btn-ghost.is-selected {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-bottom: var(--indicator);
+      font-weight: 600;
+    }
+    .btn-danger.is-selected {
+      background: var(--error-container);
+      color: var(--on-surface);
+      border-bottom: 2px solid var(--error);
+      font-weight: 600;
+    }
+
+    /* Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 500;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      white-space: nowrap;
+    }
+    .tag-neutral {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .tag-positive {
+      background: var(--tertiary-container);
+      color: var(--on-surface);
+    }
+    .tag-error {
+      background: var(--error-container);
+      color: var(--on-surface);
+    }
+    .tag-warning {
+      background: var(--warning-container);
+      color: var(--on-surface);
+    }
+
+    /* Notifications / Exam Callouts */
+    .callout {
+      background: var(--surface-container);
+      padding: var(--space-md) var(--space-lg);
+      border-left: 3px solid var(--primary);
+      display: flex;
+      gap: var(--space-md);
+      align-items: flex-start;
+    }
+    .callout-positive { border-left-color: var(--tertiary); }
+    .callout-warning { border-left-color: var(--warning); }
+    .callout-error { border-left-color: var(--error); }
+    .callout-icon {
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--primary);
+    }
+    .callout-positive .callout-icon { color: var(--tertiary); }
+    .callout-warning .callout-icon { color: var(--warning); }
+    .callout-error .callout-icon { color: var(--error); }
+
+    /* Asymmetric split layouts */
+    .split-7-5 {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-5-7 {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-8-4 {
+      display: grid;
+      grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border-top: var(--rule);
+      border-bottom: var(--rule);
+    }
+    table.carbon-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    table.carbon-table th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 500;
+      color: var(--on-surface);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      white-space: nowrap;
+    }
+    table.carbon-table th.num,
+    table.carbon-table td.num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+    table.carbon-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-top: var(--rule);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+    table.carbon-table tbody tr:nth-child(even) {
+      background: var(--surface-container);
+    }
+    table.carbon-table tbody tr.clickable-row {
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    table.carbon-table tbody tr.clickable-row:hover {
+      background: var(--surface-container-high);
+    }
+    table.carbon-table tbody tr.is-selected {
+      background: var(--primary-container);
+    }
+    table.carbon-table tbody tr.is-selected td:first-child {
+      box-shadow: inset 3px 0 0 var(--primary);
+    }
+
+    /* Inputs & Controls */
+    .control-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+    .carbon-select,
+    .carbon-input {
+      appearance: none;
+      width: 100%;
+      height: 44px;
+      background: var(--background);
+      color: var(--on-surface);
+      border: 0;
+      border-bottom: var(--field-rule);
+      border-radius: 0;
+      padding: 0 var(--space-md);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+    }
+    .carbon-select {
+      padding-right: var(--space-2xl);
+      background-image: linear-gradient(45deg, transparent 50%, var(--on-surface) 50%), linear-gradient(135deg, var(--on-surface) 50%, transparent 50%);
+      background-position: calc(100% - 18px) 19px, calc(100% - 13px) 19px;
+      background-size: 5px 5px, 5px 5px;
+      background-repeat: no-repeat;
+    }
+    .carbon-range {
+      width: 100%;
+      height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* SVG Diagram Containers */
+    .diagram-frame {
+      background: var(--background);
+      border: var(--rule);
+      padding: var(--space-md);
+    }
+    .diagram-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-label {
+      font-family: var(--font-label);
+      font-size: 11px;
+      fill: var(--on-surface-variant);
+      letter-spacing: 0.06em;
+    }
+    .svg-title {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      fill: var(--on-surface);
+    }
+    .svg-sub {
+      font-family: var(--font-body);
+      font-size: 11px;
+      fill: var(--on-surface-variant);
+    }
+    .svg-node {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .svg-node:hover rect.node-box {
+      stroke: var(--primary);
+      stroke-width: 2;
+    }
+
+    /* Tier Pipeline */
+    .tier-pipeline {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .tier-card {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border: 0;
+      border-bottom: 2px solid transparent;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .tier-card:hover {
+      background: var(--surface-container-high);
+    }
+    .tier-card.is-active {
+      background: var(--primary-container);
+      border-bottom: var(--indicator);
+    }
+    .bar-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container-high);
+      position: relative;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .bar-fill.secondary-series { background: var(--data-2); }
+    .bar-fill.teal-series { background: var(--data-3); }
+    .bar-fill.warn-series { background: var(--warning); }
+
+    /* Code blocks (CLI & PowerShell) */
+    .code-card {
+      background: var(--surface-container);
+      display: flex;
+      flex-direction: column;
+      border-top: 2px solid var(--on-surface);
+    }
+    .code-card-head {
+      padding: var(--space-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      border-bottom: var(--rule);
+    }
+    .code-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--outline-variant);
+    }
+    .code-grid.single-col {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .code-pane {
+      background: var(--surface-code);
+      color: var(--on-code);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .code-pane-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--surface-code-alt);
+      padding-bottom: var(--space-xs);
+    }
+    .code-lang {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-code-muted);
+    }
+    .copy-btn {
+      appearance: none;
+      background: var(--surface-code-alt);
+      color: var(--on-code);
+      border: 0;
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .copy-btn:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .copy-btn.copied {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    pre.cmd-pre {
+      margin: 0;
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      line-height: 1.55;
+      color: var(--on-code);
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Quiz cards */
+    .quiz-item {
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      appearance: none;
+      background: var(--background);
+      border: var(--rule);
+      border-left: 3px solid transparent;
+      padding: var(--space-md);
+      min-height: 44px;
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover {
+      background: var(--surface-container-high);
+    }
+    .quiz-opt.is-correct {
+      background: var(--tertiary-container);
+      border-left: 3px solid var(--tertiary);
+      font-weight: 600;
+    }
+    .quiz-opt.is-wrong {
+      background: var(--error-container);
+      border-left: 3px solid var(--error);
+    }
+
+    /* Cloud Tiering visual bar */
+    .disk-bar {
+      display: flex;
+      width: 100%;
+      height: 36px;
+      background: var(--surface-container-high);
+      overflow: hidden;
+    }
+    .disk-seg {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-primary);
+      transition: width var(--dur-short) var(--ease-out);
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .disk-seg.hot-local { background: var(--primary); }
+    .disk-seg.stub-tiered { background: var(--data-2); }
+    .disk-seg.free-space { background: var(--surface-container-high); color: var(--on-surface); }
+
+    /* Footer */
+    footer.source-footer {
+      border-top: var(--rule);
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 860px) {
+      .split-7-5, .split-5-7, .split-8-4, .split-2, .code-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .tier-pipeline {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .tier-pipeline {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .layer, .layer-white, .quiz-item {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+ </head>
+ <body>
+  <main class="page-grid">
+   <!-- HERO & NAVIGATION -->
+   <header class="hero">
+    <div class="meta-strip">
+     <span class="label">AZ-104T00-A // Learning Path 03</span> <span class="label">Implement &amp; Manage Storage in Azure</span> <span class="label">Exam Weight: 15–20%</span>
+    </div>
+    <h1 class="headline display-title">Visual reference guide for <strong>Azure Storage Solutions</strong></h1>
+    <p class="lede">A structured architectural briefing for AZ-104 candidates: inspect replication topologies under failure, model blob lifecycle penalties, map zero-trust SAS and Private Link boundaries, trace Azure File Sync cloud tiering, and copy verified CLI and PowerShell operations.</p>
+    <nav class="jump-nav" aria-label="Module sections">
+     <a class="jump-link" href="#redundancy">01 Redundancy</a> <a class="jump-link" href="#tiers">02 Blob Tiers &amp; Lifecycle</a> <a class="jump-link" href="#security">03 Security &amp; SAS</a> <a class="jump-link" href="#filesync">04 Files &amp; File Sync</a> <a class="jump-link" href="#cli">05 CLI &amp; PowerShell</a> <a class="jump-link" href="#exam-check">06 Scenario Check</a>
+    </nav>
+    <div class="metric-grid">
+     <div class="metric-tile key-tile">
+      <span class="label">Geo-Redundant Durability</span> <span class="key-value">16 nines</span> <span class="helper">6 total copies across primary &amp; paired secondary region (GRS / GZRS)</span>
+     </div>
+     <div class="metric-tile">
+      <span class="label">Archive Minimum Stay</span> <span class="key-value">180 days</span> <span class="helper">Early deletion or move to hotter tier triggers prorated fee</span>
+     </div>
+     <div class="metric-tile">
+      <span class="label">Preferred SAS Type</span> <span class="key-value">User Del.</span> <span class="helper">Signed with Entra ID credentials; Blob &amp; ADLS Gen2 only</span>
+     </div>
+     <div class="metric-tile">
+      <span class="label">Sync Group Ceiling</span> <span class="key-value">1 Cloud</span> <span class="helper">Exactly 1 Cloud Endpoint + 1 or more Server Endpoints over TCP 443</span>
+     </div>
+    </div>
+   </header>
+   <!-- SECTION 1: REDUNDANCY MODELS -->
+   <section id="redundancy" class="section-block" aria-labelledby="redundancy-heading">
+    <div class="section-head">
+     <span class="label">01 // Replication &amp; High Availability</span>
+     <h2 id="redundancy-heading" class="headline section-title">Storage redundancy balances <strong>blast-radius survival against RPO</strong></h2>
+     <p class="prose">Every Azure Storage account maintains at least three synchronous copies in its primary region. Choosing between LRS, ZRS, GRS, and GZRS determines whether data survives a single datacenter fire, an Availability Zone outage, or a full regional disaster—and whether secondary reads work before failover.</p>
+    </div>
+    <div class="layer" style="display: flex; flex-direction: column; gap: var(--space-lg);">
+     <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+      <div>
+       <span class="label" style="display: block; margin-bottom: var(--space-xs);">Select Redundancy Model</span>
+       <div class="tab-row" id="redundancy-tabs" role="tablist" aria-label="Redundancy models">
+        <button type="button" class="tab-btn is-active" data-model="LRS" onclick="selectRedundancy('LRS')">LRS</button> <button type="button" class="tab-btn" data-model="ZRS" onclick="selectRedundancy('ZRS')">ZRS</button> <button type="button" class="tab-btn" data-model="GRS" onclick="selectRedundancy('GRS')">GRS</button> <button type="button" class="tab-btn" data-model="RA-GRS" onclick="selectRedundancy('RA-GRS')">RA-GRS</button> <button type="button" class="tab-btn" data-model="GZRS" onclick="selectRedundancy('GZRS')">GZRS</button> <button type="button" class="tab-btn" data-model="RA-GZRS" onclick="selectRedundancy('RA-GZRS')">RA-GZRS</button>
+       </div>
+      </div>
+      <div>
+       <span class="label" style="display: block; margin-bottom: var(--space-xs);">Inject Disaster Scenario</span>
+       <div class="btn-group" id="disaster-controls">
+        <button type="button" class="btn btn-ghost is-selected" data-fault="none" onclick="setFaultScenario('none')">Normal Operation</button> <button type="button" class="btn btn-ghost" data-fault="rack" onclick="setFaultScenario('rack')">Rack / Drive Failure</button> <button type="button" class="btn btn-ghost" data-fault="zone" onclick="setFaultScenario('zone')">Zone / Datacenter Outage</button> <button type="button" class="btn btn-ghost" data-fault="region" onclick="setFaultScenario('region')">Full Primary Region Outage</button>
+       </div>
+      </div>
+     </div>
+     <div class="split-7-5">
+      <!-- Interactive SVG Topology -->
+      <div class="diagram-frame">
+       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm); flex-wrap: wrap; gap: var(--space-xs);">
+        <span class="label" id="redundancy-diagram-title">Topology // Locally Redundant Storage (LRS)</span> <span class="tag" id="redundancy-copy-badge">3 Synchronous Copies</span>
+       </div>
+       <svg id="redundancy-svg" class="diagram-svg" viewBox="0 0 640 270" role="img" aria-label="Azure Storage Redundancy Topology Diagram">
+        <!-- Primary Region Container -->
+        <rect id="svg-primary-region" x="12" y="16" width="356" height="238" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1" /> <text x="24" y="36" class="svg-label">PRIMARY REGION (E.G. EAST US)</text> <!-- Zone 1 -->
+        <rect id="svg-az1" x="24" y="50" width="102" height="190" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1" /> <text x="34" y="70" class="svg-title">Zone 1</text> <text x="34" y="84" class="svg-sub">Datacenter A</text> <g id="svg-p-copies-z1"></g> <!-- Zone 2 -->
+        <rect id="svg-az2" x="138" y="50" width="102" height="190" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1" /> <text x="148" y="70" class="svg-title">Zone 2</text> <text x="148" y="84" class="svg-sub">Datacenter B</text> <g id="svg-p-copies-z2"></g> <!-- Zone 3 -->
+        <rect id="svg-az3" x="252" y="50" width="102" height="190" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1" /> <text x="262" y="70" class="svg-title">Zone 3</text> <text x="262" y="84" class="svg-sub">Datacenter C</text> <g id="svg-p-copies-z3"></g> <!-- Replication Link -->
+        <g id="svg-geo-link">
+         <line x1="368" y1="135" x2="432" y2="135" stroke="var(--primary)" stroke-width="2" stroke-dasharray="5,4" /> <polygon points="432,135 424,130 424,140" fill="var(--primary)" /> <text x="400" y="122" text-anchor="middle" class="svg-label">ASYNC</text> <text x="400" y="154" text-anchor="middle" class="svg-sub">Geo-repl.</text>
+        </g>
+        <!-- Secondary Region Container -->
+        <rect id="svg-secondary-region" x="434" y="16" width="194" height="238" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1" /> <text x="446" y="36" class="svg-label">PAIRED SECONDARY</text> <rect id="svg-sec-dc" x="446" y="50" width="170" height="190" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1" /> <text x="458" y="70" class="svg-title" id="svg-sec-title">Secondary DC</text> <text x="458" y="84" class="svg-sub" id="svg-sec-sub">Hundreds of miles away</text> <g id="svg-s-copies"></g>
+       </svg>
+      </div>
+      <!-- Status & Details Panel -->
+      <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+       <div class="layer-white" style="display: flex; flex-direction: column; gap: var(--space-sm);">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+         <span class="subhead" id="red-detail-name">LRS — Locally Redundant Storage</span> <span class="tag" id="red-detail-durability">11 Nines Durability</span>
+        </div>
+        <p class="helper" id="red-detail-summary">Writes 3 synchronous copies across separate fault and upgrade domains inside a single datacenter in the primary region.</p>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm); border-top: var(--rule); padding-top: var(--space-sm);">
+         <div>
+          <span class="label">Write SLA (Hot)</span>
+          <div class="mono-num" style="font-size: 1.25rem; font-weight: 500;" id="red-write-sla">99.9%</div>
+         </div>
+         <div>
+          <span class="label">Read SLA (Hot)</span>
+          <div class="mono-num" style="font-size: 1.25rem; font-weight: 500;" id="red-read-sla">99.9%</div>
+         </div>
+         <div>
+          <span class="label">Cool / Cold SLA</span>
+          <div class="mono-num" style="font-size: 0.9375rem;" id="red-cool-sla">99% (Write &amp; Read)</div>
+         </div>
+         <div>
+          <span class="label">Secondary Endpoint</span>
+          <div class="mono-num" style="font-size: 0.9375rem;" id="red-sec-endpoint">None</div>
+         </div>
+        </div>
+       </div>
+       <div class="callout" id="red-fault-callout">
+        <i data-lucide="shield-check" class="callout-icon" width="20" height="20" aria-hidden="true"></i>
+        <div style="display: flex; flex-direction: column; gap: var(--space-xs);">
+         <span class="label" id="red-fault-status">Status // Healthy</span>
+         <p class="helper" id="red-fault-desc" style="color: var(--on-surface);">All 3 copies in the primary datacenter are online. Writes commit only after all 3 synchronous replicas acknowledge.</p>
+        </div>
+       </div>
+      </div>
+     </div>
+     <!-- Comparison Table -->
+     <div class="table-wrap">
+      <table class="carbon-table" aria-label="Azure Storage Redundancy Comparison">
+       <thead>
+        <tr>
+         <th>Model</th>
+         <th class="num">Copies</th>
+         <th>Primary Distribution</th>
+         <th>Secondary Region</th>
+         <th class="num">Durability</th>
+         <th>Hot SLA (R / W)</th>
+         <th>DR &amp; Failover Behavior</th>
+        </tr>
+       </thead>
+       <tbody id="redundancy-table-body">
+        <tr class="clickable-row is-selected" data-row-model="LRS" onclick="selectRedundancy('LRS')">
+         <td><strong>LRS</strong></td>
+         <td class="num">3</td>
+         <td>1 Datacenter (1 Zone)</td>
+         <td>None</td>
+         <td class="num">99.999999999% (11 9s)</td>
+         <td>99.9% / 99.9%</td>
+         <td>Survives rack/drive failure; lost if datacenter fails</td>
+        </tr>
+        <tr class="clickable-row" data-row-model="ZRS" onclick="selectRedundancy('ZRS')">
+         <td><strong>ZRS</strong></td>
+         <td class="num">3</td>
+         <td>3 Availability Zones</td>
+         <td>None</td>
+         <td class="num">99.9999999999% (12 9s)</td>
+         <td>99.9% / 99.9%</td>
+         <td>Auto-recovers from zone outage with 0 RPO; no regional DR</td>
+        </tr>
+        <tr class="clickable-row" data-row-model="GRS" onclick="selectRedundancy('GRS')">
+         <td><strong>GRS</strong></td>
+         <td class="num">6</td>
+         <td>1 Datacenter (LRS)</td>
+         <td>3 copies (LRS, async)</td>
+         <td class="num">99.99999999999999% (16 9s)</td>
+         <td>99.9% / 99.9%</td>
+         <td>Customer-managed failover; secondary unreadable until failover</td>
+        </tr>
+        <tr class="clickable-row" data-row-model="RA-GRS" onclick="selectRedundancy('RA-GRS')">
+         <td><strong>RA-GRS</strong></td>
+         <td class="num">6</td>
+         <td>1 Datacenter (LRS)</td>
+         <td>3 copies (Read-only)</td>
+         <td class="num">99.99999999999999% (16 9s)</td>
+         <td><strong>99.99%</strong> / 99.9%</td>
+         <td>Immediate read access on <code>-secondary</code> URI; async RPO</td>
+        </tr>
+        <tr class="clickable-row" data-row-model="GZRS" onclick="selectRedundancy('GZRS')">
+         <td><strong>GZRS</strong></td>
+         <td class="num">6</td>
+         <td>3 Availability Zones (ZRS)</td>
+         <td>3 copies (LRS, async)</td>
+         <td class="num">99.99999999999999% (16 9s)</td>
+         <td>99.9% / 99.9%</td>
+         <td>Survives primary zone failure (0 RPO) + regional failover</td>
+        </tr>
+        <tr class="clickable-row" data-row-model="RA-GZRS" onclick="selectRedundancy('RA-GZRS')">
+         <td><strong>RA-GZRS</strong></td>
+         <td class="num">6</td>
+         <td>3 Availability Zones (ZRS)</td>
+         <td>3 copies (Read-only)</td>
+         <td class="num">99.99999999999999% (16 9s)</td>
+         <td><strong>99.99%</strong> / 99.9%</td>
+         <td>Highest availability; zone-resilient primary + readable secondary</td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </section>
+   <!-- SECTION 2: BLOB ACCESS TIERS & LIFECYCLE MANAGEMENT -->
+   <section id="tiers" class="section-block" aria-labelledby="tiers-heading">
+    <div class="section-head">
+     <span class="label">02 // Cost Optimization &amp; Data Lifecycle</span>
+     <h2 id="tiers-heading" class="headline section-title">Blob access tiers trade <strong>lower storage rates for retrieval fees and retention locks</strong></h2>
+     <p class="prose">Block blobs support four access tiers: Hot, Cool, Cold (all online with millisecond access), and Archive (offline, requiring rehydration). Lifecycle management policies automate transitions exclusively toward cooler tiers or deletion.</p>
+    </div>
+    <!-- Tier Pipeline Selector -->
+    <div class="tier-pipeline" role="tablist" aria-label="Blob access tiers">
+     <button type="button" class="tier-card is-active" data-tier="Hot" onclick="selectTier('Hot')"> 
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+       <span class="label">01 // Online Tier</span> <span class="tag tag-neutral">0 Days Min</span>
+      </div> 
+      <span class="subhead">Hot</span> <span class="helper">Highest storage cost, lowest read/write transaction cost.</span> 
+     </button> <button type="button" class="tier-card" data-tier="Cool" onclick="selectTier('Cool')"> 
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+       <span class="label">02 // Online Tier</span> <span class="tag tag-neutral">30 Days Min</span>
+      </div> 
+      <span class="subhead">Cool</span> <span class="helper">Short-term backup &amp; infrequent reads; 99% SLA (LRS).</span> 
+     </button> <button type="button" class="tier-card" data-tier="Cold" onclick="selectTier('Cold')"> 
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+       <span class="label">03 // Online Tier</span> <span class="tag tag-neutral">90 Days Min</span>
+      </div> 
+      <span class="subhead">Cold</span> <span class="helper">Rarely accessed data needing instant millisecond access.</span> 
+     </button> <button type="button" class="tier-card" data-tier="Archive" onclick="selectTier('Archive')"> 
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+       <span class="label">04 // Offline Tier</span> <span class="tag tag-warning">180 Days Min</span>
+      </div> 
+      <span class="subhead">Archive</span> <span class="helper">Lowest GB/month cost; offline until rehydrated (&lt;15h).</span> 
+     </button>
+    </div>
+    <div class="split-7-5">
+     <!-- Tier Inspector & Cost Profile -->
+     <div class="layer" style="display: flex; flex-direction: column; gap: var(--space-md);">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm); border-bottom: var(--rule); padding-bottom: var(--space-sm);">
+       <div>
+        <span class="label" id="tier-state-label">Online // Millisecond Access</span>
+        <h3 class="subhead" id="tier-detail-title">Hot Access Tier</h3>
+       </div>
+       <span class="tag" id="tier-sla-badge">99.9% SLA (LRS)</span>
+      </div>
+      <p class="helper" id="tier-detail-desc" style="color: var(--on-surface);">Optimized for storing data that is accessed or modified frequently. Serves as the default account-level access tier for active application workloads, web assets, and staging pipelines.</p>
+      <div style="display: flex; flex-direction: column; gap: var(--space-sm);">
+       <div>
+        <div style="display: flex; justify-content: space-between; margin-bottom: var(--space-xs);">
+         <span class="label">Relative Storage Cost (GB / Month)</span> <span class="mono-num" style="font-size: 0.875rem;" id="tier-storage-cost">Highest (100% baseline)</span>
+        </div>
+        <div class="bar-track">
+         <div class="bar-fill" id="tier-storage-bar" style="width: 100%;"></div>
+        </div>
+       </div>
+       <div>
+        <div style="display: flex; justify-content: space-between; margin-bottom: var(--space-xs);">
+         <span class="label">Relative Access &amp; Retrieval Cost</span> <span class="mono-num" style="font-size: 0.875rem;" id="tier-access-cost">Lowest (Baseline)</span>
+        </div>
+        <div class="bar-track">
+         <div class="bar-fill secondary-series" id="tier-access-bar" style="width: 15%;"></div>
+        </div>
+       </div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-sm); border-top: var(--rule); padding-top: var(--space-md);">
+       <div class="layer-white" style="padding: var(--space-sm);">
+        <span class="label">Min Retention</span>
+        <div class="mono-num" style="font-size: 1.125rem; font-weight: 500;" id="tier-min-days">0 days</div>
+       </div>
+       <div class="layer-white" style="padding: var(--space-sm);">
+        <span class="label">Read Latency</span>
+        <div class="mono-num" style="font-size: 1.125rem; font-weight: 500;" id="tier-latency">Milliseconds</div>
+       </div>
+       <div class="layer-white" style="padding: var(--space-sm);">
+        <span class="label">Lifecycle Rule</span>
+        <div class="mono-num" style="font-size: 0.9375rem; font-weight: 500;" id="tier-lifecycle-flow">Entry / Cool →</div>
+       </div>
+      </div>
+     </div>
+     <!-- Early Deletion & Rehydration Simulator -->
+     <div class="layer" style="display: flex; flex-direction: column; gap: var(--space-md);">
+      <div>
+       <span class="label">Interactive Exam Simulator</span>
+       <h3 class="subhead">Early Deletion &amp; Rehydration Checker</h3>
+      </div>
+      <div class="control-row">
+       <div class="field">
+        <label for="sim-tier">Current Blob Tier</label> <select id="sim-tier" class="carbon-select" onchange="updateTierSimulator()"> <option value="Cool">Cool (30-day min)</option> <option value="Cold">Cold (90-day min)</option> <option value="Archive" selected>Archive (180-day min)</option> </select>
+       </div>
+       <div class="field">
+        <label for="sim-action">Operation</label> <select id="sim-action" class="carbon-select" onchange="updateTierSimulator()"> <option value="delete">Delete or Overwrite Blob</option> <option value="move-hot" selected>Move to Hot / Cool Tier</option> <option value="rehydrate-high">Rehydrate (High Priority)</option> </select>
+       </div>
+      </div>
+      <div class="control-row">
+       <div class="field">
+        <label for="sim-days-slider">Days Stored in Current Tier</label> <input id="sim-days-slider" class="carbon-range" type="range" min="0" max="200" value="45" oninput="syncSimDaysFromSlider(this.value)">
+       </div>
+       <div class="field" style="max-width: 130px;">
+        <label for="sim-days-num">Days</label> <input id="sim-days-num" class="carbon-input mono-num" type="number" min="0" max="365" value="45" oninput="syncSimDaysFromNumber(this.value)">
+       </div>
+      </div>
+      <div class="callout callout-warning" id="sim-result-box">
+       <i data-lucide="alert-triangle" class="callout-icon" width="20" height="20" aria-hidden="true"></i>
+       <div style="display: flex; flex-direction: column; gap: var(--space-xs);">
+        <span class="label" id="sim-result-title">Early Deletion Penalty + Standard Rehydration</span>
+        <p class="helper" id="sim-result-text" style="color: var(--on-surface);">Moved after 45 days (135 days short of 180-day minimum). Azure charges a prorated early-deletion fee for 135 remaining days at Archive rate, plus Standard rehydration takes up to 15 hours.</p>
+       </div>
+      </div>
+     </div>
+    </div>
+    <!-- Lifecycle Management Rule Flow -->
+    <div class="layer-white" style="display: flex; flex-direction: column; gap: var(--space-md);">
+     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+      <div>
+       <span class="label">Automated Governance // GPv2 &amp; BlobStorage</span>
+       <h3 class="subhead">Lifecycle Management Policy Flow</h3>
+      </div>
+      <div class="btn-group">
+       <button type="button" class="btn btn-ghost is-selected" data-policy="age" onclick="selectLifecyclePolicy('age')">Age-Based Transition</button> <button type="button" class="btn btn-ghost" data-policy="access" onclick="selectLifecyclePolicy('access')">Last-Access + Auto-Rehydrate to Hot</button>
+      </div>
+     </div>
+     <div class="split-7-5">
+      <div class="code-pane">
+       <div class="code-pane-bar">
+        <span class="code-lang" id="policy-json-title">lifecycle-policy-age.json</span> <button type="button" class="copy-btn" onclick="copyElementCode('policy-json-code', this)"> <i data-lucide="copy" width="14" height="14" aria-hidden="true"></i> Copy JSON </button>
+       </div>
+       <pre class="cmd-pre" id="policy-json-code"></pre>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+       <div class="callout">
+        <i data-lucide="info" class="callout-icon" width="20" height="20" aria-hidden="true"></i>
+        <div style="display: flex; flex-direction: column; gap: var(--space-xs);">
+         <span class="label">AZ-104 Lifecycle Rules</span>
+         <p class="helper" style="color: var(--on-surface);" id="policy-notes">Transitions execute once daily. Lifecycle rules apply only to <strong>block blobs</strong> and <strong>append blobs</strong> (page blobs do not use access tiers). Rules can only move blobs cooler (Hot → Cool → Cold → Archive) or delete them—never pull blobs back out of Archive.</p>
+        </div>
+       </div>
+       <div class="layer" style="padding: var(--space-md);">
+        <span class="label">Key Exam Constraint</span>
+        <p class="helper" style="margin-top: var(--space-xs);">Using <code>daysAfterLastAccessTimeGreaterThan</code> requires enabling <strong>Access Time Tracking</strong> on the storage account first. Pair it with <code>enableAutoTierToHotFromCool: true</code> to automatically promote Cool blobs back to Hot when read.</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <!-- SECTION 3: STORAGE SECURITY ARCHITECTURE -->
+   <section id="security" class="section-block" aria-labelledby="security-heading">
+    <div class="section-head">
+     <span class="label">03 // Identity, Delegation &amp; Network Perimeter</span>
+     <h2 id="security-heading" class="headline section-title">Access control separates <strong>credential authority from network reachability</strong></h2>
+     <p class="prose">AZ-104 tests both layers of Azure Storage defense: who can authenticate to the data plane (Entra RBAC, SAS variants, or Shared Keys) and which network paths are permitted to reach the endpoint (IP firewalls, Service Endpoints, or Private Link).</p>
+    </div>
+    <!-- Access Control Matrix -->
+    <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+      <h3 class="subhead">Authentication &amp; SAS Matrix</h3>
+      <div class="btn-group" id="auth-filter-group">
+       <button type="button" class="btn btn-ghost is-selected" data-auth="all" onclick="filterAuthMatrix('all')">Show All (5)</button> <button type="button" class="btn btn-ghost" data-auth="sas" onclick="filterAuthMatrix('sas')">Compare SAS Types Only (3)</button> <button type="button" class="btn btn-ghost" data-auth="keyless" onclick="filterAuthMatrix('keyless')">Zero-Key Recommended (2)</button>
+      </div>
+     </div>
+     <div class="table-wrap">
+      <table class="carbon-table" aria-label="Azure Storage Access Control Matrix">
+       <thead>
+        <tr>
+         <th>Mechanism</th>
+         <th>Signed / Auth By</th>
+         <th>Service Scope</th>
+         <th>Revocation</th>
+         <th>Stored Access Policy</th>
+         <th>Exam Posture</th>
+        </tr>
+       </thead>
+       <tbody id="auth-matrix-body">
+        <tr data-cat="keyless">
+         <td><strong>Microsoft Entra ID (RBAC)</strong></td>
+         <td>OAuth 2.0 Bearer Token</td>
+         <td>Blob, Queue, Table, Files (Kerberos/Entra)</td>
+         <td>Remove RBAC assignment / disable identity</td>
+         <td>N/A</td>
+         <td><span class="tag tag-positive">Best Practice</span></td>
+        </tr>
+        <tr data-cat="sas keyless">
+         <td><strong>User Delegation SAS</strong></td>
+         <td>Entra ID User Delegation Key</td>
+         <td>Blob &amp; ADLS Gen2 only</td>
+         <td>Revoke user delegation key / Entra RBAC</td>
+         <td>Not supported</td>
+         <td><span class="tag tag-positive">Preferred SAS</span></td>
+        </tr>
+        <tr data-cat="sas">
+         <td><strong>Service SAS</strong></td>
+         <td>Storage Account Key (key1/key2)</td>
+         <td>Single service (Blob, Queue, Table, or File)</td>
+         <td>Rotate account key OR revoke Stored Access Policy</td>
+         <td>Supported (max 5 / container)</td>
+         <td><span class="tag">Granular URI</span></td>
+        </tr>
+        <tr data-cat="sas">
+         <td><strong>Account SAS</strong></td>
+         <td>Storage Account Key (key1/key2)</td>
+         <td>1 or more services + service-level ops</td>
+         <td>Rotate Storage Account Key</td>
+         <td>Not supported</td>
+         <td><span class="tag tag-neutral">Multi-Service</span></td>
+        </tr>
+        <tr data-cat="key">
+         <td><strong>Root Access Keys (Shared Key)</strong></td>
+         <td>512-bit key1 / key2</td>
+         <td>Full root access to all data services</td>
+         <td>Regenerate key1 / key2 (alternating rotation)</td>
+         <td>N/A</td>
+         <td><span class="tag tag-error">Disable if unused</span></td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+     <div class="split-2">
+      <div class="callout callout-error">
+       <i data-lucide="shield-alert" class="callout-icon" width="20" height="20" aria-hidden="true"></i>
+       <div style="display: flex; flex-direction: column; gap: var(--space-xs);">
+        <span class="label">Exam Trap // Control Plane vs Data Plane</span>
+        <p class="helper" style="color: var(--on-surface);">Assigning the ARM <code>Contributor</code> or <code>Owner</code> role on a Storage Account does <strong>not</strong> grant Entra ID data-plane access to read or write blobs. You must explicitly assign a data role such as <code>Storage Blob Data Reader</code> or <code>Storage Blob Data Contributor</code>.</p>
+       </div>
+      </div>
+      <div class="callout">
+       <i data-lucide="key-round" class="callout-icon" width="20" height="20" aria-hidden="true"></i>
+       <div style="display: flex; flex-direction: column; gap: var(--space-xs);">
+        <span class="label">Zero-Downtime Key Rotation &amp; Stored Access Policies</span>
+        <p class="helper" style="color: var(--on-surface);">Update apps to <code>key2</code> before regenerating <code>key1</code>. For <strong>Service SAS</strong> tokens, bind them to a <strong>Stored Access Policy</strong> so you can shorten expiry or revoke access instantly without rotating account keys or breaking other clients.</p>
+       </div>
+      </div>
+     </div>
+    </div>
+    <!-- Network Perimeter Explorer -->
+    <div class="layer" style="display: flex; flex-direction: column; gap: var(--space-md);">
+     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+      <div>
+       <span class="label">Network Security Architecture</span>
+       <h3 class="subhead">Public Endpoint vs. Firewall &amp; Service Endpoint vs. Private Endpoint</h3>
+      </div>
+      <div class="btn-group" id="net-mode-btns">
+       <button type="button" class="btn btn-ghost is-selected" data-net="public" onclick="selectNetworkMode('public')">All Networks (Public)</button> <button type="button" class="btn btn-ghost" data-net="firewall" onclick="selectNetworkMode('firewall')">IP Firewall + Service Endpoint</button> <button type="button" class="btn btn-ghost" data-net="private" onclick="selectNetworkMode('private')">Private Endpoint (Private Link)</button>
+      </div>
+     </div>
+     <div class="split-7-5">
+      <div class="diagram-frame">
+       <svg id="network-svg" class="diagram-svg" viewBox="0 0 640 210" role="img" aria-label="Azure Storage Network Security Architecture">
+        <!-- Client / On-Prem -->
+        <rect x="14" y="24" width="145" height="72" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1" /> <text x="26" y="48" class="svg-title">External Client</text> <text x="26" y="64" class="svg-sub">Public Internet / On-Prem</text> <text x="26" y="80" class="svg-label" id="net-svg-client-ip">ANY PUBLIC IP</text> <!-- Azure VNet -->
+        <rect x="14" y="114" width="240" height="82" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1" /> <text x="26" y="134" class="svg-label">AZURE VNET (10.1.0.0/16)</text> <rect x="26" y="144" width="126" height="40" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1" /> <text x="34" y="162" class="svg-title">App Subnet</text> <text x="34" y="176" class="svg-sub">10.1.1.0/24</text> <rect id="net-svg-pe-box" x="162" y="144" width="82" height="40" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1" opacity="0.3" /> <text id="net-svg-pe-text" x="170" y="162" class="svg-title" opacity="0.3">NIC / PE</text> <text id="net-svg-pe-ip" x="170" y="176" class="svg-sub" opacity="0.3">10.1.2.5</text> <!-- Firewall Gate -->
+        <rect id="net-svg-fw" x="308" y="24" width="110" height="172" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1" /> <text x="363" y="48" text-anchor="middle" class="svg-title" id="net-svg-fw-title">Public Access</text> <text x="363" y="66" text-anchor="middle" class="svg-sub" id="net-svg-fw-sub">Default: Allow All</text> <text x="363" y="112" text-anchor="middle" class="svg-label" id="net-svg-dns">DNS: PUBLIC IP</text> <text x="363" y="128" text-anchor="middle" class="svg-sub" id="net-svg-dns-val">blob.core.windows.net</text> <!-- Storage Account -->
+        <rect x="464" y="24" width="162" height="172" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5" /> <text x="478" y="50" class="svg-title">Storage Account</text> <text x="478" y="68" class="svg-sub">stproddata001</text> <rect x="478" y="88" width="134" height="36" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1" /> <text x="488" y="110" class="svg-sub">Sub-resource: blob</text> <rect x="478" y="134" width="134" height="44" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1" /> <text x="488" y="152" class="svg-label">PUBLIC ENDPOINT</text> <text x="488" y="168" class="svg-sub" id="net-svg-pub-status">Enabled</text> <!-- Paths -->
+        <line id="net-path-ext" x1="159" y1="60" x2="308" y2="60" stroke="var(--primary)" stroke-width="2" /> <line id="net-path-vnet" x1="254" y1="164" x2="308" y2="164" stroke="var(--primary)" stroke-width="2" /> <line id="net-path-fw" x1="418" y1="110" x2="464" y2="110" stroke="var(--primary)" stroke-width="2" />
+       </svg>
+      </div>
+      <div class="layer-white" style="display: flex; flex-direction: column; gap: var(--space-sm);">
+       <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+        <span class="subhead" id="net-detail-title">Enabled from All Networks</span> <span class="tag tag-warning" id="net-detail-badge">Broad Exposure</span>
+       </div>
+       <p class="helper" id="net-detail-desc" style="color: var(--on-surface);">Storage endpoints resolve to public Azure IPs and accept connections from any network. Security relies strictly on Entra ID, SAS tokens, or Shared Keys.</p>
+       <div style="border-top: var(--rule); padding-top: var(--space-sm); display: flex; flex-direction: column; gap: var(--space-xs);">
+        <span class="label">AZ-104 Configuration Checklist</span>
+        <ul id="net-detail-bullets" style="margin: 0; padding-left: 1.1rem; font-size: 0.875rem; color: var(--on-surface-variant); display: flex; flex-direction: column; gap: var(--space-xs);">
+         <li>Default setting when creating a new storage account.</li>
+         <li>Still blocks anonymous blob access by default (<code>--allow-blob-public-access false</code>).</li>
+        </ul>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <!-- SECTION 4: AZURE FILES & AZURE FILE SYNC -->
+   <section id="filesync" class="section-block" aria-labelledby="filesync-heading">
+    <div class="section-head">
+     <span class="label">04 // Managed File Shares &amp; Hybrid Caching</span>
+     <h2 id="filesync-heading" class="headline section-title">Azure File Sync turns local Windows servers into <strong>cloud-backed caches</strong></h2>
+     <p class="prose">Azure Files delivers managed SMB and NFS shares. Adding Azure File Sync centralizes file shares in Azure while retaining fast local SMB access on branch Windows Servers—automatically tiering cold files off local disks.</p>
+    </div>
+    <div class="split-7-5">
+     <!-- Interactive Topology SVG -->
+     <div class="diagram-frame">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm); flex-wrap: wrap; gap: var(--space-xs);">
+       <span class="label">Click Any Component to Inspect Constraints</span> <span class="tag">Outbound TCP 443 Only</span>
+      </div>
+      <svg class="diagram-svg" viewBox="0 0 640 310" role="img" aria-label="Azure File Sync Topology">
+       <!-- Azure Region Box -->
+       <rect x="12" y="14" width="616" height="122" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1" /> <text x="24" y="34" class="svg-label">AZURE CLOUD (SAME REGION REQUIRED FOR STORAGE ACCOUNT &amp; SYNC SERVICE)</text> <!-- Storage Sync Service -->
+       <g class="svg-node" onclick="selectSyncNode('sss')">
+        <rect id="sync-box-sss" class="node-box" x="26" y="48" width="180" height="72" fill="var(--background)" stroke="var(--primary)" stroke-width="2" /> <text x="38" y="70" class="svg-title">Storage Sync Service</text> <text x="38" y="86" class="svg-sub">Top-level Azure resource</text> <text x="38" y="104" class="svg-label">HUB RESOURCE</text>
+       </g>
+       <!-- Sync Group -->
+       <g class="svg-node" onclick="selectSyncNode('group')">
+        <rect id="sync-box-group" class="node-box" x="230" y="48" width="176" height="72" fill="var(--background)" stroke="var(--outline)" stroke-width="1" /> <text x="242" y="70" class="svg-title">Sync Group</text> <text x="242" y="86" class="svg-sub">Defines sync topology</text> <text x="242" y="104" class="svg-label">1 CLOUD + N SERVERS</text>
+       </g>
+       <!-- Cloud Endpoint -->
+       <g class="svg-node" onclick="selectSyncNode('cloud')">
+        <rect id="sync-box-cloud" class="node-box" x="430" y="48" width="184" height="72" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5" /> <text x="442" y="70" class="svg-title">Cloud Endpoint</text> <text x="442" y="86" class="svg-sub">Azure File Share (SMB)</text> <text x="442" y="104" class="svg-label">SOURCE OF TRUTH</text>
+       </g>
+       <!-- Connector lines in cloud -->
+       <line x1="206" y1="84" x2="230" y2="84" stroke="var(--on-surface)" stroke-width="1.5" /> <line x1="406" y1="84" x2="430" y2="84" stroke="var(--primary)" stroke-width="2" /> <!-- Sync Transport Lines -->
+       <line x1="318" y1="120" x2="164" y2="174" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4,3" /> <line x1="318" y1="120" x2="476" y2="174" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4,3" /> <rect x="248" y="138" width="140" height="20" fill="var(--background)" /> <text x="318" y="152" text-anchor="middle" class="svg-label">HTTPS / TCP 443 SYNC</text> <!-- On-Prem Server 1 -->
+       <g class="svg-node" onclick="selectSyncNode('server')">
+        <rect id="sync-box-server" class="node-box" x="26" y="174" width="276" height="120" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1" /> <text x="38" y="196" class="svg-title">Registered Server A (Branch 1)</text> <text x="38" y="212" class="svg-sub">Windows Server + File Sync Agent</text>
+       </g>
+       <g class="svg-node" onclick="selectSyncNode('endpoint')">
+        <rect id="sync-box-endpoint" class="node-box" x="38" y="226" width="252" height="54" fill="var(--background)" stroke="var(--data-2)" stroke-width="1.5" /> <text x="48" y="246" class="svg-title">Server Endpoint: D:\Shares\Ops</text> <text x="48" y="264" class="svg-sub">Cloud Tiering: ON (20% Free Space)</text>
+       </g>
+       <!-- On-Prem Server 2 -->
+       <g class="svg-node" onclick="selectSyncNode('server')">
+        <rect class="node-box" x="338" y="174" width="276" height="120" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1" /> <text x="350" y="196" class="svg-title">Registered Server B (Branch 2)</text> <text x="350" y="212" class="svg-sub">Windows Server + File Sync Agent</text>
+       </g>
+       <g class="svg-node" onclick="selectSyncNode('endpoint')">
+        <rect class="node-box" x="350" y="226" width="252" height="54" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1" /> <text x="360" y="246" class="svg-title">Server Endpoint: E:\Data\Ops</text> <text x="360" y="264" class="svg-sub">Cloud Tiering: OFF (Full Local Copy)</text>
+       </g>
+      </svg>
+     </div>
+     <!-- Component Inspector & Cloud Tiering Simulator -->
+     <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+      <div class="layer-white" style="display: flex; flex-direction: column; gap: var(--space-sm);">
+       <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-xs);">
+        <span class="subhead" id="sync-detail-title">Storage Sync Service</span> <span class="tag" id="sync-detail-tag">Regional Hub</span>
+       </div>
+       <p class="helper" id="sync-detail-desc" style="color: var(--on-surface);">Top-level ARM resource that anchors sync relationships across multiple Sync Groups and Registered Servers. Must reside in the exact same Azure region as the Azure Storage account holding your Cloud Endpoints.</p>
+       <div class="btn-group" style="border-top: var(--rule); padding-top: var(--space-sm);">
+        <button type="button" class="btn btn-ghost is-selected" data-sync="sss" onclick="selectSyncNode('sss')">Sync Service</button> <button type="button" class="btn btn-ghost" data-sync="group" onclick="selectSyncNode('group')">Sync Group</button> <button type="button" class="btn btn-ghost" data-sync="cloud" onclick="selectSyncNode('cloud')">Cloud Endpoint</button> <button type="button" class="btn btn-ghost" data-sync="server" onclick="selectSyncNode('server')">Registered Server</button> <button type="button" class="btn btn-ghost" data-sync="endpoint" onclick="selectSyncNode('endpoint')">Server Endpoint</button>
+       </div>
+      </div>
+      <!-- Cloud Tiering Interactive Bar -->
+      <div class="layer" style="display: flex; flex-direction: column; gap: var(--space-sm);">
+       <div style="display: flex; justify-content: space-between; align-items: center;">
+        <span class="label">Cloud Tiering Simulator // 1 TB Local NTFS Volume</span> <span class="mono-num" style="font-size: 0.875rem;" id="tiering-policy-readout">Target Free: 20%</span>
+       </div>
+       <div class="field">
+        <label for="tiering-free-slider">Volume Free Space Policy (%)</label> <input id="tiering-free-slider" class="carbon-range" type="range" min="10" max="80" step="5" value="20" oninput="updateCloudTiering(this.value)">
+       </div>
+       <div class="disk-bar" aria-label="Local NTFS disk allocation">
+        <div class="disk-seg hot-local" id="seg-hot" style="width: 80%;">Hot Cache (800 GB)</div>
+        <div class="disk-seg free-space" id="seg-free" style="width: 20%;">Free (200 GB)</div>
+       </div>
+       <div style="display: flex; justify-content: space-between; font-size: 0.8125rem; color: var(--on-surface-variant);">
+        <span>Dataset in Azure File Share: <strong>2.4 TB</strong></span> <span id="tiering-stub-readout">Tiered NTFS Stubs: <strong>1.6 TB</strong> recalled on read</span>
+       </div>
+      </div>
+     </div>
+    </div>
+    <!-- SMB vs NFS Strip -->
+    <div class="split-2">
+     <div class="layer" style="border-left: 3px solid var(--primary);">
+      <span class="label">SMB Protocol (Standard &amp; Premium)</span>
+      <h3 class="subhead" style="margin-top: var(--space-xs);">Windows, Linux &amp; macOS + Azure File Sync</h3>
+      <p class="helper" style="margin-top: var(--space-xs);">Communicates over <strong>TCP Port 445</strong> (often blocked by ISPs on-premises; use VPN/ExpressRoute or File Sync over 443). Supports identity-based auth via on-premises AD DS, Microsoft Entra Domain Services, or Microsoft Entra Kerberos.</p>
+     </div>
+     <div class="layer" style="border-left: 3px solid var(--data-2);">
+      <span class="label">NFS v4.1 Protocol (Premium FileStorage Only)</span>
+      <h3 class="subhead" style="margin-top: var(--space-xs);">Linux POSIX Workloads (No File Sync)</h3>
+      <p class="helper" style="margin-top: var(--space-xs);">Requires a <strong>Premium FileStorage</strong> account with secure transfer disabled and network security via VNet Service Endpoints or Private Endpoints (no account-key auth). Does <strong>not</strong> support Azure File Sync or LRS-to-GRS geo-redundancy.</p>
+     </div>
+    </div>
+   </section>
+   <!-- SECTION 5: CLI & POWERSHELL QUICK REFERENCE -->
+   <section id="cli" class="section-block" aria-labelledby="cli-heading">
+    <div class="section-head">
+     <span class="label">05 // Operational Command Reference</span>
+     <h2 id="cli-heading" class="headline section-title">Side-by-side commands for <strong>Azure CLI, PowerShell, and AzCopy</strong></h2>
+     <p class="prose">AZ-104 lab and multiple-choice items frequently expect you to recognize exact parameter names for provisioning storage accounts, generating User Delegation SAS tokens, rotating keys, applying lifecycle rules, and bulk-transferring blobs.</p>
+    </div>
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-md);">
+     <div class="btn-group" id="cli-cat-btns">
+      <button type="button" class="btn btn-ghost is-selected" data-cat="all" onclick="filterCommands('all')">All Commands</button> <button type="button" class="btn btn-ghost" data-cat="provision" onclick="filterCommands('provision')">Provisioning</button> <button type="button" class="btn btn-ghost" data-cat="security" onclick="filterCommands('security')">SAS &amp; Keys</button> <button type="button" class="btn btn-ghost" data-cat="lifecycle" onclick="filterCommands('lifecycle')">Tiers &amp; Lifecycle</button> <button type="button" class="btn btn-ghost" data-cat="files" onclick="filterCommands('files')">Files &amp; AzCopy</button>
+     </div>
+     <div class="btn-group" id="cli-view-btns">
+      <button type="button" class="btn btn-secondary is-selected" data-view="both" onclick="setCliView('both')">Side-by-Side</button> <button type="button" class="btn btn-ghost" data-view="az" onclick="setCliView('az')">CLI Only</button> <button type="button" class="btn btn-ghost" data-view="ps" onclick="setCliView('ps')">PowerShell Only</button>
+     </div>
+    </div>
+    <div id="commands-container" style="display: flex; flex-direction: column; gap: var(--space-md);"></div>
+   </section>
+   <!-- SECTION 6: AZ-104 SCENARIO CHECK -->
+   <section id="exam-check" class="section-block" aria-labelledby="exam-heading">
+    <div class="section-head">
+     <span class="label">06 // Active Recall Verification</span>
+     <h2 id="exam-heading" class="headline section-title">Test your judgment on <strong>five AZ-104 exam traps</strong></h2>
+     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+      <p class="prose">Select the best architectural decision for each scenario to verify your readiness.</p>
+      <span class="tag" id="quiz-score-badge">Score: 0 / 5</span>
+     </div>
+    </div>
+    <div id="quiz-container" style="display: flex; flex-direction: column; gap: var(--space-md);"></div>
+   </section>
+   <footer class="source-footer">
+    <span class="label">Sources &amp; Curriculum Alignment</span>
+    <p class="helper">Grounded in Microsoft Learn Course AZ-104T00-A (Microsoft Azure Administrator — Implement and Manage Storage in Azure) and the Microsoft Learn AZ-104 YouTube series (Episodes 16–19: Storage Accounts, Blob Storage, Storage Security, and Azure Files).</p>
+   </footer>
+  </main>
+  <script>
+    // --- DATA: REDUNDANCY MODELS ---
+    const REDUNDANCY_DATA = {
+      'LRS': {
+        name: `LRS — Locally Redundant Storage`,
+        durability: `11 Nines Durability`,
+        copiesBadge: `3 Synchronous Copies`,
+        writeSla: `99.9%`,
+        readSla: `99.9%`,
+        coolSla: `99% (Write & Read)`,
+        secEndpoint: `None`,
+        primaryZones: [3, 0, 0],
+        secondaryCopies: 0,
+        summary: `Writes 3 synchronous copies across separate fault and upgrade domains inside a single datacenter in the primary region.`,
+        faults: {
+          none: { type: `normal`, label: `Status // Healthy`, text: `All 3 copies in the primary datacenter are online. Writes commit only after all 3 synchronous replicas acknowledge.` },
+          rack: { type: `positive`, label: `Status // Online (Zero Data Loss)`, text: `Storage scale unit heals from remaining 2 copies in neighboring racks. No customer intervention required.` },
+          zone: { type: `error`, label: `Status // OUTAGE (Data Unavailable)`, text: `All 3 copies reside in the failed datacenter/zone. Storage account is unreachable until Microsoft restores the facility.` },
+          region: { type: `error`, label: `Status // OUTAGE (No Geo-Failover)`, text: `No secondary copy exists. Data remains unavailable for the duration of the regional disaster.` }
+        }
+      },
+      'ZRS': {
+        name: `ZRS — Zone-Redundant Storage`,
+        durability: `12 Nines Durability`,
+        copiesBadge: `3 Copies Across 3 Zones`,
+        writeSla: `99.9%`,
+        readSla: `99.9%`,
+        coolSla: `99% (Write & Read)`,
+        secEndpoint: `None`,
+        primaryZones: [1, 1, 1],
+        secondaryCopies: 0,
+        summary: `Synchronously replicates data across 3 Azure Availability Zones in the primary region—1 copy per physically separate datacenter.`,
+        faults: {
+          none: { type: `normal`, label: `Status // Healthy`, text: `1 synchronous copy exists in each of the 3 Availability Zones. Every write requires quorum across zones.` },
+          rack: { type: `positive`, label: `Status // Online (Zero Data Loss)`, text: `Other Availability Zones continue serving reads and writes without interruption.` },
+          zone: { type: `positive`, label: `Status // Online (Zero RPO Auto-Recovery)`, text: `Zone 1 is down, but Zones 2 and 3 keep serving reads and writes automatically. No DNS change or client remount needed.` },
+          region: { type: `error`, label: `Status // OUTAGE (No Geo-Failover)`, text: `All 3 Availability Zones are in the affected primary region. No secondary regional copy exists.` }
+        }
+      },
+      'GRS': {
+        name: `GRS — Geo-Redundant Storage`,
+        durability: `16 Nines Durability`,
+        copiesBadge: `6 Copies (3 Primary + 3 Secondary)`,
+        writeSla: `99.9%`,
+        readSla: `99.9%`,
+        coolSla: `99% (Write & Read)`,
+        secEndpoint: `Locked until failover`,
+        primaryZones: [3, 0, 0],
+        secondaryCopies: 3,
+        summary: `Combines LRS (3 synchronous copies in 1 primary datacenter) with asynchronous replication to 3 LRS copies in the paired secondary region.`,
+        faults: {
+          none: { type: `normal`, label: `Status // Healthy`, text: `Primary LRS serves all reads and writes. Changes replicate asynchronously to the paired secondary region.` },
+          rack: { type: `positive`, label: `Status // Online (Zero Data Loss)`, text: `Primary LRS handles rack/drive faults seamlessly inside the primary datacenter.` },
+          zone: { type: `warning`, label: `Status // Primary Zone Down (Manual Failover Needed)`, text: `Primary LRS copies are offline. Secondary region copies exist, but are unreadable until you trigger a customer-managed failover (async RPO applies).` },
+          region: { type: `warning`, label: `Status // Failover Required (Async RPO)`, text: `Primary region is lost. Trigger storage account failover to promote secondary to primary. Unreplicated async writes since LastSyncTime are lost.` }
+        }
+      },
+      'RA-GRS': {
+        name: `RA-GRS — Read-Access Geo-Redundant Storage`,
+        durability: `16 Nines Durability`,
+        copiesBadge: `6 Copies (Secondary Readable)`,
+        writeSla: `99.9%`,
+        readSla: `99.99%`,
+        coolSla: `99% Write / 99.9% Read`,
+        secEndpoint: `-secondary.blob.core.windows.net`,
+        primaryZones: [3, 0, 0],
+        secondaryCopies: 3,
+        summary: `Identical 6-copy layout to GRS, but exposes a read-only secondary endpoint at all times—boosting the Hot read SLA to 99.99%.`,
+        faults: {
+          none: { type: `normal`, label: `Status // Healthy`, text: `Primary handles reads/writes; apps can read eventually consistent data directly from the -secondary endpoint.` },
+          rack: { type: `positive`, label: `Status // Online (Zero Data Loss)`, text: `Primary LRS recovers locally; secondary read endpoint stays continuously available.` },
+          zone: { type: `warning`, label: `Status // Reads Continue on Secondary; Writes Down`, text: `Clients configured for retry-to-secondary can still read immediately! Writes stay blocked until primary recovers or you initiate failover.` },
+          region: { type: `warning`, label: `Status // Secondary Readable Immediately`, text: `Read workloads continue without waiting for failover. Initiate customer-managed failover to restore write capability.` }
+        }
+      },
+      'GZRS': {
+        name: `GZRS — Geo-Zone-Redundant Storage`,
+        durability: `16 Nines Durability`,
+        copiesBadge: `6 Copies (ZRS Primary + LRS Secondary)`,
+        writeSla: `99.9%`,
+        readSla: `99.9%`,
+        coolSla: `99% (Write & Read)`,
+        secEndpoint: `Locked until failover`,
+        primaryZones: [1, 1, 1],
+        secondaryCopies: 3,
+        summary: `Writes synchronously across 3 Availability Zones in the primary region (ZRS) and replicates asynchronously to 3 LRS copies in the paired secondary region.`,
+        faults: {
+          none: { type: `normal`, label: `Status // Healthy`, text: `Maximum resilience: ZRS protects primary against zone loss; asynchronous geo-replication protects against regional disasters.` },
+          rack: { type: `positive`, label: `Status // Online (Zero Data Loss)`, text: `Survives local hardware faults with zero impact.` },
+          zone: { type: `positive`, label: `Status // Online (Zero RPO, No Failover Needed)`, text: `Zones 2 and 3 in the primary region keep both reads and writes online with zero data loss.` },
+          region: { type: `warning`, label: `Status // Regional Failover Required`, text: `All 3 primary zones are down. Initiate failover to the secondary region (LRS) to restore access; check LastSyncTime for RPO.` }
+        }
+      },
+      'RA-GZRS': {
+        name: `RA-GZRS — Read-Access Geo-Zone-Redundant`,
+        durability: `16 Nines Durability`,
+        copiesBadge: `6 Copies (ZRS + Readable Secondary)`,
+        writeSla: `99.9%`,
+        readSla: `99.99%`,
+        coolSla: `99% Write / 99.9% Read`,
+        secEndpoint: `-secondary.blob.core.windows.net`,
+        primaryZones: [1, 1, 1],
+        secondaryCopies: 3,
+        summary: `Combines ZRS primary availability with continuous read-only access to the paired secondary region—delivering 99.99% Hot read SLA and 16 nines durability.`,
+        faults: {
+          none: { type: `normal`, label: `Status // Healthy`, text: `Zone-resilient primary handles all writes; secondary endpoint is ready for read fallbacks.` },
+          rack: { type: `positive`, label: `Status // Online (Zero Data Loss)`, text: `Handled transparently inside primary Availability Zones.` },
+          zone: { type: `positive`, label: `Status // Online (Zero RPO, Reads & Writes Up)`, text: `Remaining primary zones keep full read/write operations online without needing to touch the secondary region.` },
+          region: { type: `warning`, label: `Status // Secondary Readable; Failover for Writes`, text: `Apps can immediately read from -secondary while admins initiate regional failover to restore writes.` }
+        }
+      }
+    };
+
+    let currentRedundancy = 'LRS';
+    let currentFault = 'none';
+
+    function selectRedundancy(model) {
+      if (!REDUNDANCY_DATA[model]) return;
+      currentRedundancy = model;
+      document.querySelectorAll('#redundancy-tabs .tab-btn').forEach(btn => {
+        btn.classList.toggle('is-active', btn.dataset.model === model);
+      });
+      document.querySelectorAll('#redundancy-table-body tr').forEach(row => {
+        row.classList.toggle('is-selected', row.dataset.rowModel === model);
+      });
+      renderRedundancyView();
+    }
+
+    function setFaultScenario(fault) {
+      currentFault = fault;
+      document.querySelectorAll('#disaster-controls .btn').forEach(btn => {
+        const isSel = btn.dataset.fault === fault;
+        btn.classList.toggle('is-selected', isSel);
+        btn.classList.toggle('btn-danger', isSel && fault !== 'none');
+      });
+      renderRedundancyView();
+    }
+
+    function renderCopyBlocks(groupId, count, xStart, yStart, isDown, isSecondary) {
+      const g = document.getElementById(groupId);
+      if (!g) return;
+      let html = '';
+      for (let i = 0; i < count; i++) {
+        const y = yStart + i * 38;
+        const fill = isDown ? 'var(--error-container)' : (isSecondary ? 'var(--surface-container-high)' : 'var(--primary-container)');
+        const stroke = isDown ? 'var(--error)' : (isSecondary ? 'var(--data-2)' : 'var(--primary)');
+        const label = isDown ? 'OFFLINE' : (isSecondary ? `ASYNC #${i + 1}` : `SYNC #${i + 1}`);
+        html += `<rect x="${xStart}" y="${y}" width="80" height="28" fill="${fill}" stroke="${stroke}" stroke-width="1.5" />`;
+        html += `<text x="${xStart + 40}" y="${y + 18}" text-anchor="middle" class="svg-label" style="fill: var(--on-surface);">${label}</text>`;
+      }
+      g.innerHTML = html;
+    }
+
+    function renderRedundancyView() {
+      const d = REDUNDANCY_DATA[currentRedundancy];
+      if (!d) return;
+
+      const elTitle = document.getElementById('redundancy-diagram-title');
+      const elBadge = document.getElementById('redundancy-copy-badge');
+      const elName = document.getElementById('red-detail-name');
+      const elDur = document.getElementById('red-detail-durability');
+      const elSum = document.getElementById('red-detail-summary');
+      const elW = document.getElementById('red-write-sla');
+      const elR = document.getElementById('red-read-sla');
+      const elC = document.getElementById('red-cool-sla');
+      const elSec = document.getElementById('red-sec-endpoint');
+
+      if (elTitle) elTitle.textContent = `Topology // ${d.name}`;
+      if (elBadge) elBadge.textContent = d.copiesBadge;
+      if (elName) elName.textContent = d.name;
+      if (elDur) elDur.textContent = d.durability;
+      if (elSum) elSum.textContent = d.summary;
+      if (elW) elW.textContent = d.writeSla;
+      if (elR) elR.textContent = d.readSla;
+      if (elC) elC.textContent = d.coolSla;
+      if (elSec) elSec.textContent = d.secEndpoint;
+
+      const z1Down = currentFault === 'zone' || currentFault === 'region';
+      const z23Down = currentFault === 'region';
+
+      const az1 = document.getElementById('svg-az1');
+      const az2 = document.getElementById('svg-az2');
+      const az3 = document.getElementById('svg-az3');
+      if (az1) {
+        az1.setAttribute('stroke', z1Down ? 'var(--error)' : 'var(--outline-variant)');
+        az1.setAttribute('fill', z1Down ? 'var(--error-container)' : 'var(--background)');
+      }
+      if (az2) {
+        az2.setAttribute('stroke', z23Down ? 'var(--error)' : 'var(--outline-variant)');
+        az2.setAttribute('fill', z23Down ? 'var(--error-container)' : 'var(--background)');
+      }
+      if (az3) {
+        az3.setAttribute('stroke', z23Down ? 'var(--error)' : 'var(--outline-variant)');
+        az3.setAttribute('fill', z23Down ? 'var(--error-container)' : 'var(--background)');
+      }
+
+      renderCopyBlocks('svg-p-copies-z1', d.primaryZones[0], 35, 102, z1Down, false);
+      renderCopyBlocks('svg-p-copies-z2', d.primaryZones[1], 149, 102, z23Down, false);
+      renderCopyBlocks('svg-p-copies-z3', d.primaryZones[2], 263, 102, z23Down, false);
+
+      const geoLink = document.getElementById('svg-geo-link');
+      const secRegion = document.getElementById('svg-secondary-region');
+      const secDc = document.getElementById('svg-sec-dc');
+      const secTitle = document.getElementById('svg-sec-title');
+      const secSub = document.getElementById('svg-sec-sub');
+
+      if (d.secondaryCopies > 0) {
+        if (geoLink) geoLink.setAttribute('opacity', '1');
+        if (secRegion) secRegion.setAttribute('opacity', '1');
+        if (secDc) secDc.setAttribute('opacity', '1');
+        if (secTitle) secTitle.textContent = d.secEndpoint.includes('-secondary') ? `Secondary DC (Read OK)` : `Secondary DC (Standby)`;
+        if (secSub) secSub.textContent = `3 LRS copies in paired region`;
+        renderCopyBlocks('svg-s-copies', 3, 491, 102, false, true);
+      } else {
+        if (geoLink) geoLink.setAttribute('opacity', '0.2');
+        if (secRegion) secRegion.setAttribute('opacity', '0.3');
+        if (secDc) secDc.setAttribute('opacity', '0.3');
+        if (secTitle) secTitle.textContent = `No Secondary Region`;
+        if (secSub) secSub.textContent = `Primary-only replication`;
+        renderCopyBlocks('svg-s-copies', 0, 491, 102, false, true);
+      }
+
+      // Fault callout
+      const f = d.faults[currentFault];
+      const box = document.getElementById('red-fault-callout');
+      const fStatus = document.getElementById('red-fault-status');
+      const fDesc = document.getElementById('red-fault-desc');
+      if (box && f) {
+        box.className = 'callout';
+        if (f.type === 'positive') box.classList.add('callout-positive');
+        else if (f.type === 'warning') box.classList.add('callout-warning');
+        else if (f.type === 'error') box.classList.add('callout-error');
+      }
+      if (fStatus && f) fStatus.textContent = f.label;
+      if (fDesc && f) fDesc.textContent = f.text;
+    }
+
+    // --- DATA: BLOB TIERS & LIFECYCLE ---
+    const TIER_DATA = {
+      'Hot': {
+        state: `Online // Millisecond Access`,
+        title: `Hot Access Tier`,
+        sla: `99.9% SLA (LRS)`,
+        desc: `Optimized for storing data that is accessed or modified frequently. Serves as the default account-level access tier for active application workloads, web assets, and staging pipelines.`,
+        storageLabel: `Highest (100% baseline)`,
+        storagePct: 100,
+        accessLabel: `Lowest (Baseline)`,
+        accessPct: 15,
+        minDays: `0 days`,
+        latency: `Milliseconds`,
+        flow: `Entry / Cool →`
+      },
+      'Cool': {
+        state: `Online // Millisecond Access`,
+        title: `Cool Access Tier`,
+        sla: `99% SLA (LRS)`,
+        desc: `Optimized for infrequently accessed data stored for at least 30 days—such as short-term backups, disaster recovery sets, and older media files. Lower storage fee than Hot, higher read/write operation fee.`,
+        storageLabel: `Lower (~50% less than Hot)`,
+        storagePct: 52,
+        accessLabel: `Moderate (Higher than Hot)`,
+        accessPct: 42,
+        minDays: `30 days`,
+        latency: `Milliseconds`,
+        flow: `Hot → Cool → Cold`
+      },
+      'Cold': {
+        state: `Online // Millisecond Access`,
+        title: `Cold Access Tier`,
+        sla: `99% SLA (LRS)`,
+        desc: `Optimized for rarely accessed data stored for at least 90 days that still requires immediate millisecond retrieval without rehydration delays.`,
+        storageLabel: `Very Low (Lower than Cool)`,
+        storagePct: 28,
+        accessLabel: `High (Higher than Cool)`,
+        accessPct: 72,
+        minDays: `90 days`,
+        latency: `Milliseconds`,
+        flow: `Cool → Cold → Archive`
+      },
+      'Archive': {
+        state: `Offline // Rehydration Required`,
+        title: `Archive Access Tier`,
+        sla: `Offline until rehydrated`,
+        desc: `Lowest GB/month storage rate for long-term compliance, raw telemetry, and audit logs stored at least 180 days. Blobs cannot be read or modified directly while in Archive.`,
+        storageLabel: `Lowest (~10% of Hot)`,
+        storagePct: 10,
+        accessLabel: `Highest (Rehydration + Read)`,
+        accessPct: 100,
+        minDays: `180 days`,
+        latency: `< 15h Std / < 1h High`,
+        flow: `Terminal (Rehydrate manual)`
+      }
+    };
+
+    function selectTier(tier) {
+      const d = TIER_DATA[tier];
+      if (!d) return;
+      document.querySelectorAll('.tier-card').forEach(c => {
+        c.classList.toggle('is-active', c.dataset.tier === tier);
+      });
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      setTxt('tier-state-label', d.state);
+      setTxt('tier-detail-title', d.title);
+      setTxt('tier-sla-badge', d.sla);
+      setTxt('tier-detail-desc', d.desc);
+      setTxt('tier-storage-cost', d.storageLabel);
+      setTxt('tier-access-cost', d.accessLabel);
+      setTxt('tier-min-days', d.minDays);
+      setTxt('tier-latency', d.latency);
+      setTxt('tier-lifecycle-flow', d.flow);
+
+      const sb = document.getElementById('tier-storage-bar');
+      const ab = document.getElementById('tier-access-bar');
+      if (sb) sb.style.width = `${d.storagePct}%`;
+      if (ab) ab.style.width = `${d.accessPct}%`;
+    }
+
+    function syncSimDaysFromSlider(val) {
+      const num = document.getElementById('sim-days-num');
+      if (num) num.value = val;
+      updateTierSimulator();
+    }
+
+    function syncSimDaysFromNumber(val) {
+      const parsed = Math.max(0, Math.min(365, parseInt(val || '0', 10)));
+      const slider = document.getElementById('sim-days-slider');
+      if (slider) slider.value = Math.min(200, parsed);
+      updateTierSimulator();
+    }
+
+    function updateTierSimulator() {
+      const tierEl = document.getElementById('sim-tier');
+      const actEl = document.getElementById('sim-action');
+      const daysEl = document.getElementById('sim-days-num');
+      const box = document.getElementById('sim-result-box');
+      const titleEl = document.getElementById('sim-result-title');
+      const textEl = document.getElementById('sim-result-text');
+      if (!tierEl || !actEl || !daysEl || !box || !titleEl || !textEl) return;
+
+      const tier = tierEl.value;
+      const action = actEl.value;
+      const days = Math.max(0, parseInt(daysEl.value || '0', 10));
+      const minDaysMap = { 'Cool': 30, 'Cold': 90, 'Archive': 180 };
+      const minReq = minDaysMap[tier] || 0;
+      const remaining = Math.max(0, minReq - days);
+
+      box.className = 'callout';
+      if (action === 'rehydrate-high') {
+        if (tier !== 'Archive') {
+          box.classList.add('callout-positive');
+          titleEl.textContent = `No Rehydration Needed (${tier} is Online)`;
+          textEl.textContent = `${tier} blobs are already online and readable in milliseconds. Only Archive blobs require rehydration.`;
+        } else if (remaining > 0) {
+          box.classList.add('callout-warning');
+          titleEl.textContent = `High-Priority Rehydration (< 1 Hour) + ${remaining}-Day Penalty`;
+          textEl.textContent = `Rehydrating via Set Tier after ${days} days incurs a ${remaining}-day early deletion charge. High priority completes in under 1 hour (objects < 10 GB) at higher retrieval cost. Tip: Use Copy Blob to keep the archived original intact if temporary access is needed.`;
+        } else {
+          box.classList.add('callout-positive');
+          titleEl.textContent = `Zero Early Deletion Fee — High Priority Recall (< 1h)`;
+          textEl.textContent = `Blob met the 180-day Archive minimum (${days} days stored). High-priority rehydration finishes under 1 hour (< 10 GB objects) with no early deletion penalty.`;
+        }
+        return;
+      }
+
+      if (remaining > 0) {
+        box.classList.add('callout-warning');
+        const latencyNote = tier === 'Archive' && action === 'move-hot' ? ` Standard rehydration also takes up to 15 hours.` : ``;
+        titleEl.textContent = `Early Deletion Fee: ${remaining} Days Prorated`;
+        textEl.textContent = `Action executed after ${days} days—${remaining} days short of ${tier}'s ${minReq}-day minimum retention. Azure bills a prorated early-deletion fee for ${remaining} remaining days.${latencyNote}`;
+      } else {
+        box.classList.add('callout-positive');
+        const latencyNote = tier === 'Archive' && action === 'move-hot' ? ` Standard rehydration completes in up to 15 hours.` : ` Completes immediately.`;
+        titleEl.textContent = `Zero Early Deletion Penalty`;
+        textEl.textContent = `Stored for ${days} days (meets ${minReq}-day ${tier} minimum). No early deletion fee applies.${latencyNote}`;
+      }
+    }
+
+    const LIFECYCLE_POLICIES = {
+      age: {
+        filename: `lifecycle-policy-age.json`,
+        json: `{
+  "rules": [
+    {
+      "name": "tierLogsByModificationAge",
+      "enabled": true,
+      "type": "Lifecycle",
+      "definition": {
+        "filters": {
+          "blobTypes": ["blockBlob"],
+          "prefixMatch": ["logs/app/"]
+        },
+        "actions": {
+          "baseBlob": {
+            "tierToCool":    { "daysAfterModificationGreaterThan": 30 },
+            "tierToCold":    { "daysAfterModificationGreaterThan": 90 },
+            "tierToArchive": { "daysAfterModificationGreaterThan": 180 },
+            "delete":        { "daysAfterModificationGreaterThan": 730 }
+          },
+          "snapshot": {
+            "delete": { "daysAfterCreationGreaterThan": 90 }
+          }
+        }
+      }
+    }
+  ]
+}`,
+        notes: `Transitions execute once daily. Lifecycle rules apply only to block blobs and append blobs (page blobs do not use access tiers). Rules can only move blobs cooler (Hot → Cool → Cold → Archive) or delete them—never pull blobs back out of Archive.`
+      },
+      access: {
+        filename: `lifecycle-policy-last-access.json`,
+        json: `{
+  "rules": [
+    {
+      "name": "tierByLastAccessWithAutoHot",
+      "enabled": true,
+      "type": "Lifecycle",
+      "definition": {
+        "filters": {
+          "blobTypes": ["blockBlob"]
+        },
+        "actions": {
+          "baseBlob": {
+            "enableAutoTierToHotFromCool": true,
+            "tierToCool": { "daysAfterLastAccessTimeGreaterThan": 30 },
+            "tierToArchive": { "daysAfterLastAccessTimeGreaterThan": 180 }
+          }
+        }
+      }
+    }
+  ]
+}`,
+        notes: `When last-access time tracking is enabled, Cool blobs accessed again can automatically promote back to Hot via enableAutoTierToHotFromCool: true—preventing repeated Cool read charges. Note: blobs in Archive still require manual rehydration.`
+      }
+    };
+
+    function selectLifecyclePolicy(key) {
+      const p = LIFECYCLE_POLICIES[key];
+      if (!p) return;
+      document.querySelectorAll('[data-policy]').forEach(btn => {
+        btn.classList.toggle('is-selected', btn.dataset.policy === key);
+      });
+      const t = document.getElementById('policy-json-title');
+      const c = document.getElementById('policy-json-code');
+      const n = document.getElementById('policy-notes');
+      if (t) t.textContent = p.filename;
+      if (c) c.textContent = p.json;
+      if (n) n.textContent = p.notes;
+    }
+
+    // --- DATA: SECURITY MATRIX & NETWORK ---
+    function filterAuthMatrix(filter) {
+      document.querySelectorAll('#auth-filter-group .btn').forEach(b => {
+        b.classList.toggle('is-selected', b.dataset.auth === filter);
+      });
+      document.querySelectorAll('#auth-matrix-body tr').forEach(row => {
+        const cats = (row.dataset.cat || '').split(' ');
+        if (filter === 'all' || cats.includes(filter)) {
+          row.style.display = '';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+    }
+
+    const NETWORK_MODES = {
+      public: {
+        title: `Enabled from All Networks`,
+        badge: `Broad Exposure`,
+        badgeClass: `tag-warning`,
+        desc: `Storage endpoints resolve to public Azure IPs and accept connections from any network. Security relies strictly on Entra ID, SAS tokens, or Shared Keys.`,
+        bullets: [
+          `Default posture when deploying a new storage account.`,
+          `Anonymous container/blob access remains disabled by default unless explicitly enabled.`,
+          `Use --allow-shared-key-access false to mandate Entra ID authentication.`
+        ],
+        clientIp: `ANY PUBLIC IP`,
+        fwTitle: `Public Access`,
+        fwSub: `Default: Allow All`,
+        dns: `DNS: PUBLIC IP`,
+        dnsVal: `blob.core.windows.net`,
+        pubStatus: `Enabled (All IPs)`,
+        peOpacity: `0.25`,
+        extStroke: `var(--primary)`,
+        vnetStroke: `var(--primary)`
+      },
+      firewall: {
+        title: `Selected Virtual Networks & IP Firewall`,
+        badge: `Restricted Public`,
+        badgeClass: `tag`,
+        desc: `Blocks general internet traffic at the storage firewall while permitting explicit public IPv4 CIDR ranges and Azure VNet subnets configured with a Microsoft.Storage Service Endpoint.`,
+        bullets: [
+          `Only public IPv4 ranges allowed in IP firewall—RFC 1918 private IPs (10.x, 192.168.x) are rejected.`,
+          `VNet traffic uses optimized Microsoft backbone routes via Service Endpoints (public endpoint remains active).`,
+          `Trusted Azure Services exception needed for Azure Backup, Event Grid, or Diagnostic logs.`
+        ],
+        clientIp: `ALLOWLISTED CIDR ONLY`,
+        fwTitle: `Storage Firewall`,
+        fwSub: `IP Rules + Svc Endpoint`,
+        dns: `DNS: PUBLIC IP`,
+        dnsVal: `blob.core.windows.net`,
+        pubStatus: `Filtered by Firewall`,
+        peOpacity: `0.25`,
+        extStroke: `var(--warning)`,
+        vnetStroke: `var(--primary)`
+      },
+      private: {
+        title: `Private Endpoint (Azure Private Link)`,
+        badge: `Zero Public Exposure`,
+        badgeClass: `tag-positive`,
+        desc: `Maps a dedicated private IP from your VNet subnet directly to a storage sub-resource (blob, file, queue, table). Public network access can be completely disabled.`,
+        bullets: [
+          `Requires a Private DNS Zone (e.g. privatelink.blob.core.windows.net) linked to the VNet.`,
+          `Each storage service needs its own Private Endpoint (blob vs file vs dfs).`,
+          `Eliminates data exfiltration risk over the public internet; accessible from on-prem via VPN/ExpressRoute.`
+        ],
+        clientIp: `BLOCKED AT EDGE`,
+        fwTitle: `Public Disabled`,
+        fwSub: `Private Link Active`,
+        dns: `PRIVATE DNS`,
+        dnsVal: `privatelink.blob.core...`,
+        pubStatus: `Disabled`,
+        peOpacity: `1`,
+        extStroke: `var(--error)`,
+        vnetStroke: `var(--tertiary)`
+      }
+    };
+
+    function selectNetworkMode(mode) {
+      const m = NETWORK_MODES[mode];
+      if (!m) return;
+      document.querySelectorAll('#net-mode-btns .btn').forEach(b => {
+        b.classList.toggle('is-selected', b.dataset.net === mode);
+      });
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      setTxt('net-detail-title', m.title);
+      setTxt('net-detail-desc', m.desc);
+      setTxt('net-svg-client-ip', m.clientIp);
+      setTxt('net-svg-fw-title', m.fwTitle);
+      setTxt('net-svg-fw-sub', m.fwSub);
+      setTxt('net-svg-dns', m.dns);
+      setTxt('net-svg-dns-val', m.dnsVal);
+      setTxt('net-svg-pub-status', m.pubStatus);
+
+      const badge = document.getElementById('net-detail-badge');
+      if (badge) {
+        badge.textContent = m.badge;
+        badge.className = `tag ${m.badgeClass}`;
+      }
+      const ul = document.getElementById('net-detail-bullets');
+      if (ul) {
+        ul.innerHTML = m.bullets.map(item => `<li>${item}</li>`).join('');
+      }
+
+      ['net-svg-pe-box', 'net-svg-pe-text', 'net-svg-pe-ip'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.setAttribute('opacity', m.peOpacity);
+      });
+      const pExt = document.getElementById('net-path-ext');
+      const pVnet = document.getElementById('net-path-vnet');
+      if (pExt) pExt.setAttribute('stroke', m.extStroke);
+      if (pVnet) pVnet.setAttribute('stroke', m.vnetStroke);
+    }
+
+    // --- DATA: AZURE FILE SYNC ---
+    const SYNC_NODES = {
+      sss: {
+        title: `Storage Sync Service`,
+        tag: `Regional Hub`,
+        desc: `Top-level ARM resource that anchors sync relationships across multiple Sync Groups and Registered Servers. Must reside in the exact same Azure region as the Azure Storage account holding your Cloud Endpoints.`
+      },
+      group: {
+        title: `Sync Group`,
+        tag: `Topology Container`,
+        desc: `Defines which endpoints synchronize a shared set of files. Exam rule: a Sync Group contains exactly 1 Cloud Endpoint and 1 or more Server Endpoints. A single file share cannot belong to two Sync Groups.`
+      },
+      cloud: {
+        title: `Cloud Endpoint`,
+        tag: `Azure File Share`,
+        desc: `Pointer to an existing Azure File Share (SMB). Serves as the durable cloud source of truth. Note: direct writes made inside the Azure Portal or via REST do not trigger instant push—Azure runs a 24-hour change-detection job to discover them.`
+      },
+      server: {
+        title: `Registered Server`,
+        tag: `Windows Server + Agent`,
+        desc: `Represents a trust relationship between an on-premises Windows Server (or Azure VM) and the Storage Sync Service, created after installing the Azure File Sync Agent. Communicates outbound over HTTPS TCP 443—port 445 is NOT needed across the WAN.`
+      },
+      endpoint: {
+        title: `Server Endpoint & Cloud Tiering`,
+        tag: `Local Folder Path`,
+        desc: `A specific path (e.g., D:\\Shares\\Ops) on a Registered Server. Only one Server Endpoint per Sync Group can live on a given server. Enabling Cloud Tiering replaces cold files with tiny NTFS reparse-point stubs while preserving Volume Free Space or Date policies.`
+      }
+    };
+
+    function selectSyncNode(key) {
+      const n = SYNC_NODES[key];
+      if (!n) return;
+      document.querySelectorAll('[data-sync]').forEach(b => {
+        b.classList.toggle('is-selected', b.dataset.sync === key);
+      });
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      setTxt('sync-detail-title', n.title);
+      setTxt('sync-detail-tag', n.tag);
+      setTxt('sync-detail-desc', n.desc);
+
+      const boxMap = {
+        sss: 'sync-box-sss',
+        group: 'sync-box-group',
+        cloud: 'sync-box-cloud',
+        server: 'sync-box-server',
+        endpoint: 'sync-box-endpoint'
+      };
+      Object.keys(boxMap).forEach(k => {
+        const el = document.getElementById(boxMap[k]);
+        if (el) {
+          el.setAttribute('stroke', k === key ? 'var(--primary)' : 'var(--outline)');
+          el.setAttribute('stroke-width', k === key ? '2.5' : '1');
+        }
+      });
+    }
+
+    function updateCloudTiering(freePct) {
+      const free = parseInt(freePct || '20', 10);
+      const hotPct = 100 - free;
+      const hotGb = Math.round(hotPct * 10);
+      const freeGb = 1000 - hotGb;
+      const tieredGb = Math.max(0, 2400 - hotGb);
+      const tieredTb = (tieredGb / 1000).toFixed(1);
+
+      const segHot = document.getElementById('seg-hot');
+      const segFree = document.getElementById('seg-free');
+      const readout = document.getElementById('tiering-policy-readout');
+      const stubEl = document.getElementById('tiering-stub-readout');
+
+      if (segHot) {
+        segHot.style.width = `${hotPct}%`;
+        segHot.textContent = `Hot Cache (${hotGb} GB)`;
+      }
+      if (segFree) {
+        segFree.style.width = `${free}%`;
+        segFree.textContent = `Free (${freeGb} GB)`;
+      }
+      if (readout) readout.textContent = `Target Free: ${free}%`;
+      if (stubEl) stubEl.innerHTML = `Tiered NTFS Stubs: <strong>${tieredTb} TB</strong> recalled on read`;
+    }
+
+    // --- DATA: CLI & POWERSHELL COMMANDS ---
+    const COMMANDS = [
+      {
+        cat: `provision`,
+        title: `Create GPv2 Storage Account (ZRS, Hot, No Public Blob Access)`,
+        note: `Standard_ZRS distributes 3 copies across zones; --allow-blob-public-access false enforces private containers.`,
+        az: `az storage account create \\
+  --name stproddata001 \\
+  --resource-group rg-storage-prod \\
+  --location eastus \\
+  --sku Standard_ZRS \\
+  --kind StorageV2 \\
+  --access-tier Hot \\
+  --allow-blob-public-access false`,
+        ps: `New-AzStorageAccount \`
+  -ResourceGroupName "rg-storage-prod" \`
+  -Name "stproddata001" \`
+  -Location "eastus" \`
+  -SkuName "Standard_ZRS" \`
+  -Kind "StorageV2" \`
+  -AccessTier "Hot" \`
+  -AllowBlobPublicAccess $false`
+      },
+      {
+        cat: `security`,
+        title: `Generate User Delegation SAS (Entra ID Signed)`,
+        note: `Uses --auth-mode login and --as-user in CLI (or -UseConnectedAccount in PowerShell) so account keys are never used.`,
+        az: `az storage blob generate-sas \\
+  --account-name stproddata001 \\
+  --container-name invoices \\
+  --name report.pdf \\
+  --permissions r \\
+  --expiry 2026-12-10T00:00Z \\
+  --auth-mode login \\
+  --as-user`,
+        ps: `$ctx = New-AzStorageContext \`
+  -StorageAccountName "stproddata001" \`
+  -UseConnectedAccount
+
+New-AzStorageBlobSASToken \`
+  -Context $ctx \`
+  -Container "invoices" \`
+  -Blob "report.pdf" \`
+  -Permission "r" \`
+  -ExpiryTime (Get-Date).AddDays(7)`
+      },
+      {
+        cat: `security`,
+        title: `Rotate Storage Account Access Key & Lock Network Firewall`,
+        note: `Regenerate key1 after updating apps to key2; set default action to Deny and allow a VNet subnet Service Endpoint.`,
+        az: `az storage account keys renew \\
+  --account-name stproddata001 \\
+  --resource-group rg-storage-prod \\
+  --key primary
+
+az storage account update \\
+  --name stproddata001 \\
+  --default-action Deny`,
+        ps: `New-AzStorageAccountKey \`
+  -ResourceGroupName "rg-storage-prod" \`
+  -Name "stproddata001" \`
+  -KeyName "key1"
+
+Update-AzStorageAccountNetworkRuleSet \`
+  -ResourceGroupName "rg-storage-prod" \`
+  -Name "stproddata001" \`
+  -DefaultAction Deny`
+      },
+      {
+        cat: `lifecycle`,
+        title: `Set Blob Access Tier & Rehydrate from Archive (High Priority)`,
+        note: `Setting tier from Archive to Cool/Hot initiates rehydration; --rehydrate-priority High targets < 1 hour for blobs < 10 GB.`,
+        az: `az storage blob set-tier \\
+  --account-name stproddata001 \\
+  --container-name archive-logs \\
+  --name audit-2025.zip \\
+  --tier Cool \\
+  --rehydrate-priority High \\
+  --auth-mode login`,
+        ps: `$blob = Get-AzStorageBlob \`
+  -Context $ctx \`
+  -Container "archive-logs" \`
+  -Blob "audit-2025.zip"
+
+$blob.BlobClient.SetAccessTier("Cool", $null, "High")`
+      },
+      {
+        cat: `lifecycle`,
+        title: `Apply Lifecycle Management Policy JSON`,
+        note: `Deploys automated daily transition rules (Hot → Cool → Archive → Delete) to a GPv2 storage account.`,
+        az: `az storage account management-policy create \\
+  --account-name stproddata001 \\
+  --resource-group rg-storage-prod \\
+  --policy @lifecycle-policy.json`,
+        ps: `Set-AzStorageAccountManagementPolicy \`
+  -ResourceGroupName "rg-storage-prod" \`
+  -StorageAccountName "stproddata001" \`
+  -Policy (Get-Content -Raw "lifecycle-policy.json")`
+      },
+      {
+        cat: `files`,
+        title: `Create Azure File Share & Register Azure File Sync Server`,
+        note: `Creates a 100 GiB SMB share and establishes the Storage Sync Service trust with the local Windows Server.`,
+        az: `az storage share-rm create \\
+  --resource-group rg-storage-prod \\
+  --storage-account stproddata001 \\
+  --name finance-share \\
+  --quota 100`,
+        ps: `New-AzStorageSyncService \`
+  -ResourceGroupName "rg-storage-prod" \`
+  -Name "sss-corp-eastus" \`
+  -Location "eastus"
+
+Register-AzStorageSyncServer \`
+  -ResourceGroupName "rg-storage-prod" \`
+  -StorageSyncServiceName "sss-corp-eastus"`
+      },
+      {
+        cat: `files`,
+        title: `High-Speed Bulk Transfer & Sync with AzCopy`,
+        note: `AzCopy v10 uses Entra ID (azcopy login) or SAS tokens; use --recursive for directories and sync for delta updates.`,
+        az: `azcopy login
+azcopy copy "./backups/*" \\
+  "https://stproddata001.blob.core.windows.net/backups" \\
+  --recursive=true`,
+        ps: `# AzCopy is cross-platform CLI (runs identically in PowerShell):
+azcopy sync "./site-assets" \`
+  "https://stproddata001.blob.core.windows.net/web?<SAS>" \`
+  --delete-destination=true`
+      }
+    ];
+
+    let currentCmdCat = 'all';
+    let currentCliView = 'both';
+
+    function filterCommands(cat) {
+      currentCmdCat = cat;
+      document.querySelectorAll('#cli-cat-btns .btn').forEach(b => {
+        b.classList.toggle('is-selected', b.dataset.cat === cat);
+      });
+      renderCommands();
+    }
+
+    function setCliView(view) {
+      currentCliView = view;
+      document.querySelectorAll('#cli-view-btns .btn').forEach(b => {
+        const active = b.dataset.view === view;
+        b.classList.toggle('is-selected', active);
+        b.className = active ? 'btn btn-secondary is-selected' : 'btn btn-ghost';
+      });
+      renderCommands();
+    }
+
+    function renderCommands() {
+      const container = document.getElementById('commands-container');
+      if (!container) return;
+      const filtered = COMMANDS.filter(c => currentCmdCat === 'all' || c.cat === currentCmdCat);
+
+      container.innerHTML = filtered.map((cmd, idx) => {
+        const showAz = currentCliView === 'both' || currentCliView === 'az';
+        const showPs = currentCliView === 'both' || currentCliView === 'ps';
+        const gridClass = currentCliView === 'both' ? 'code-grid' : 'code-grid single-col';
+        const azId = `cmd-az-${idx}`;
+        const psId = `cmd-ps-${idx}`;
+
+        return `
+          <div class="code-card">
+            <div class="code-card-head">
+              <div>
+                <h3 class="subhead">${cmd.title}</h3>
+                <p class="helper" style="margin-top: var(--space-xs);">${cmd.note}</p>
+              </div>
+              <span class="tag tag-neutral">${cmd.cat}</span>
+            </div>
+            <div class="${gridClass}">
+              ${showAz ? `
+                <div class="code-pane">
+                  <div class="code-pane-bar">
+                    <span class="code-lang">Azure CLI (az)</span>
+                    <button type="button" class="copy-btn" onclick="copyElementCode('${azId}', this)">Copy</button>
+                  </div>
+                  <pre class="cmd-pre" id="${azId}"></pre>
+                </div>
+              ` : ``}
+              ${showPs ? `
+                <div class="code-pane">
+                  <div class="code-pane-bar">
+                    <span class="code-lang">Azure PowerShell / AzCopy</span>
+                    <button type="button" class="copy-btn" onclick="copyElementCode('${psId}', this)">Copy</button>
+                  </div>
+                  <pre class="cmd-pre" id="${psId}"></pre>
+                </div>
+              ` : ``}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      filtered.forEach((cmd, idx) => {
+        const azEl = document.getElementById(`cmd-az-${idx}`);
+        const psEl = document.getElementById(`cmd-ps-${idx}`);
+        if (azEl) azEl.textContent = cmd.az;
+        if (psEl) psEl.textContent = cmd.ps;
+      });
+    }
+
+    function copyElementCode(elId, btn) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      const text = el.textContent || '';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => markCopied(btn)).catch(() => fallbackCopy(text, btn));
+      } else {
+        fallbackCopy(text, btn);
+      }
+    }
+
+    function fallbackCopy(text, btn) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      markCopied(btn);
+    }
+
+    function markCopied(btn) {
+      if (!btn) return;
+      const orig = btn.textContent;
+      btn.classList.add('copied');
+      btn.textContent = 'Copied';
+      setTimeout(() => {
+        btn.classList.remove('copied');
+        btn.textContent = orig;
+      }, 1800);
+    }
+
+    // --- DATA: AZ-104 SCENARIO CHECK ---
+    const QUIZ = [
+      {
+        q: `1. An application writes telemetry to a GPv2 storage account and requires zero data loss during an Availability Zone outage, plus immediate read access from a secondary region if the entire primary region goes offline. Which redundancy should you configure?`,
+        options: [`GZRS`, `RA-GRS`, `RA-GZRS`, `ZRS`],
+        answer: 2,
+        rationale: `RA-GZRS combines Zone-Redundant Storage in the primary region (surviving a zone outage with 0 RPO) with Read-Access Geo-Redundant copies in the secondary region (immediate read access before failover).`
+      },
+      {
+        q: `2. A compliance blob is moved to the Archive tier on Day 1. On Day 60, an engineer changes its tier back to Hot using Standard priority. What are the cost and timing consequences?`,
+        options: [
+          `Free tier upgrade; completes in milliseconds`,
+          `120-day prorated early deletion fee; rehydration takes up to 15 hours`,
+          `30-day prorated early deletion fee; rehydration takes under 1 hour`,
+          `Blocked by Azure until 180 days have elapsed`
+        ],
+        answer: 1,
+        rationale: `Archive requires a 180-day minimum retention period. Moving to a hotter tier or deleting on Day 60 triggers a prorated early-deletion fee for the remaining 120 days, and Standard rehydration takes up to 15 hours.`
+      },
+      {
+        q: `3. You need to issue temporary read permissions to a single Blob container without relying on the storage account keys, so that revoking the admin's Entra ID role immediately invalidates the token. Which SAS type meets this requirement?`,
+        options: [`Account SAS`, `Service SAS with Stored Access Policy`, `User Delegation SAS`, `Shared Key header`],
+        answer: 2,
+        rationale: `User Delegation SAS is signed with Microsoft Entra ID credentials (never storage account keys) and applies exclusively to Blob Storage and ADLS Gen2.`
+      },
+      {
+        q: `4. An Azure administrator holds the Contributor role on a storage account and disables Shared Key access (--allow-shared-key-access false). When opening a container in the Azure Portal using Entra ID auth, they receive AuthorizationPermissionMismatch. Why?`,
+        options: [
+          `Contributor is a control-plane role and grants no data-plane Blob permissions`,
+          `Entra ID cannot authenticate to Blob Storage without a Private Endpoint`,
+          `They must wait 24 hours for key rotation to complete`,
+          `Only Account SAS works when Shared Key is disabled`
+        ],
+        answer: 0,
+        rationale: `ARM roles like Contributor and Owner only manage the storage account resource (and previously let users view account keys). With Shared Key disabled, Entra data-plane access requires an explicit role such as Storage Blob Data Contributor.`
+      },
+      {
+        q: `5. You are designing an Azure File Sync topology for 3 regional branch offices that must share one consolidated Azure File Share. What is the correct Sync Group architecture?`,
+        options: [
+          `3 Sync Groups, each with 1 Cloud Endpoint and 1 Server Endpoint`,
+          `1 Sync Group with 3 Cloud Endpoints and 1 Server Endpoint`,
+          `1 Sync Group with 1 Cloud Endpoint and 3 Server Endpoints`,
+          `3 Storage Sync Services connected over TCP Port 445`
+        ],
+        answer: 2,
+        rationale: `Each Sync Group contains exactly 1 Cloud Endpoint (the shared Azure File Share) and 1 or more Server Endpoints (one on each branch Windows Server). Sync traffic runs outbound over HTTPS TCP 443, not port 445.`
+      }
+    ];
+
+    const quizSelections = {};
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+      container.innerHTML = QUIZ.map((item, qIdx) => `
+        <div class="quiz-item" id="quiz-card-${qIdx}">
+          <p style="font-weight: 600; max-width: 75ch;">${item.q}</p>
+          <div class="quiz-options">
+            ${item.options.map((opt, oIdx) => `
+              <button type="button" class="quiz-opt" data-q="${qIdx}" data-o="${oIdx}" onclick="answerQuiz(${qIdx}, ${oIdx})">${opt}</button>
+            `).join('')}
+          </div>
+          <div class="callout" id="quiz-feedback-${qIdx}" style="display: none;">
+            <div style="display: flex; flex-direction: column; gap: var(--space-xs);">
+              <span class="label" id="quiz-fb-title-${qIdx}"></span>
+              <p class="helper" id="quiz-fb-text-${qIdx}" style="color: var(--on-surface);"></p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      const item = QUIZ[qIdx];
+      if (!item) return;
+      quizSelections[qIdx] = oIdx;
+
+      const card = document.getElementById(`quiz-card-${qIdx}`);
+      if (card) {
+        card.querySelectorAll('.quiz-opt').forEach((btn, idx) => {
+          btn.classList.remove('is-correct', 'is-wrong');
+          if (idx === item.answer) btn.classList.add('is-correct');
+          else if (idx === oIdx && oIdx !== item.answer) btn.classList.add('is-wrong');
+        });
+      }
+
+      const fb = document.getElementById(`quiz-feedback-${qIdx}`);
+      const fbTitle = document.getElementById(`quiz-fb-title-${qIdx}`);
+      const fbText = document.getElementById(`quiz-fb-text-${qIdx}`);
+      if (fb && fbTitle && fbText) {
+        fb.style.display = 'flex';
+        const correct = oIdx === item.answer;
+        fb.className = `callout ${correct ? 'callout-positive' : 'callout-error'}`;
+        fbTitle.textContent = correct ? `Correct` : `Review Concept`;
+        fbText.textContent = item.rationale;
+      }
+
+      let score = 0;
+      let answered = 0;
+      QUIZ.forEach((q, idx) => {
+        if (quizSelections[idx] !== undefined) {
+          answered++;
+          if (quizSelections[idx] === q.answer) score++;
+        }
+      });
+      const badge = document.getElementById('quiz-score-badge');
+      if (badge) badge.textContent = `Score: ${score} / ${QUIZ.length}`;
+    }
+
+    // --- INIT ---
+    function initPage() {
+      renderRedundancyView();
+      selectTier('Hot');
+      updateTierSimulator();
+      selectLifecyclePolicy('age');
+      selectNetworkMode('public');
+      selectSyncNode('sss');
+      updateCloudTiering(20);
+      renderCommands();
+      renderQuiz();
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initPage);
+  </script>
+ </body>
+</html>

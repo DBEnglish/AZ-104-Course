@@ -1,0 +1,2215 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'unsafe-inline' blob: https://cdn.tailwindcss.com/3.4.17 https://unpkg.com/lucide@1.43.0/dist/umd/ https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/ https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/ https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/ https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.32.0/ https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/ https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/ https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/ https://cdn.jsdelivr.net/npm/mathjs@12.4.3/lib/browser/ https://cdn.jsdelivr.net/npm/three@0.160.0/build/ https://cdn.jsdelivr.net/npm/tone@14.9.17/build/ https://cdn.jsdelivr.net/npm/matter-js@0.19.0/build/ https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/ https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/ https://cdn.jsdelivr.net/npm/cytoscape@3.34.3/dist/ https://unpkg.com/roughjs@4.6.6/bundled/;style-src 'self' 'unsafe-inline' https://fonts.googleapis.com/css https://fonts.googleapis.com/css2 https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/ https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/ https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.46.0/dist/ https://cdn.jsdelivr.net/npm/iconoir@7.12.1/css/;img-src 'self' blob: data: https://unpkg.com/leaflet@1.9.4/dist/images/ https://cdn.jsdelivr.net/npm/heroicons@2.2.0/ https://lh3.googleusercontent.com https://contribution.usercontent.google.com https://lh3.google.com/rd-notebooklm/ https://lh3-dz.googleusercontent.com/notebooklm-qual/ https://lh3-dz.sandbox.google.com/rd-notebooklm-qual/ https://lh3-dy.googleusercontent.com/notebooklm/ https://lh3-dy.sandbox.google.com/rd-notebooklm/;font-src 'self' data: https://fonts.gstatic.com/s/ https://fonts.gstatic.com/l/ https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/fonts/ https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/ https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.46.0/dist/fonts/ https://www.gstatic.com/external_hosted/katex/dist/fonts/;connect-src 'self' https://cdn.jsdelivr.net/npm/us-atlas@3.0.1/ https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/ https://cdn.jsdelivr.net/npm/plotly.js@2.32.0/dist/topojson/;frame-src 'none';media-src 'self' blob: data:;object-src 'none';base-uri 'none';form-action 'none';worker-src 'self' blob:">
+  <script>document.addEventListener('securitypolicyviolation',function(e){try{var u=e.blockedURI||'',s=e.sourceFile||'';if(!/^https?:/i.test(u)||/^(chrome|moz|safari|safari-web)-extension(:|$)/i.test(s)){return;}window.parent.postMessage({version:'1.0',action:'ResourceBlocked',payload:{uri:u,directive:e.effectiveDirective||''}},'*');}catch(_){}});</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="carbon">
+  <title>AZ-104 Module 4: Azure Compute Resources — Visual Guide &amp; Reference</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&amp;family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&amp;display=swap" rel="stylesheet">
+  <style>
+:root {
+  color-scheme: light;
+
+  /* 1. Carbon style tokens */
+  --background: #ffffff;
+  --surface-container-low: #f4f4f4;
+  --surface-container: #f4f4f4;
+  --surface-container-high: #e0e0e0;
+
+  --on-surface: #161616;
+  --on-surface-variant: #525252;
+
+  --outline: #8d8d8d;
+  --outline-variant: #e0e0e0;
+
+  --primary: #0f62fe;
+  --primary-hover: #0353e9;
+  --on-primary: #ffffff;
+  --primary-container: #d0e2ff;
+  --on-primary-container: #161616;
+  --secondary: #6f6f6f;
+  --tertiary: #198038;
+  --error: #da1e28;
+  --on-error: #ffffff;
+
+  /* Additional Carbon semantic surface tokens (no inline hex anywhere else) */
+  --surface-code: #262626;
+  --on-surface-code: #f4f4f4;
+  --code-accent: #78a9ff;
+  --code-muted: #a8a8a8;
+  --tertiary-container: #defbe6;
+  --error-container: #fff1f1;
+  --warning-container: #fcf4d6;
+
+  /* Data series, in order of use */
+  --data-1: #0f62fe;
+  --data-2: #6929c4;
+  --data-3: #005d5d;
+  --data-4: #9f1853;
+  --data-context: #8d8d8d;
+
+  /* Fonts */
+  --font-headline: 'IBM Plex Sans', sans-serif;
+  --font-body: 'IBM Plex Sans', sans-serif;
+  --font-label: 'IBM Plex Mono', monospace;
+
+  /* Shape */
+  --rounded: 0.125rem;
+  --rounded-lg: 0.25rem;
+  --rounded-full: 0.75rem;
+
+  /* Style effects */
+  --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
+  --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+  --rule: 1px solid var(--outline-variant);
+  --field-rule: 1px solid var(--outline);
+  --indicator: 2px solid var(--primary);
+
+  /* 3. Shared design foundation tokens */
+  --positive: #198038;
+  --warning: #8a6000;
+  --focus: #0f62fe;
+
+  /* Narrative type scale */
+  --display-size: clamp(2.5rem, 1.5rem + 3.8vw, 4.25rem);
+  --headline-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.375rem);
+  --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.375rem);
+  --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+  /* Spacing scale */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.55;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+
+.page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2xl);
+  padding: var(--space-lg);
+  max-width: 1200px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Focus accessibility */
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Typography classes */
+.label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--on-surface-variant);
+  margin: 0;
+}
+
+.headline-display {
+  font-family: var(--font-headline);
+  font-size: var(--display-size);
+  font-weight: 300;
+  line-height: 1.12;
+  letter-spacing: 0;
+  margin: 0;
+  color: var(--on-surface);
+}
+.headline-display strong,
+.headline strong {
+  font-weight: 600;
+}
+
+.headline {
+  font-family: var(--font-headline);
+  font-size: var(--headline-size);
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: 0;
+  margin: 0;
+  color: var(--on-surface);
+}
+
+.subhead {
+  font-family: var(--font-headline);
+  font-size: var(--subhead-size);
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 0;
+  color: var(--on-surface);
+}
+
+.lede {
+  font-size: var(--subhead-size);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--on-surface-variant);
+  max-width: 65ch;
+  margin: 0;
+}
+
+.prose {
+  max-width: 65ch;
+  margin: 0;
+  color: var(--on-surface);
+}
+
+.helper {
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+  margin: 0;
+  line-height: 1.45;
+}
+
+.key-value {
+  font-family: var(--font-label);
+  font-weight: 300;
+  font-size: clamp(1.75rem, 1.35rem + 1.2vw, 2.375rem);
+  line-height: 1.1;
+  color: var(--on-surface);
+  margin: 0;
+}
+
+.mono {
+  font-family: var(--font-label);
+}
+
+/* Carbon layers & rules */
+.layer {
+  background: var(--surface-container);
+  border-radius: 0;
+  padding: var(--space-md);
+}
+.layer .layer {
+  background: var(--surface-container-high);
+}
+
+.section-block {
+  display: grid;
+  gap: var(--space-lg);
+  padding-top: var(--space-md);
+}
+
+.section-head {
+  display: grid;
+  gap: var(--space-xs);
+  border-bottom: var(--rule);
+  padding-bottom: var(--space-md);
+}
+
+/* Top header & masthead */
+.masthead {
+  display: grid;
+  gap: var(--space-lg);
+  border-bottom: var(--rule);
+  padding-bottom: var(--space-xl);
+}
+
+.index-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm) var(--space-lg);
+  border-bottom: var(--rule);
+  padding-bottom: var(--space-sm);
+}
+
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-sm);
+}
+
+.kpi-tile {
+  background: var(--surface-container);
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-xs);
+  align-content: start;
+}
+.kpi-tile.is-primary {
+  border-bottom: var(--indicator);
+}
+
+.anchor-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  border-top: var(--rule);
+  padding-top: var(--space-md);
+}
+
+.anchor-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  background: var(--surface-container);
+  color: var(--on-surface);
+  text-decoration: none;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-bottom: 2px solid transparent;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.anchor-link:hover {
+  background: var(--surface-container-high);
+  border-bottom-color: var(--primary);
+}
+
+/* Buttons & Interactive Controls */
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: end;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--space-sm);
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-lg) var(--space-sm) var(--space-md);
+  border: 1px solid transparent;
+  border-radius: 0;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  cursor: pointer;
+  background: var(--surface-container);
+  color: var(--on-surface);
+  text-align: left;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.btn:hover {
+  background: var(--surface-container-high);
+}
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+.btn-secondary {
+  background: var(--background);
+  color: var(--primary);
+  border-color: var(--primary);
+}
+.btn-secondary:hover {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+.btn-compact {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  font-size: 0.875rem;
+}
+
+/* Carbon Tabs */
+.tab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  border-bottom: var(--rule);
+}
+
+.tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: var(--on-surface-variant);
+  cursor: pointer;
+  transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.tab-btn:hover {
+  color: var(--on-surface);
+  background: var(--surface-container);
+}
+.tab-btn[aria-selected="true"],
+.tab-btn.is-active {
+  color: var(--on-surface);
+  font-weight: 600;
+  border-bottom: var(--indicator);
+}
+
+/* Tags (only element using --rounded-full per Carbon) */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 var(--space-sm);
+  border-radius: var(--rounded-full);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.tag-positive {
+  background: var(--tertiary-container);
+  color: var(--on-surface);
+}
+.tag-error {
+  background: var(--error-container);
+  color: var(--on-surface);
+}
+.tag-warning {
+  background: var(--warning-container);
+  color: var(--on-surface);
+}
+.tag-neutral {
+  background: var(--surface-container-high);
+  color: var(--on-surface);
+}
+
+/* Notifications */
+.callout {
+  background: var(--surface-container);
+  padding: var(--space-md);
+  border-left: 3px solid var(--primary);
+  display: grid;
+  gap: var(--space-xs);
+}
+.callout.is-positive { border-left-color: var(--positive); }
+.callout.is-error { border-left-color: var(--error); }
+.callout.is-warning { border-left-color: var(--warning); }
+
+/* Asymmetric 2-column grids */
+.split-8-4 {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+.split-7-5 {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+.split-6-6 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: var(--space-md);
+}
+
+.card-wrapper {
+  container-type: inline-size;
+}
+.card-inner {
+  display: grid;
+  gap: var(--space-md);
+}
+@container (min-width: 480px) {
+  .card-inner-2col {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+/* Carbon Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-top: var(--rule);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  text-align: left;
+}
+.data-table thead th {
+  background: var(--surface-container-high);
+  color: var(--on-surface);
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 1px solid var(--outline);
+  white-space: nowrap;
+}
+.data-table tbody td {
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: var(--rule);
+  vertical-align: top;
+  color: var(--on-surface);
+}
+.data-table tbody tr:nth-child(even) {
+  background: var(--surface-container);
+}
+.data-table tbody tr.is-highlighted {
+  background: var(--primary-container);
+}
+.data-table th.num,
+.data-table td.num {
+  text-align: right;
+  font-family: var(--font-label);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Inputs & Selects */
+.field-group {
+  display: grid;
+  gap: var(--space-xs);
+  align-content: end;
+}
+.field-label {
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--on-surface-variant);
+}
+.input-control,
+.select-control {
+  height: 44px;
+  background: var(--surface-container);
+  color: var(--on-surface);
+  border: 0;
+  border-bottom: var(--field-rule);
+  border-radius: 0;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  padding: 0 var(--space-md);
+  width: 100%;
+}
+.select-control {
+  padding-right: var(--space-xl);
+}
+.range-control {
+  width: 100%;
+  height: 44px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+/* List divider */
+.rule-list > * + * {
+  border-top: var(--rule);
+  padding-top: var(--space-sm);
+}
+.rule-list {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+/* SVG diagram shell */
+.diagram-box {
+  background: var(--surface-container);
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-md);
+}
+.diagram-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: var(--background);
+  border: var(--rule);
+}
+
+/* Code blocks for CLI/PowerShell */
+.code-panel {
+  background: var(--surface-code);
+  color: var(--on-surface-code);
+  padding: var(--space-md);
+  font-family: var(--font-label);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  overflow-x: auto;
+  position: relative;
+}
+.code-panel pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: var(--font-label);
+}
+.code-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  border-bottom: 1px solid var(--on-surface-variant);
+  padding-bottom: var(--space-xs);
+  margin-bottom: var(--space-sm);
+}
+.code-lang {
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--code-accent);
+}
+.copy-btn {
+  min-height: 44px;
+  min-width: 88px;
+  padding: 0 var(--space-md);
+  background: transparent;
+  color: var(--on-surface-code);
+  border: 1px solid var(--code-muted);
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.copy-btn:hover {
+  background: var(--on-surface-variant);
+  border-color: var(--on-surface-code);
+}
+.copy-btn.is-copied {
+  background: var(--tertiary);
+  border-color: var(--tertiary);
+  color: var(--on-primary);
+}
+
+/* Command card layout */
+.cmd-row {
+  background: var(--surface-container);
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-md);
+  border-left: 2px solid var(--primary);
+}
+.cmd-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-md);
+}
+.cmd-grid.is-single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Status indicator dot (functional semantic status only) */
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 500;
+}
+
+/* Stepper button list */
+.step-rail {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-xs);
+}
+.step-card-btn {
+  display: grid;
+  gap: var(--space-xs);
+  padding: var(--space-sm) var(--space-md);
+  min-height: 44px;
+  background: var(--surface-container);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  text-align: left;
+  cursor: pointer;
+  color: var(--on-surface);
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.step-card-btn:hover {
+  background: var(--surface-container-high);
+}
+.step-card-btn.is-active {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border-bottom: var(--indicator);
+}
+
+/* Footer */
+.page-footer {
+  border-top: var(--rule);
+  padding-top: var(--space-lg);
+  padding-bottom: var(--space-xl);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+/* Mobile & narrow container adaptations */
+@media (max-width: 900px) {
+  .split-8-4,
+  .split-7-5,
+  .split-6-6,
+  .cmd-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .step-rail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .page-grid {
+    padding: var(--space-md);
+    gap: var(--space-xl);
+  }
+  .step-rail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .btn-row {
+    align-items: stretch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+ </head>
+ <body>
+  <div class="page-grid">
+   <!-- MASTHEAD & EXECUTIVE SUMMARY -->
+   <header class="masthead">
+    <div class="index-strip">
+     <p class="label">AZ-104T00-A // Learning Path 04</p>
+     <p class="label">Interactive Architecture &amp; CLI Reference</p>
+    </div>
+    <div style="display: grid; gap: var(--space-md);">
+     <h1 class="headline-display">Azure Compute <strong>Resources</strong></h1>
+     <p class="lede">A visual guide to provisioning, scaling, and hardening compute workloads for the Microsoft Azure Administrator exam—spanning Virtual Machine availability topologies, managed disk caching, App Service deployment swaps, serverless containers, and automation syntax.</p>
+    </div>
+    <div class="kpi-strip">
+     <div class="kpi-tile is-primary">
+      <p class="label">VM High Availability</p>
+      <p class="key-value">99.9% → 99.99%</p>
+      <p class="helper">Single Premium SSD VM through multi-datacenter Availability Zones</p>
+     </div>
+     <div class="kpi-tile">
+      <p class="label">Managed Disk Tiers</p>
+      <p class="key-value">5 Tiers</p>
+      <p class="helper">From 2,000 IOPS Standard HDD to 160,000 IOPS Ultra Disk</p>
+     </div>
+     <div class="kpi-tile">
+      <p class="label">Deployment Slot Swap</p>
+      <p class="key-value">0 sec</p>
+      <p class="helper">Atomic VIP exchange after worker pre-warming in S1+ plans</p>
+     </div>
+     <div class="kpi-tile">
+      <p class="label">Serverless Containers</p>
+      <p class="key-value">3 Policies</p>
+      <p class="helper">Always, OnFailure, and Never governing ACI container groups</p>
+     </div>
+    </div>
+    <nav class="anchor-nav" aria-label="Module sections">
+     <a class="anchor-link" href="#ha-spectrum">01 / HA Spectrum</a> <a class="anchor-link" href="#disk-caching">02 / Storage &amp; Caching</a> <a class="anchor-link" href="#app-service">03 / App Service &amp; Slots</a> <a class="anchor-link" href="#aci">04 / Container Instances</a> <a class="anchor-link" href="#cli-powershell">05 / CLI &amp; PowerShell</a>
+    </nav>
+   </header>
+   <!-- SECTION 1: VIRTUAL MACHINE HIGH AVAILABILITY SPECTRUM -->
+   <section id="ha-spectrum" class="section-block">
+    <div class="section-head">
+     <p class="label">01 // Virtual Machine Availability</p>
+     <h2 class="headline">High availability scales from <strong>single-VM disks to multi-datacenter zones</strong></h2>
+     <p class="prose">Azure ties Compute SLA guarantees directly to physical isolation boundaries. Select a topology below and inject a hardware, maintenance, or datacenter failure to inspect blast radius and remaining workload capacity.</p>
+    </div>
+    <div class="split-8-4">
+     <div class="diagram-box">
+      <div style="display: grid; gap: var(--space-sm);">
+       <p class="label">1. Select Availability Architecture</p>
+       <div class="tab-bar" role="tablist" aria-label="Availability topologies">
+        <button type="button" class="tab-btn is-active" id="ha-tab-single" role="tab" aria-selected="true" onclick="selectHaTier('single')">Single VM (Premium SSD)</button> <button type="button" class="tab-btn" id="ha-tab-avset" role="tab" aria-selected="false" onclick="selectHaTier('avset')">Availability Set</button> <button type="button" class="tab-btn" id="ha-tab-zone" role="tab" aria-selected="false" onclick="selectHaTier('zone')">Availability Zones</button>
+       </div>
+      </div>
+      <div style="display: grid; gap: var(--space-sm);">
+       <p class="label">2. Inject Failure Scenario</p>
+       <div class="btn-row">
+        <button type="button" class="btn btn-compact btn-primary" id="fail-btn-normal" onclick="selectFailure('normal')">Normal Operation</button> <button type="button" class="btn btn-compact" id="fail-btn-rack" onclick="selectFailure('rack')">Rack Power / Switch Loss</button> <button type="button" class="btn btn-compact" id="fail-btn-maint" onclick="selectFailure('maint')">Planned Host Patching</button> <button type="button" class="btn btn-compact" id="fail-btn-dc" onclick="selectFailure('dc')">Datacenter Outage</button>
+       </div>
+      </div>
+      <div id="ha-svg-container">
+       <!-- Rendered dynamically by renderHaDiagram() -->
+      </div>
+     </div>
+     <aside class="layer" style="display: grid; gap: var(--space-md);">
+      <div style="display: grid; gap: var(--space-xs); border-bottom: var(--rule); padding-bottom: var(--space-md);">
+       <p class="label">Guaranteed Compute SLA</p>
+       <p class="key-value" id="ha-sla-value">99.9%</p>
+       <p class="helper" id="ha-downtime">Annual downtime budget: ~8h 46m / year</p>
+      </div>
+      <div class="callout" id="ha-outcome-callout">
+       <p class="label" id="ha-outcome-label">Scenario Outcome</p>
+       <p class="subhead" id="ha-outcome-title">Healthy — 1 of 1 VM Online</p>
+       <p class="helper" id="ha-outcome-desc">Single VM running on Premium SSD OS &amp; data disks meets the 99.9% SLA requirement.</p>
+      </div>
+      <div class="rule-list">
+       <div style="display: flex; justify-content: space-between; gap: var(--space-sm);">
+        <span class="label">Min VMs for SLA</span> <span class="mono" style="font-size: 0.875rem;" id="ha-min-vms">1 VM (Premium SSD)</span>
+       </div>
+       <div style="display: flex; justify-content: space-between; gap: var(--space-sm);">
+        <span class="label">Isolation Unit</span> <span class="mono" style="font-size: 0.875rem; text-align: right;" id="ha-isolation">Single Host / Rack</span>
+       </div>
+       <div style="display: flex; justify-content: space-between; gap: var(--space-sm);">
+        <span class="label">Fault / Update Domains</span> <span class="mono" style="font-size: 0.875rem; text-align: right;" id="ha-domains">N/A</span>
+       </div>
+      </div>
+     </aside>
+    </div>
+    <div class="table-wrap">
+     <table class="data-table">
+      <thead>
+       <tr>
+        <th>Topology</th>
+        <th class="num">Compute SLA</th>
+        <th class="num">Max Downtime / Yr</th>
+        <th>Fault Isolation Mechanics</th>
+        <th>Planned Maintenance</th>
+        <th>AZ-104 Exam Selection Rule</th>
+       </tr>
+      </thead>
+      <tbody>
+       <tr id="ha-row-single" class="is-highlighted">
+        <td><strong>Single VM</strong>
+         <br>
+         <span class="helper">Premium SSD / Ultra</span></td>
+        <td class="num">99.9%</td>
+        <td class="num">8h 46m</td>
+        <td>None. Resides on a single physical host and top-of-rack switch; storage uses 3× local LRS replicas.</td>
+        <td>VM reboots or live-migrates during host OS updates; brief interruption possible.</td>
+        <td>Dev/test or single-instance apps where Premium SSD is attached to all OS &amp; data disks (Standard SSD = 99.5%, Standard HDD = 95%).</td>
+       </tr>
+       <tr id="ha-row-avset">
+        <td><strong>Availability Set</strong>
+         <br>
+         <span class="helper">2+ VMs in 1 Datacenter</span></td>
+        <td class="num">99.95%</td>
+        <td class="num">4h 23m</td>
+        <td>Distributes VMs across up to <strong>3 Fault Domains</strong> (independent power/cooling/network racks) within one datacenter.</td>
+        <td>Up to <strong>20 Update Domains</strong>; Azure reboots one UD at a time with a 30-min recovery buffer.</td>
+        <td>Protects against rack hardware failure and host patching inside a single datacenter; cannot be added to an existing VM post-deploy.</td>
+       </tr>
+       <tr id="ha-row-zone">
+        <td><strong>Availability Zones</strong>
+         <br>
+         <span class="helper">2+ VMs across 2+ Zones</span></td>
+        <td class="num">99.99%</td>
+        <td class="num">52m 36s</td>
+        <td>Each zone is 1+ physically separated datacenters inside an Azure region with dedicated power, cooling, and fiber.</td>
+        <td>Updates roll out zone by zone; cross-zone Load Balancer drains traffic seamlessly.</td>
+        <td>Highest regional VM SLA; requires Zone-Redundant Load Balancer / Public IP (Standard SKU) and supported region.</td>
+       </tr>
+      </tbody>
+     </table>
+    </div>
+   </section>
+   <!-- SECTION 2: VIRTUAL MACHINE STORAGE & DISK CACHING -->
+   <section id="disk-caching" class="section-block">
+    <div class="section-head">
+     <p class="label">02 // Storage Architecture &amp; Caching</p>
+     <h2 class="headline">Disk tier and host caching must match <strong>application I/O patterns</strong></h2>
+     <p class="prose">Azure VMs combine a durable OS disk, optional managed data disks, and an ephemeral local temporary disk. Host caching accelerates reads or writes using the compute host's local SSD—but misconfiguring caching on databases risks corruption or throttles write throughput.</p>
+    </div>
+    <div class="split-7-5">
+     <div class="diagram-box">
+      <div style="display: grid; gap: var(--space-sm);">
+       <p class="label">Select Workload Profile to Trace I/O Path</p>
+       <div class="btn-row">
+        <button type="button" class="btn btn-compact btn-primary" id="cache-btn-os" onclick="selectCacheProfile('os')">OS Disk (Default)</button> <button type="button" class="btn btn-compact" id="cache-btn-sqldata" onclick="selectCacheProfile('sqldata')">SQL Data Files (.mdf)</button> <button type="button" class="btn btn-compact" id="cache-btn-sqllog" onclick="selectCacheProfile('sqllog')">SQL Log Files (.ldf)</button> <button type="button" class="btn btn-compact" id="cache-btn-ultra" onclick="selectCacheProfile('ultra')">Ultra / Premium v2</button>
+       </div>
+      </div>
+      <div id="cache-svg-container">
+       <!-- Rendered dynamically by renderCacheDiagram() -->
+      </div>
+     </div>
+     <div style="display: grid; gap: var(--space-md);">
+      <div class="layer" style="display: grid; gap: var(--space-sm);">
+       <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+        <p class="label">Recommended Host Caching</p>
+        <span class="tag" id="cache-badge">ReadWrite</span>
+       </div>
+       <p class="key-value" id="cache-mode-title">ReadWrite</p>
+       <p class="prose" id="cache-mode-rationale" style="font-size: 0.9375rem;">Default for OS disks. Both read and write operations are cached on the Azure VM host's local SSD before flushing asynchronously to remote Azure Storage.</p>
+       <div class="callout is-warning" id="cache-warning-box">
+        <p class="label">Exam Caution</p>
+        <p class="helper" id="cache-warning-text">Never use ReadWrite caching on transactional database disks—power loss on the host before cache flush can cause data inconsistency.</p>
+       </div>
+      </div>
+      <div class="card-wrapper">
+       <div class="card-inner card-inner-2col">
+        <div class="layer" style="display: grid; gap: var(--space-xs);">
+         <p class="label">OS Disk</p>
+         <p class="subhead" style="font-size: 1rem;">C:\ or /dev/sda</p>
+         <p class="helper">Persistent managed disk holding boot volume. Max 4,095 GiB (4 TiB). Default caching: <strong>ReadWrite</strong>.</p>
+        </div>
+        <div class="layer" style="display: grid; gap: var(--space-xs);">
+         <p class="label">Managed Data Disks</p>
+         <p class="subhead" style="font-size: 1rem;">LUN 0 to LUN N</p>
+         <p class="helper">Durable storage for apps &amp; DBs up to 32/64 TiB. Default caching: <strong>None</strong> (or ReadOnly for data).</p>
+        </div>
+       </div>
+      </div>
+      <div class="callout is-error">
+       <p class="label">Temporary Disk (D:\ or /mnt) — Non-Persistent</p>
+       <p class="helper">Backed by local host physical storage. Fast scratch space for pagefile/swap, but <strong>all data is lost</strong> during VM deallocation, resize, or host hardware failure.</p>
+      </div>
+     </div>
+    </div>
+    <div style="display: grid; gap: var(--space-md);">
+     <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-md);">
+      <div>
+       <p class="label">Managed Disk Performance Matrix</p>
+       <h3 class="subhead">Compare all five Azure Managed Disk tiers</h3>
+      </div>
+      <div class="btn-row">
+       <button type="button" class="btn btn-compact btn-primary" id="disk-filter-all" onclick="filterDiskTiers('all')">All 5 Tiers</button> <button type="button" class="btn btn-compact" id="disk-filter-perf" onclick="filterDiskTiers('perf')">Production &amp; DBs</button> <button type="button" class="btn btn-compact" id="disk-filter-std" onclick="filterDiskTiers('std')">Web, Dev &amp; Backup</button>
+      </div>
+     </div>
+     <div class="table-wrap">
+      <table class="data-table">
+       <thead>
+        <tr>
+         <th>Disk Tier</th>
+         <th>Media &amp; Latency</th>
+         <th class="num">Max Size</th>
+         <th class="num">Max IOPS</th>
+         <th class="num">Max Throughput</th>
+         <th>Host Caching</th>
+         <th>Primary Workload Fit</th>
+        </tr>
+       </thead>
+       <tbody id="disk-tier-tbody">
+        <!-- Populated by renderDiskTable() -->
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </section>
+   <!-- SECTION 3: AZURE APP SERVICE & DEPLOYMENT SLOT SWAPS -->
+   <section id="app-service" class="section-block">
+    <div class="section-head">
+     <p class="label">03 // Azure App Service PaaS</p>
+     <h2 class="headline">App Service separates <strong>compute scaling</strong> from <strong>zero-downtime swaps</strong></h2>
+     <p class="prose">An App Service Plan defines the underlying compute VM pool, pricing tier features, and scaling capacity. Standard tiers and above unlock isolated deployment slots that allow pre-warming and atomic traffic swaps with instant rollback.</p>
+    </div>
+    <!-- Part A: Scale Up vs Scale Out -->
+    <div class="split-6-6">
+     <div class="layer" style="display: grid; gap: var(--space-md);">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+       <p class="label">Vertical Scaling</p>
+       <span class="tag">Scale Up</span>
+      </div>
+      <h3 class="subhead">Upgrade Pricing Tier (CPU, RAM &amp; Features)</h3>
+      <p class="helper">Moves your App Service Plan to more powerful VM hardware and unlocks PaaS capabilities.</p>
+      <div class="rule-list" style="font-size: 0.875rem;">
+       <div>
+        <strong>Free / Shared (F1, D1):</strong> Shared multi-tenant CPU, 1 GB RAM, no custom SSL or slots.
+       </div>
+       <div>
+        <strong>Basic (B1–B3):</strong> Dedicated VMs, custom domains &amp; SSL, manual scale up to 3 instances, no slots.
+       </div>
+       <div>
+        <strong>Standard (S1–S3):</strong> Autoscale up to 10 instances, <strong>5 deployment slots</strong>, daily backups, Traffic Manager.
+       </div>
+       <div>
+        <strong>Premium v3 (P1v3–P3v3):</strong> Faster NVMe/CPU, up to 30 instances, <strong>20 deployment slots</strong>, VNet Integration.
+       </div>
+       <div>
+        <strong>Isolated v2 (I1v2–I3v2):</strong> Single-tenant App Service Environment (ASE v3) inside your VNet; up to 100 instances.
+       </div>
+      </div>
+     </div>
+     <div class="layer" style="display: grid; gap: var(--space-md);">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+       <p class="label">Horizontal Scaling</p>
+       <span class="tag tag-positive">Scale Out</span>
+      </div>
+      <h3 class="subhead">Multiply Worker Instances (1 → N)</h3>
+      <p class="helper">Adds identical worker VMs behind the App Service load balancer to handle concurrent traffic.</p>
+      <div class="layer" style="display: grid; gap: var(--space-md);">
+       <div class="split-6-6">
+        <div class="field-group">
+         <label class="field-label" for="asp-tier-select">App Service Plan Tier</label> <select class="select-control" id="asp-tier-select" onchange="updateAspCalculator()"> <option value="B1">Basic (B1) — 1 vCPU, 1.75 GB</option> <option value="S1" selected>Standard (S1) — 1 vCPU, 1.75 GB</option> <option value="P1v3">Premium v3 (P1v3) — 2 vCPU, 8 GB</option> </select>
+        </div>
+        <div class="field-group">
+         <label class="field-label" for="asp-instances-input">Worker Instances (<span id="asp-max-label">Max 10</span>)</label> <input type="number" class="input-control" id="asp-instances-input" min="1" max="10" value="3" oninput="syncAspFromNumber(this.value)">
+        </div>
+       </div>
+       <div class="field-group">
+        <label class="field-label" for="asp-instances-slider">Adjust Instance Count</label> <input type="range" class="range-control" id="asp-instances-slider" min="1" max="10" value="3" oninput="syncAspFromSlider(this.value)">
+       </div>
+       <div class="kpi-strip">
+        <div style="background: var(--background); padding: var(--space-sm) var(--space-md);">
+         <p class="label">Total Pool Capacity</p>
+         <p class="mono" style="font-size: 1.125rem; font-weight: 600;" id="asp-total-cap">3 vCPU / 5.25 GB RAM</p>
+        </div>
+        <div style="background: var(--background); padding: var(--space-sm) var(--space-md);">
+         <p class="label">Slots &amp; Autoscale</p>
+         <p class="mono" style="font-size: 1.125rem; font-weight: 600;" id="asp-features-cap">5 Slots · Autoscale Ready</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+    <!-- Part B: Deployment Slot Swap Mechanism -->
+    <div class="diagram-box">
+     <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-md);">
+      <div>
+       <p class="label">Zero-Downtime Slot Swap Pipeline</p>
+       <h3 class="subhead">Step through Azure's 4-stage VIP swap mechanism</h3>
+      </div>
+      <div class="btn-row">
+       <button type="button" class="btn btn-compact" id="swap-prev-btn" onclick="stepSwap(-1)">Previous Step</button> <button type="button" class="btn btn-compact btn-primary" id="swap-next-btn" onclick="stepSwap(1)">Next Step</button>
+      </div>
+     </div>
+     <div class="step-rail">
+      <button type="button" class="step-card-btn is-active" id="swap-step-1" onclick="setSwapStep(1)"> <span class="label">Step 01</span> <strong>Deploy to Staging</strong> </button> <button type="button" class="step-card-btn" id="swap-step-2" onclick="setSwapStep(2)"> <span class="label">Step 02</span> <strong>Config Apply &amp; Pre-Warm</strong> </button> <button type="button" class="step-card-btn" id="swap-step-3" onclick="setSwapStep(3)"> <span class="label">Step 03</span> <strong>Atomic VIP Swap</strong> </button> <button type="button" class="step-card-btn" id="swap-step-4" onclick="setSwapStep(4)"> <span class="label">Step 04</span> <strong>Live &amp; Instant Rollback</strong> </button>
+     </div>
+     <div id="swap-svg-container">
+      <!-- Rendered dynamically by renderSwapDiagram() -->
+     </div>
+     <div class="callout" id="swap-step-callout">
+      <p class="label" id="swap-step-kicker">Step 01 — Baseline</p>
+      <p class="subhead" id="swap-step-title">v1.0 serves live users while v2.0 deploys to the Staging slot</p>
+      <p class="helper" id="swap-step-desc">Both slots share the same App Service Plan worker pool. End users hit app.azurewebsites.net (v1.0) with no disruption while engineers test v2.0 on app-staging.azurewebsites.net.</p>
+     </div>
+    </div>
+    <!-- Part C: Sticky vs Swapped Configuration Settings -->
+    <div class="split-6-6">
+     <div class="layer" style="display: grid; gap: var(--space-sm); border-top: 2px solid var(--primary);">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+       <p class="label">Swapped Settings</p>
+       <span class="tag">Move with App Code</span>
+      </div>
+      <p class="helper">These settings follow the content when source and target slots swap.</p>
+      <ul class="rule-list" style="padding-left: var(--space-md); margin: 0; font-size: 0.9375rem;">
+       <li><strong>General settings</strong> (Runtime stack, 32/64-bit, WebSockets, HTTP version)</li>
+       <li><strong>App settings</strong> (unless explicitly marked as a Deployment Slot Setting)</li>
+       <li><strong>Connection strings</strong> (unless explicitly marked as a Deployment Slot Setting)</li>
+       <li><strong>Handler mappings</strong> &amp; <strong>Public certificates</strong></li>
+       <li><strong>WebJobs content</strong> &amp; <strong>Hybrid connections</strong> (note: slot-specific if configured per slot)</li>
+      </ul>
+     </div>
+     <div class="layer" style="display: grid; gap: var(--space-sm); border-top: 2px solid var(--tertiary);">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+       <p class="label">Sticky Settings (Not Swapped)</p>
+       <span class="tag tag-positive">Pinned to Slot</span>
+      </div>
+      <p class="helper">These remain bound to the slot identity (Production stays Production).</p>
+      <ul class="rule-list" style="padding-left: var(--space-md); margin: 0; font-size: 0.9375rem;">
+       <li><strong>Publishing endpoints</strong> &amp; <strong>Custom domain names</strong></li>
+       <li><strong>Non-public certificates</strong> &amp; <strong>TLS/SSL bindings</strong></li>
+       <li><strong>Scale settings</strong> &amp; <strong>Always On</strong></li>
+       <li><strong>IP restrictions</strong>, <strong>CORS</strong>, &amp; <strong>Diagnostic log settings</strong></li>
+       <li><strong>Slot-pinned App Settings &amp; Connection Strings</strong> (checked as <em>Deployment slot setting</em>)</li>
+      </ul>
+     </div>
+    </div>
+   </section>
+   <!-- SECTION 4: AZURE CONTAINER INSTANCES (ACI) -->
+   <section id="aci" class="section-block">
+    <div class="section-head">
+     <p class="label">04 // Serverless Containers</p>
+     <h2 class="headline">Azure Container Instances run <strong>isolated container groups</strong> without VM orchestration</h2>
+     <p class="prose">ACI provisions Linux or Windows containers in seconds with per-second vCPU and memory billing. Its top-level resource is the <strong>Container Group</strong>—a collection of containers scheduled on the same host sharing lifecycle, network, and storage volumes.</p>
+    </div>
+    <div class="split-7-5">
+     <div class="diagram-box">
+      <p class="label">Container Group Architecture (Pod Equivalent)</p>
+      <svg class="diagram-svg" viewBox="0 0 680 340" role="img" aria-label="Azure Container Instances container group diagram showing shared IP, localhost sidecar networking, and mounted Azure Files share">
+       <!-- Outer Container Group boundary -->
+       <rect x="20" y="20" width="640" height="300" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="2" /> <rect x="20" y="20" width="250" height="28" fill="var(--primary)" /> <text x="32" y="39" fill="var(--on-primary)" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">CONTAINER GROUP // SHARED HOST</text> <!-- Public Endpoint / Port Exposure -->
+       <rect x="44" y="70" width="160" height="90" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1" /> <text x="56" y="92" fill="var(--on-surface-variant)" font-family="IBM Plex Mono, monospace" font-size="10">PUBLIC DNS / IP</text> <text x="56" y="114" fill="var(--on-surface)" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600">myapp.eastus...</text> <rect x="56" y="128" width="136" height="22" fill="var(--primary-container)" /> <text x="64" y="143" fill="var(--on-primary-container)" font-family="IBM Plex Mono, monospace" font-size="11">Ports: 80, 443 TCP</text> <!-- Arrow from Public IP to App Container -->
+       <line x1="204" y1="115" x2="246" y2="115" stroke="var(--primary)" stroke-width="2" /> <polygon points="246,110 256,115 246,120" fill="var(--primary)" /> <!-- Container 1: App Container -->
+       <rect x="256" y="64" width="180" height="120" fill="var(--background)" stroke="var(--on-surface)" stroke-width="1.5" /> <rect x="256" y="64" width="180" height="24" fill="var(--on-surface)" /> <text x="268" y="80" fill="var(--background)" font-family="IBM Plex Mono, monospace" font-size="11">CONTAINER A // WEB API</text> <text x="268" y="108" fill="var(--on-surface)" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600">App Runtime</text> <text x="268" y="128" fill="var(--on-surface-variant)" font-family="IBM Plex Mono, monospace" font-size="11">1 vCPU · 1.5 GB RAM</text> <text x="268" y="146" fill="var(--on-surface-variant)" font-family="IBM Plex Mono, monospace" font-size="11">Listen :80 / :443</text> <text x="268" y="168" fill="var(--primary)" font-family="IBM Plex Mono, monospace" font-size="10">Mount: /aci/data</text> <!-- Localhost Loopback Arrow -->
+       <line x1="436" y1="124" x2="478" y2="124" stroke="var(--data-3)" stroke-width="2" stroke-dasharray="4 3" /> <text x="437" y="114" fill="var(--data-3)" font-family="IBM Plex Mono, monospace" font-size="9">localhost</text> <!-- Container 2: Sidecar Container -->
+       <rect x="478" y="64" width="160" height="120" fill="var(--background)" stroke="var(--data-3)" stroke-width="1.5" /> <rect x="478" y="64" width="160" height="24" fill="var(--data-3)" /> <text x="488" y="80" fill="var(--background)" font-family="IBM Plex Mono, monospace" font-size="11">CONTAINER B // SIDECAR</text> <text x="488" y="108" fill="var(--on-surface)" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600">Log Shipper</text> <text x="488" y="128" fill="var(--on-surface-variant)" font-family="IBM Plex Mono, monospace" font-size="11">0.5 vCPU · 0.5 GB</text> <text x="488" y="146" fill="var(--on-surface-variant)" font-family="IBM Plex Mono, monospace" font-size="11">Port :8080 (internal)</text> <text x="488" y="168" fill="var(--primary)" font-family="IBM Plex Mono, monospace" font-size="10">Mount: /aci/logs</text> <!-- Volume Mount Connectors -->
+       <line x1="346" y1="184" x2="346" y2="228" stroke="var(--primary)" stroke-width="1.5" /> <line x1="558" y1="184" x2="558" y2="228" stroke="var(--primary)" stroke-width="1.5" /> <!-- Shared Azure Files Storage Volume -->
+       <rect x="256" y="228" width="382" height="68" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5" /> <text x="272" y="252" fill="var(--on-primary-container)" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">PERSISTENT VOLUME // AZURE FILES SHARE (SMB)</text> <text x="272" y="274" fill="var(--on-primary-container)" font-family="IBM Plex Sans, sans-serif" font-size="12">Container state is ephemeral by default — mount Azure Files to persist output beyond group termination.</text> <!-- Shared Lifecycle Note -->
+       <rect x="44" y="184" width="160" height="112" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1" /> <text x="56" y="206" fill="var(--on-surface-variant)" font-family="IBM Plex Mono, monospace" font-size="10">SHARED PROPERTIES</text> <text x="56" y="228" fill="var(--on-surface)" font-family="IBM Plex Sans, sans-serif" font-size="12">• Single host machine</text> <text x="56" y="248" fill="var(--on-surface)" font-family="IBM Plex Sans, sans-serif" font-size="12">• Shared restart policy</text> <text x="56" y="268" fill="var(--on-surface)" font-family="IBM Plex Sans, sans-serif" font-size="12">• Shared IP &amp; VNet</text> <text x="56" y="288" fill="var(--on-surface)" font-family="IBM Plex Sans, sans-serif" font-size="12">• Per-second billing</text>
+      </svg>
+     </div>
+     <!-- Interactive Restart Policy Simulator -->
+     <div class="layer" style="display: grid; gap: var(--space-md);">
+      <div>
+       <p class="label">Interactive Restart Policy Simulator</p>
+       <h3 class="subhead">Test ACI container lifecycle behavior</h3>
+      </div>
+      <div style="display: grid; gap: var(--space-xs);">
+       <p class="label">1. Restart Policy (--restart-policy)</p>
+       <div class="btn-row">
+        <button type="button" class="btn btn-compact btn-primary" id="aci-pol-always" onclick="selectAciPolicy('Always')">Always (Default)</button> <button type="button" class="btn btn-compact" id="aci-pol-onfailure" onclick="selectAciPolicy('OnFailure')">OnFailure</button> <button type="button" class="btn btn-compact" id="aci-pol-never" onclick="selectAciPolicy('Never')">Never</button>
+       </div>
+      </div>
+      <div style="display: grid; gap: var(--space-xs);">
+       <p class="label">2. Simulated Process Exit Code</p>
+       <div class="btn-row">
+        <button type="button" class="btn btn-compact btn-primary" id="aci-exit-0" onclick="selectAciExit(0)">Exit Code 0 (Clean Finish)</button> <button type="button" class="btn btn-compact" id="aci-exit-1" onclick="selectAciExit(1)">Exit Code ≠ 0 (Crash)</button>
+       </div>
+      </div>
+      <div class="callout" id="aci-result-box">
+       <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+        <p class="label" id="aci-result-kicker">Always + Exit Code 0</p>
+        <span class="tag" id="aci-result-tag">Container Restarts</span>
+       </div>
+       <p class="subhead" id="aci-result-title">Container restarts continuously</p>
+       <p class="helper" id="aci-result-desc">With Always, ACI restarts every container regardless of exit code. Ideal for long-running web APIs, background workers, and daemons—not finite batch tasks.</p>
+       <p class="mono" style="font-size: 0.8125rem; margin: 0;" id="aci-result-billing">Billing: Continues per-second across restarts</p>
+      </div>
+      <div class="table-wrap">
+       <table class="data-table">
+        <thead>
+         <tr>
+          <th>Policy</th>
+          <th>Exit 0</th>
+          <th>Exit ≠ 0</th>
+          <th>Workload Pattern</th>
+         </tr>
+        </thead>
+        <tbody>
+         <tr id="aci-row-Always" class="is-highlighted">
+          <td class="mono"><strong>Always</strong></td>
+          <td>Restart</td>
+          <td>Restart</td>
+          <td>Web services, APIs, continuous listeners</td>
+         </tr>
+         <tr id="aci-row-OnFailure">
+          <td class="mono"><strong>OnFailure</strong></td>
+          <td>Stop</td>
+          <td>Restart</td>
+          <td>Batch processing, queue workers, ETL jobs</td>
+         </tr>
+         <tr id="aci-row-Never">
+          <td class="mono"><strong>Never</strong></td>
+          <td>Stop</td>
+          <td>Stop</td>
+          <td>One-off scripts, diagnostics, single-run builds</td>
+         </tr>
+        </tbody>
+       </table>
+      </div>
+     </div>
+    </div>
+   </section>
+   <!-- SECTION 5: AZURE CLI & AZURE POWERSHELL SYNTAX REFERENCE MATRIX -->
+   <section id="cli-powershell" class="section-block">
+    <div class="section-head">
+     <p class="label">05 // Automation Syntax Matrix</p>
+     <h2 class="headline">Provisioning syntax across <strong>Azure CLI</strong> and <strong>Azure PowerShell</strong></h2>
+     <p class="prose">Switch between side-by-side comparison or single-shell focus, filter by compute resource domain, and copy verified provisioning commands for VMs, Availability Sets, App Service deployment slots, and ACI container groups.</p>
+    </div>
+    <div class="layer" style="display: grid; gap: var(--space-md);">
+     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: var(--space-md); align-items: end;">
+      <div class="field-group">
+       <label class="field-label" for="cmd-category-select">Resource Category</label> <select class="select-control" id="cmd-category-select" onchange="renderCommandMatrix()"> <option value="all" selected>All Compute Resources (7 tasks)</option> <option value="vm">Virtual Machines &amp; Disks</option> <option value="avset">Availability Sets &amp; Zones</option> <option value="app">App Service Plans &amp; Slots</option> <option value="aci">Azure Container Instances</option> </select>
+      </div>
+      <div class="field-group">
+       <label class="field-label" for="cmd-shell-select">Shell Display Mode</label> <select class="select-control" id="cmd-shell-select" onchange="renderCommandMatrix()"> <option value="both" selected>Side-by-Side (CLI &amp; PowerShell)</option> <option value="cli">Azure CLI (az) Only</option> <option value="ps">Azure PowerShell (Az) Only</option> </select>
+      </div>
+      <div class="field-group">
+       <label class="field-label" for="cmd-search-input">Filter by Flag, Cmdlet, or Keyword</label> <input type="text" class="input-control" id="cmd-search-input" placeholder="e.g. --caching, slot, New-AzVM" oninput="renderCommandMatrix()">
+      </div>
+     </div>
+    </div>
+    <div id="cmd-matrix-list" style="display: grid; gap: var(--space-md);">
+     <!-- Rendered dynamically by renderCommandMatrix() -->
+    </div>
+   </section>
+   <!-- FOOTER & SOURCE ATTRIBUTION -->
+   <footer class="page-footer">
+    <div>
+     <p class="label">AZ-104 Module 4 Summary Infographic</p>
+     <p class="helper">Source basis: Microsoft Learn Course AZ-104T00-A (Microsoft Azure Administrator) syllabus and Azure Compute technical curriculum.</p>
+    </div>
+    <p class="label">Compute · Storage · App Service · ACI</p>
+   </footer>
+  </div>
+  <script>
+// State objects
+const state = {
+  haTier: `single`,
+  haFailure: `normal`,
+  cacheProfile: `os`,
+  diskFilter: `all`,
+  swapStep: 1,
+  aciPolicy: `Always`,
+  aciExit: 0
+};
+
+// --- SECTION 1: HIGH AVAILABILITY SPECTRUM ---
+const haTierData = {
+  single: {
+    sla: `99.9%`,
+    downtime: `Annual downtime budget: ~8h 46m / year`,
+    minVms: `1 VM (Premium SSD)`,
+    isolation: `Single Host / Rack`,
+    domains: `N/A`,
+    outcomes: {
+      normal: {
+        type: `is-positive`,
+        title: `Healthy — 1 of 1 VM Online`,
+        desc: `Single VM running on Premium SSD OS and data disks meets the 99.9% SLA requirement.`
+      },
+      rack: {
+        type: `is-error`,
+        title: `Service Outage — 0 of 1 VM Online`,
+        desc: `Top-of-rack switch or power failure takes the sole VM offline until hardware recovery or Azure service healing completes.`
+      },
+      maint: {
+        type: `is-warning`,
+        title: `Brief Interruption — Host Reboot`,
+        desc: `Planned host patching requires rebooting or migrating the single VM instance with no standby peer.`
+      },
+      dc: {
+        type: `is-error`,
+        title: `Service Outage — Datacenter Offline`,
+        desc: `Facility-wide power or cooling loss leaves the single VM unavailable across the entire outage.`
+      }
+    }
+  },
+  avset: {
+    sla: `99.95%`,
+    downtime: `Annual downtime budget: ~4h 23m / year`,
+    minVms: `2+ VMs in Set`,
+    isolation: `Rack-Level (1 Datacenter)`,
+    domains: `Up to 3 FD / 20 UD`,
+    outcomes: {
+      normal: {
+        type: `is-positive`,
+        title: `Healthy — 3 of 3 VMs Online`,
+        desc: `VMs are spread across Fault Domains (FD 0, FD 1, FD 2) and Update Domains (UD 0, UD 1, UD 2) behind a Load Balancer.`
+      },
+      rack: {
+        type: `is-positive`,
+        title: `Resilient — 2 of 3 VMs Serving Traffic`,
+        desc: `Fault Domain 0 loses rack power and VM-01 goes offline, while VM-02 (FD 1) and VM-03 (FD 2) on separate racks stay live.`
+      },
+      maint: {
+        type: `is-positive`,
+        title: `Resilient — Rolling UD Maintenance`,
+        desc: `Azure updates Update Domain 0 (VM-01) first and waits 30 minutes for recovery before touching UD 1 or UD 2.`
+      },
+      dc: {
+        type: `is-error`,
+        title: `Service Outage — Shared Datacenter`,
+        desc: `All Fault Domains in an Availability Set reside inside one datacenter facility; a datacenter-wide outage impacts all VMs.`
+      }
+    }
+  },
+  zone: {
+    sla: `99.99%`,
+    downtime: `Annual downtime budget: ~52m 36s / year`,
+    minVms: `2+ VMs across 2+ Zones`,
+    isolation: `Independent Datacenters`,
+    domains: `Zones 1, 2, 3`,
+    outcomes: {
+      normal: {
+        type: `is-positive`,
+        title: `Healthy — 3 Zones Active`,
+        desc: `VMs are deployed across physically separate datacenters (Zones 1, 2, 3) with independent power, cooling, and network.`
+      },
+      rack: {
+        type: `is-positive`,
+        title: `Resilient — 2+ Zones Unaffected`,
+        desc: `A rack failure inside Zone 1 affects only VM-01; Zone 2 and Zone 3 remain completely isolated and online.`
+      },
+      maint: {
+        type: `is-positive`,
+        title: `Resilient — Zone-by-Zone Rollout`,
+        desc: `Host maintenance occurs one zone at a time while the Zone-Redundant Load Balancer routes traffic to healthy zones.`
+      },
+      dc: {
+        type: `is-positive`,
+        title: `Resilient — 2 of 3 Datacenters Online`,
+        desc: `Even if Datacenter Zone 1 experiences a total facility outage, Zone 2 and Zone 3 continue serving production traffic.`
+      }
+    }
+  }
+};
+
+function selectHaTier(tier) {
+  state.haTier = tier;
+  const tiers = [`single`, `avset`, `zone`];
+  tiers.forEach(function(t) {
+    const tab = document.getElementById(`ha-tab-` + t);
+    const row = document.getElementById(`ha-row-` + t);
+    if (tab) {
+      tab.classList.toggle(`is-active`, t === tier);
+      tab.setAttribute(`aria-selected`, t === tier ? `true` : `false`);
+    }
+    if (row) {
+      row.classList.toggle(`is-highlighted`, t === tier);
+    }
+  });
+  updateHaView();
+}
+
+function selectFailure(failure) {
+  state.haFailure = failure;
+  const modes = [`normal`, `rack`, `maint`, `dc`];
+  modes.forEach(function(m) {
+    const btn = document.getElementById(`fail-btn-` + m);
+    if (btn) {
+      btn.classList.toggle(`btn-primary`, m === failure);
+    }
+  });
+  updateHaView();
+}
+
+function updateHaView() {
+  const info = haTierData[state.haTier];
+  const outcome = info.outcomes[state.haFailure];
+
+  const slaEl = document.getElementById(`ha-sla-value`);
+  const dtEl = document.getElementById(`ha-downtime`);
+  const minEl = document.getElementById(`ha-min-vms`);
+  const isoEl = document.getElementById(`ha-isolation`);
+  const domEl = document.getElementById(`ha-domains`);
+  const boxEl = document.getElementById(`ha-outcome-callout`);
+  const titleEl = document.getElementById(`ha-outcome-title`);
+  const descEl = document.getElementById(`ha-outcome-desc`);
+
+  if (slaEl) slaEl.textContent = info.sla;
+  if (dtEl) dtEl.textContent = info.downtime;
+  if (minEl) minEl.textContent = info.minVms;
+  if (isoEl) isoEl.textContent = info.isolation;
+  if (domEl) domEl.textContent = info.domains;
+
+  if (boxEl) {
+    boxEl.className = `callout ` + outcome.type;
+  }
+  if (titleEl) titleEl.textContent = outcome.title;
+  if (descEl) descEl.textContent = outcome.desc;
+
+  renderHaDiagram();
+}
+
+function renderHaDiagram() {
+  const container = document.getElementById(`ha-svg-container`);
+  if (!container) return;
+
+  const tier = state.haTier;
+  const fail = state.haFailure;
+
+  let svg = ``;
+
+  if (tier === `single`) {
+    const vmDown = (fail !== `normal`);
+    const vmStroke = vmDown ? `var(--error)` : `var(--tertiary)`;
+    const vmFill = vmDown ? `var(--error-container)` : `var(--tertiary-container)`;
+    const statusText = fail === `normal` ? `ONLINE // PREMIUM SSD` :
+                       fail === `rack` ? `OFFLINE // RACK LOSS` :
+                       fail === `maint` ? `REBOOTING // HOST PATCH` : `OFFLINE // DC OUTAGE`;
+    const dcFill = fail === `dc` ? `var(--error-container)` : `var(--surface-container)`;
+    const rackFill = fail === `rack` ? `var(--error-container)` : `var(--background)`;
+
+    svg = `
+    <svg class="diagram-svg" viewBox="0 0 640 290" role="img" aria-label="Single VM topology diagram">
+      <rect x="20" y="20" width="600" height="250" fill="${dcFill}" stroke="var(--outline-variant)" stroke-width="1.5" />
+      <text x="36" y="44" fill="var(--on-surface-variant)" font-family="IBM Plex Mono, monospace" font-size="11">AZURE REGION · DATACENTER 01</text>
+
+      <rect x="150" y="64" width="340" height="184" fill="${rackFill}" stroke="var(--outline)" stroke-width="1.5" />
+      <text x="166" y="86" fill="var(--on-surface-variant)" font-family="IBM Plex Mono, monospace" font-size="11">RACK 01 // SINGLE POWER &amp; SWITCH</text>
+
+      <rect x="190" y="106" width="260" height="118" fill="${vmFill}" stroke="${vmStroke}" stroke-width="2" />
+      <text x="208" y="132" fill="var(--on-surface)" font-family="IBM Plex Sans, sans-serif" font-size="15" font-weight="600">VM-01 (Standalone)</text>
+      <text x="208" y="154" fill="var(--on-surface-variant)" font-family="IBM Plex Mono, monospace" font-size="11">OS + Data: Premium SSD (LRS 3×)</text>
+      <rect x="208" y="172" width="224" height="32" fill="var(--background)" stroke="${vmStroke}" stroke-width="1" />
+      <text x="220" y="192" fill="${vmStroke}" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">${statusText}</text>
+    </svg>`;
+  } else if (tier === `avset`) {
+    const dcDown = (fail === `dc`);
+    const vm1Down = (fail !== `normal`);
+    const vm2Down = dcDown;
+    const vm3Down = dcDown;
+
+    const dcFill = dcDown ? `var(--error-container)` : `var(--surface-container)`;
+    const vm1Stroke = vm1Down ? `var(--error)` : `var(--tertiary)`;
+    const vm1Fill = vm1Down ? `var(--error-container)` : `var(--tertiary-container)`;
+    const vm2Stroke = vm2Down ? `var(--error)` : `var(--tertiary)`;
+    const vm2Fill = vm2Down ? `var(--error-container)` : `var(--tertiary-container)`;
+    const vm3Stroke = vm3Down ? `var(--error)` : `var(--tertiary)`;
+    const vm3Fill = vm3Down ? `var(--error-container)` : `var(--tertiary-container)`;
+
+    const s1 = fail === `normal` ? `ONLINE` : fail === `rack` ? `OFFLINE (FD 0)` : fail === `maint` ? `PATCHING (UD 0)` : `OFFLINE (DC)`;
+    const s2 = dcDown ? `OFFLINE (DC)` : `ONLINE`;
+    const s3 = dcDown ? `OFFLINE (DC)` : `ONLINE`;
+
+    svg = `
+    <svg class="diagram-svg" viewBox="0 0 640 290" role="img" aria-label="Availability Set topology diagram showing 3 Fault Domains and 3 Update Domains">
+      <rect x="20" y="16" width="600" height="258" fill="${dcFill}" stroke="var(--outline-variant)" stroke-width="1.5" />
+      <text x="34" y="38" fill="var(--on-surface-variant)" font-family="IBM Plex Mono, monospace" font-size="11">SINGLE DATACENTER // AVAILABILITY SET (UP TO 3 FD · 20 UD)</text>
+
+      <!-- Load Balancer Bar -->
+      <rect x="190" y="48" width="260" height="28" fill="var(--primary)" />
+      <text x="220" y="66" fill="var(--on-primary)" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">AZURE LOAD BALANCER // TRAFFIC</text>
+
+      <line x1="250" y1="76" x2="120" y2="104" stroke="var(--primary)" stroke-width="1.5" />
+      <line x1="320" y1="76" x2="320" y2="104" stroke="var(--primary)" stroke-width="1.5" />
+      <line x1="390" y1="76" x2="520" y2="104" stroke="var(--primary)" stroke-width="1.5" />
+
+      <!-- FD 0 -->
+      <rect x="36" y="104" width="176" height="152" fill="${fail === `rack` ? `var(--error-container)` : `var(--background)`}" stroke="var(--outline)" stroke-width="1" />
+      <text x="48" y="124" fill="var(--on-surface-variant)" font-family="IBM Plex Mono, monospace" font-size="10">FAULT DOMAIN 0 (RACK A)</text>
+      <rect x="48" y="138" width="152" height="104" fill="${vm1Fill}" stroke="${vm1Stroke}" stroke-width="2" />
+      <text x="58" y="162" fill="var(--on-surface)" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600">VM-01</text>
+      <text x="58" y="182" fill="var(--on-surface-variant)" font-family="IBM Plex Mono, monospace" font-size="11">UD 0 · FD 0</text>
+      <text x="58" y="218" fill="${vm1Stroke}" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">${s1}</text>
+
+      <!-- FD 1 -->
+      <rect x="232" y="104" width="176" height="152" fill="var(--background)" stroke="var(--outline)" stroke-width="1" />
+      <text x="244" y="124" fill="var(--on-surface-variant)" font-family="IBM Plex Mono, monospace" font-size="10">FAULT DOMAIN 1 (RACK B)</text>
+      <rect x="244" y="138" width="152" height="104" fill="${vm2Fill}" stroke="${vm2Stroke}" stroke-width="2" />
+      <text x="254" y="162" fill="var(--on-surface)" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600">VM-02</text>
+      <text x="254" y="182" fill="var(--on-surface-variant)" font-family="IBM Plex Mono, monospace" font-size="11">UD 1 · FD 1</text>
+      <text x="254" y="218" fill="${vm2Stroke}" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">${s2}</text>
+
+      <!-- FD 2 -->
+      <rect x="428" y="104" width="176" height="152" fill="var(--background)" stroke="var(--outline)" stroke-width="1" />
+      <text x="440" y="124" fill="var(--on-surface-variant)" font-family="IBM Plex Mono, monospace" font-size="10">FAULT DOMAIN 2 (RACK C)</text>
+      <rect x="440" y="138" width="152" height="104" fill="${vm3Fill}" stroke="${vm3Stroke}" stroke-width="2" />
+      <text x="450" y="162" fill="var(--on-surface)" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600">VM-03</text>
+      <text x="450" y="182" fill="var(--on-surface-variant)" font-family="IBM Plex Mono, monospace" font-size="11">UD 2 · FD 2</text>
+      <text x="450" y="218" fill="${vm3Stroke}" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">${s3}</text>
+    </svg>`;
+  } else {
+    const z1Down = (fail !== `normal`);
+    const z1Fill = z1Down ? `var(--error-container)` : `var(--surface-container)`;
+    const vm1Stroke = z1Down ? `var(--error)` : `var(--tertiary)`;
+    const vm1Fill = z1Down ? `var(--error-container)` : `var(--tertiary-container)`;
+    const s1 = fail === `normal` ? `ONLINE` : fail === `rack` ? `RACK LOSS` : fail === `maint` ? `PATCHING` : `DC OFFLINE`;
+
+    svg = `
+    <svg class="diagram-svg" viewBox="0 0 640 290" role="img" aria-label="Availability Zones topology diagram across 3 independent datacenters">
+      <rect x="20" y="16" width="600" height="258" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1.5" />
+      <text x="34" y="38" fill="var(--on-surface-variant)" font-family="IBM Plex Mono, monospace" font-size="11">AZURE REGION // 3 INDEPENDENT DATACENTER ZONES</text>
+
+      <!-- Standard Zone-Redundant LB -->
+      <rect x="155" y="48" width="330" height="28" fill="var(--primary)" />
+      <text x="172" y="66" fill="var(--on-primary)" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">STANDARD ZONE-REDUNDANT LOAD BALANCER</text>
+
+      <line x1="230" y1="76" x2="124" y2="102" stroke="var(--primary)" stroke-width="1.5" />
+      <line x1="320" y1="76" x2="320" y2="102" stroke="var(--primary)" stroke-width="1.5" />
+      <line x1="410" y1="76" x2="516" y2="102" stroke="var(--primary)" stroke-width="1.5" />
+
+      <!-- Zone 1 -->
+      <rect x="34" y="102" width="180" height="156" fill="${z1Fill}" stroke="var(--primary)" stroke-width="1.5" />
+      <text x="46" y="122" fill="var(--on-surface)" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">ZONE 1 // DATACENTER A</text>
+      <text x="46" y="136" fill="var(--on-surface-variant)" font-family="IBM Plex Mono, monospace" font-size="9">Own Power · Cooling · Fiber</text>
+      <rect x="46" y="148" width="156" height="96" fill="${vm1Fill}" stroke="${vm1Stroke}" stroke-width="2" />
+      <text x="58" y="172" fill="var(--on-surface)" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600">VM-01</text>
+      <text x="58" y="192" fill="var(--on-surface-variant)" font-family="IBM Plex Mono, monospace" font-size="11">Zone 1 · ZRS Disk</text>
+      <text x="58" y="224" fill="${vm1Stroke}" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">${s1}</text>
+
+      <!-- Zone 2 -->
+      <rect x="230" y="102" width="180" height="156" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="1.5" />
+      <text x="242" y="122" fill="var(--on-surface)" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">ZONE 2 // DATACENTER B</text>
+      <text x="242" y="136" fill="var(--on-surface-variant)" font-family="IBM Plex Mono, monospace" font-size="9">Own Power · Cooling · Fiber</text>
+      <rect x="242" y="148" width="156" height="96" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="2" />
+      <text x="254" y="172" fill="var(--on-surface)" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600">VM-02</text>
+      <text x="254" y="192" fill="var(--on-surface-variant)" font-family="IBM Plex Mono, monospace" font-size="11">Zone 2 · ZRS Disk</text>
+      <text x="254" y="224" fill="var(--tertiary)" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">ONLINE</text>
+
+      <!-- Zone 3 -->
+      <rect x="426" y="102" width="180" height="156" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="1.5" />
+      <text x="438" y="122" fill="var(--on-surface)" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">ZONE 3 // DATACENTER C</text>
+      <text x="438" y="136" fill="var(--on-surface-variant)" font-family="IBM Plex Mono, monospace" font-size="9">Own Power · Cooling · Fiber</text>
+      <rect x="438" y="148" width="156" height="96" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="2" />
+      <text x="450" y="172" fill="var(--on-surface)" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600">VM-03</text>
+      <text x="450" y="192" fill="var(--on-surface-variant)" font-family="IBM Plex Mono, monospace" font-size="11">Zone 3 · ZRS Disk</text>
+      <text x="450" y="224" fill="var(--tertiary)" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">ONLINE</text>
+    </svg>`;
+  }
+
+  container.innerHTML = svg;
+}
+
+// --- SECTION 2: STORAGE & DISK CACHING ---
+const cacheProfiles = {
+  os: {
+    mode: `ReadWrite`,
+    badgeClass: `tag`,
+    rationale: `Default for OS disks. Both read and write operations are cached on the Azure VM host's local SSD before flushing asynchronously to remote Azure Storage.`,
+    warnClass: `is-warning`,
+    warnText: `Never use ReadWrite caching on transactional database disks—power loss on the host before cache flush can cause data inconsistency.`
+  },
+  sqldata: {
+    mode: `ReadOnly`,
+    badgeClass: `tag tag-positive`,
+    rationale: `Reads are served rapidly from the compute host's local SSD cache while all writes bypass directly to durable Azure Managed Storage. Recommended for SQL Server data files (.mdf).`,
+    warnClass: `is-positive`,
+    warnText: `ReadOnly caching dramatically lowers read latency and saves disk IOPS without risking uncommitted write loss.`
+  },
+  sqllog: {
+    mode: `None`,
+    badgeClass: `tag tag-neutral`,
+    rationale: `Both reads and writes bypass the host cache completely and travel straight to durable Storage Fabric. Sequential write-heavy transaction logs (.ldf) gain zero benefit from read caching.`,
+    warnClass: `is-positive`,
+    warnText: `Always set SQL transaction log disks to None so writes commit deterministically to remote storage.`
+  },
+  ultra: {
+    mode: `None (Required)`,
+    badgeClass: `tag tag-error`,
+    rationale: `Ultra Disk and Premium SSD v2 deliver sub-millisecond to low-millisecond latency directly from storage; host-level caching is not supported and must be set to None.`,
+    warnClass: `is-warning`,
+    warnText: `Attempting to attach an Ultra Disk or Premium SSD v2 with ReadOnly or ReadWrite caching fails deployment validation.`
+  }
+};
+
+function selectCacheProfile(profile) {
+  state.cacheProfile = profile;
+  const ids = [`os`, `sqldata`, `sqllog`, `ultra`];
+  ids.forEach(function(id) {
+    const btn = document.getElementById(`cache-btn-` + id);
+    if (btn) btn.classList.toggle(`btn-primary`, id === profile);
+  });
+
+  const info = cacheProfiles[profile];
+  const badge = document.getElementById(`cache-badge`);
+  const title = document.getElementById(`cache-mode-title`);
+  const rat = document.getElementById(`cache-mode-rationale`);
+  const warnBox = document.getElementById(`cache-warning-box`);
+  const warnText = document.getElementById(`cache-warning-text`);
+
+  if (badge) {
+    badge.className = info.badgeClass;
+    badge.textContent = info.mode;
+  }
+  if (title) title.textContent = info.mode;
+  if (rat) rat.textContent = info.rationale;
+  if (warnBox) warnBox.className = `callout ` + info.warnClass;
+  if (warnText) warnText.textContent = info.warnText;
+
+  renderCacheDiagram();
+}
+
+function renderCacheDiagram() {
+  const container = document.getElementById(`cache-svg-container`);
+  if (!container) return;
+
+  const p = state.cacheProfile;
+  const cacheUsed = (p === `os` || p === `sqldata`);
+  const writeCached = (p === `os`);
+  const cacheStroke = cacheUsed ? `var(--primary)` : `var(--outline-variant)`;
+  const cacheFill = cacheUsed ? `var(--primary-container)` : `var(--surface-container-high)`;
+  const readArrowColor = cacheUsed ? `var(--primary)` : `var(--data-3)`;
+  const writeArrowColor = writeCached ? `var(--primary)` : `var(--tertiary)`;
+  const cacheLabel = p === `os` ? `READ + WRITE CACHED` :
+                     p === `sqldata` ? `READ CACHED · WRITE BYPASS` :
+                     `BYPASSED (CACHING = NONE)`;
+
+  container.innerHTML = `
+  <svg class="diagram-svg" viewBox="0 0 640 280" role="img" aria-label="VM Host Caching I/O Path Diagram">
+    <!-- Compute Host Box -->
+    <rect x="20" y="20" width="370" height="240" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5" />
+    <text x="34" y="42" fill="var(--on-surface-variant)" font-family="IBM Plex Mono, monospace" font-size="11">AZURE COMPUTE HOST</text>
+
+    <!-- VM CPU/RAM -->
+    <rect x="38" y="60" width="146" height="114" fill="var(--background)" stroke="var(--on-surface)" stroke-width="1.5" />
+    <text x="50" y="84" fill="var(--on-surface)" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600">Guest VM</text>
+    <text x="50" y="106" fill="var(--on-surface-variant)" font-family="IBM Plex Mono, monospace" font-size="11">OS + App I/O</text>
+    <text x="50" y="156" fill="var(--on-surface-variant)" font-family="IBM Plex Mono, monospace" font-size="10">Temp D: (Local)</text>
+
+    <!-- Host Cache Layer -->
+    <rect x="224" y="60" width="148" height="114" fill="${cacheFill}" stroke="${cacheStroke}" stroke-width="2" />
+    <text x="236" y="84" fill="var(--on-surface)" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600">Host SSD Cache</text>
+    <text x="236" y="106" fill="var(--on-surface-variant)" font-family="IBM Plex Mono, monospace" font-size="10">${cacheLabel}</text>
+
+    <!-- Storage Fabric Box -->
+    <rect x="430" y="20" width="190" height="240" fill="var(--background)" stroke="var(--primary)" stroke-width="1.5" />
+    <text x="444" y="42" fill="var(--primary)" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">STORAGE FABRIC (3×)</text>
+
+    <rect x="446" y="60" width="158" height="72" fill="${p === `os` ? `var(--primary-container)` : `var(--surface-container)`}" stroke="var(--outline)" stroke-width="1" />
+    <text x="458" y="84" fill="var(--on-surface)" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600">OS Disk</text>
+    <text x="458" y="106" fill="var(--on-surface-variant)" font-family="IBM Plex Mono, monospace" font-size="10">Default: ReadWrite</text>
+
+    <rect x="446" y="148" width="158" height="92" fill="${p !== `os` ? `var(--primary-container)` : `var(--surface-container)`}" stroke="var(--outline)" stroke-width="1" />
+    <text x="458" y="172" fill="var(--on-surface)" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600">Managed Data Disk</text>
+    <text x="458" y="194" fill="var(--on-surface-variant)" font-family="IBM Plex Mono, monospace" font-size="10">${p === `sqldata` ? `SQL Data (.mdf)` : p === `sqllog` ? `SQL Log (.ldf)` : p === `ultra` ? `Ultra / Prem v2` : `LUN 0..N`}</text>
+    <text x="458" y="218" fill="var(--primary)" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">Mode: ${cacheProfiles[p].mode}</text>
+
+    <!-- I/O Flow Arrows -->
+    <!-- Read Path -->
+    <line x1="184" y1="96" x2="224" y2="96" stroke="${readArrowColor}" stroke-width="2" />
+    <text x="38" y="210" fill="${readArrowColor}" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">READS: ${cacheUsed ? `Served from Host SSD Cache` : `Direct from Storage Fabric`}</text>
+    <!-- Write Path -->
+    <line x1="184" y1="140" x2="224" y2="140" stroke="${writeArrowColor}" stroke-width="2" stroke-dasharray="${writeCached ? `none` : `4 3`}" />
+    <line x1="372" y1="116" x2="446" y2="116" stroke="var(--outline)" stroke-width="1.5" />
+    <text x="38" y="232" fill="${writeArrowColor}" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">WRITES: ${writeCached ? `Buffered in Host SSD Cache` : `Bypass Cache → Storage Fabric`}</text>
+  </svg>`;
+}
+
+const diskTiers = [
+  {
+    group: `perf`,
+    name: `Ultra Disk`,
+    media: `NVMe / Sub-ms`,
+    size: `64 TiB`,
+    iops: `160,000`,
+    throughput: `4,000 MB/s`,
+    caching: `None only (Unsupported)`,
+    fit: `SAP HANA, top-tier transactional SQL/Oracle DBs; dynamic IOPS/MBps tuning without VM reboot`
+  },
+  {
+    group: `perf`,
+    name: `Premium SSD v2`,
+    media: `SSD / Sub-ms`,
+    size: `64 TiB`,
+    iops: `80,000`,
+    throughput: `1,200 MB/s`,
+    caching: `None only (Unsupported)`,
+    fit: `IO-intensive enterprise workloads needing independent size, IOPS, and throughput scaling (data disks only)`
+  },
+  {
+    group: `perf`,
+    name: `Premium SSD (v1)`,
+    media: `SSD / Single-digit ms`,
+    size: `32 TiB`,
+    iops: `20,000`,
+    throughput: `900 MB/s`,
+    caching: `ReadOnly, ReadWrite, None`,
+    fit: `Production VMs, SQL data/OS disks; required on all disks for Single-VM 99.9% SLA`
+  },
+  {
+    group: `std`,
+    name: `Standard SSD`,
+    media: `SSD / < 10 ms`,
+    size: `32 TiB`,
+    iops: `6,000`,
+    throughput: `750 MB/s`,
+    caching: `ReadOnly, ReadWrite, None`,
+    fit: `Web servers, lightly used enterprise apps, dev/test needing consistent SSD latency (99.5% Single-VM SLA)`
+  },
+  {
+    group: `std`,
+    name: `Standard HDD`,
+    media: `HDD / High variance`,
+    size: `32 TiB`,
+    iops: `2,000`,
+    throughput: `500 MB/s`,
+    caching: `ReadOnly, ReadWrite, None`,
+    fit: `Backups, archival, non-critical dev/test, infrequent sequential access (95% Single-VM SLA)`
+  }
+];
+
+function filterDiskTiers(group) {
+  state.diskFilter = group;
+  [`all`, `perf`, `std`].forEach(function(g) {
+    const btn = document.getElementById(`disk-filter-` + g);
+    if (btn) btn.classList.toggle(`btn-primary`, g === group);
+  });
+  renderDiskTable();
+}
+
+function renderDiskTable() {
+  const tbody = document.getElementById(`disk-tier-tbody`);
+  if (!tbody) return;
+  const rows = diskTiers.filter(function(d) {
+    return state.diskFilter === `all` || d.group === state.diskFilter;
+  });
+
+  tbody.innerHTML = rows.map(function(d) {
+    return `
+      <tr>
+        <td><strong>${d.name}</strong></td>
+        <td>${d.media}</td>
+        <td class="num">${d.size}</td>
+        <td class="num">${d.iops}</td>
+        <td class="num">${d.throughput}</td>
+        <td class="mono" style="font-size: 0.8125rem;">${d.caching}</td>
+        <td>${d.fit}</td>
+      </tr>
+    `;
+  }).join(``);
+}
+
+// --- SECTION 3: APP SERVICE SCALING & SLOT SWAPS ---
+const aspTiers = {
+  B1: { vcpu: 1, ram: 1.75, maxInst: 3, slots: 0, auto: `Manual only` },
+  S1: { vcpu: 1, ram: 1.75, maxInst: 10, slots: 5, auto: `Autoscale Ready` },
+  P1v3: { vcpu: 2, ram: 8, maxInst: 30, slots: 20, auto: `Autoscale Ready` }
+};
+
+function syncAspFromSlider(val) {
+  const numInput = document.getElementById(`asp-instances-input`);
+  if (numInput) numInput.value = val;
+  updateAspCalculator();
+}
+
+function syncAspFromNumber(val) {
+  const slider = document.getElementById(`asp-instances-slider`);
+  const tierSel = document.getElementById(`asp-tier-select`);
+  const tier = tierSel ? aspTiers[tierSel.value] : aspTiers.S1;
+  let n = parseInt(val, 10);
+  if (isNaN(n) || n < 1) n = 1;
+  if (n > tier.maxInst) n = tier.maxInst;
+  if (slider) slider.value = n;
+  updateAspCalculator();
+}
+
+function updateAspCalculator() {
+  const tierSel = document.getElementById(`asp-tier-select`);
+  const slider = document.getElementById(`asp-instances-slider`);
+  const numInput = document.getElementById(`asp-instances-input`);
+  const maxLabel = document.getElementById(`asp-max-label`);
+  const totalCap = document.getElementById(`asp-total-cap`);
+  const featCap = document.getElementById(`asp-features-cap`);
+
+  if (!tierSel || !slider || !numInput) return;
+  const spec = aspTiers[tierSel.value] || aspTiers.S1;
+
+  slider.max = spec.maxInst;
+  numInput.max = spec.maxInst;
+  if (parseInt(slider.value, 10) > spec.maxInst) {
+    slider.value = spec.maxInst;
+  }
+  if (parseInt(numInput.value, 10) > spec.maxInst) {
+    numInput.value = spec.maxInst;
+  }
+  if (parseInt(numInput.value, 10) < 1) {
+    numInput.value = 1;
+    slider.value = 1;
+  }
+
+  const count = parseInt(slider.value, 10);
+  if (maxLabel) maxLabel.textContent = `Max ` + spec.maxInst;
+  if (totalCap) totalCap.textContent = (count * spec.vcpu) + ` vCPU / ` + (count * spec.ram).toFixed(2).replace(/\.00$/, ``) + ` GB RAM`;
+  if (featCap) featCap.textContent = (spec.slots === 0 ? `No Slots` : spec.slots + ` Slots`) + ` · ` + spec.auto;
+}
+
+const swapSteps = {
+  1: {
+    kicker: `Step 01 — Baseline Traffic & Staging Deployment`,
+    title: `v1.0 serves live users while v2.0 deploys to the Staging slot`,
+    desc: `Both slots share the same App Service Plan worker pool. End users hit app.azurewebsites.net (v1.0) with no disruption while engineers test v2.0 on app-staging.azurewebsites.net.`
+  },
+  2: {
+    kicker: `Step 02 — Apply Production Config & Pre-Warm`,
+    title: `Staging receives Production's slot settings and warms up before receiving traffic`,
+    desc: `Azure applies Production's sticky settings to Staging, restarts Staging workers, and sends HTTP warm-up probes to every instance. If warm-up fails, the swap aborts safely with zero impact on Production.`
+  },
+  3: {
+    kicker: `Step 03 — Atomic Virtual IP (VIP) Exchange`,
+    title: `Front-end router flips VIP bindings instantaneously`,
+    desc: `Once all Staging workers return HTTP 200 OK, Azure swaps the hostnames/VIP routing pointers between the two slots. Existing TCP requests finish cleanly while new requests hit v2.0 with zero cold-start delay.`
+  },
+  4: {
+    kicker: `Step 04 — Post-Swap & Instant Rollback Ready`,
+    title: `v2.0 is live in Production; v1.0 stays warm in Staging`,
+    desc: `v1.0 remains intact and warmed inside the Staging slot. If telemetry shows an issue with v2.0, executing a reverse swap restores v1.0 in seconds.`
+  }
+};
+
+function setSwapStep(step) {
+  state.swapStep = step;
+  for (let i = 1; i <= 4; i++) {
+    const btn = document.getElementById(`swap-step-` + i);
+    if (btn) btn.classList.toggle(`is-active`, i === step);
+  }
+  const info = swapSteps[step];
+  const kicker = document.getElementById(`swap-step-kicker`);
+  const title = document.getElementById(`swap-step-title`);
+  const desc = document.getElementById(`swap-step-desc`);
+  if (kicker) kicker.textContent = info.kicker;
+  if (title) title.textContent = info.title;
+  if (desc) desc.textContent = info.desc;
+
+  renderSwapDiagram();
+}
+
+function stepSwap(delta) {
+  let next = state.swapStep + delta;
+  if (next < 1) next = 4;
+  if (next > 4) next = 1;
+  setSwapStep(next);
+}
+
+function renderSwapDiagram() {
+  const container = document.getElementById(`swap-svg-container`);
+  if (!container) return;
+
+  const s = state.swapStep;
+  const prodVer = s >= 3 ? `v2.0 (NEW LIVE)` : `v1.0 (LIVE)`;
+  const stagVer = s >= 3 ? `v1.0 (WARM BACKUP)` : `v2.0 (STAGING)`;
+  const prodBg = s >= 3 ? `var(--tertiary-container)` : `var(--primary-container)`;
+  const stagBg = s === 2 ? `var(--warning-container)` : `var(--surface-container)`;
+  const vipRouteLeft = s === 3 || s === 4 ? `M 200 72 L 180 120` : `M 200 72 L 180 120`;
+  const arrowNote = s === 1 ? `100% Live Traffic → Production Slot (v1.0)` :
+                    s === 2 ? `Warming Staging Workers + Applying Prod Sticky Settings` :
+                    s === 3 ? `VIP POINTER EXCHANGED — 0 DROPPED REQUESTS` :
+                    `Production = v2.0 · Instant Rollback Available via Staging`;
+
+  container.innerHTML = `
+  <svg class="diagram-svg" viewBox="0 0 680 260" role="img" aria-label="Deployment slot swap state diagram at step ${s}">
+    <!-- Live Users & Router -->
+    <rect x="20" y="20" width="170" height="54" fill="var(--on-surface)" />
+    <text x="34" y="44" fill="var(--background)" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">CLIENT TRAFFIC</text>
+    <text x="34" y="62" fill="var(--surface-container-high)" font-family="IBM Plex Mono, monospace" font-size="10">app.azurewebsites.net</text>
+
+    <rect x="240" y="20" width="420" height="54" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="1.5" />
+    <text x="256" y="43" fill="var(--primary)" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">AZURE FRONT-END VIP ROUTER</text>
+    <text x="256" y="61" fill="var(--on-surface)" font-family="IBM Plex Sans, sans-serif" font-size="12">${arrowNote}</text>
+
+    <line x1="190" y1="47" x2="240" y2="47" stroke="var(--primary)" stroke-width="2" />
+
+    <!-- Routing Line to Production -->
+    <line x1="340" y1="74" x2="180" y2="112" stroke="var(--primary)" stroke-width="2.5" />
+
+    <!-- Production Slot -->
+    <rect x="20" y="112" width="300" height="126" fill="${prodBg}" stroke="var(--primary)" stroke-width="2" />
+    <text x="36" y="136" fill="var(--on-surface)" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">PRODUCTION SLOT</text>
+    <text x="36" y="162" fill="var(--on-surface)" font-family="IBM Plex Sans, sans-serif" font-size="16" font-weight="600">Build: ${prodVer}</text>
+    <text x="36" y="186" fill="var(--on-surface-variant)" font-family="IBM Plex Mono, monospace" font-size="11">Sticky Config: Prod DB &amp; Custom Domain</text>
+    <text x="36" y="218" fill="var(--tertiary)" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">STATUS: SERVING LIVE REQUESTS</text>
+
+    <!-- Swap Arrows in Center -->
+    <text x="330" y="166" fill="${s === 3 ? `var(--primary)` : `var(--on-surface-variant)`}" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600">${s === 3 ? `⇄ VIP` : `⇄`}</text>
+
+    <!-- Staging Slot -->
+    <rect x="360" y="112" width="300" height="126" fill="${stagBg}" stroke="${s === 2 ? `var(--warning)` : `var(--outline)`}" stroke-width="1.5" />
+    <text x="376" y="136" fill="var(--on-surface)" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">STAGING SLOT (app-staging...)</text>
+    <text x="376" y="162" fill="var(--on-surface)" font-family="IBM Plex Sans, sans-serif" font-size="16" font-weight="600">Build: ${stagVer}</text>
+    <text x="376" y="186" fill="var(--on-surface-variant)" font-family="IBM Plex Mono, monospace" font-size="11">${s === 2 ? `Injecting Prod Sticky Config + HTTP Probe` : `Sticky Config: Staging DB`}</text>
+    <text x="376" y="218" fill="var(--on-surface-variant)" font-family="IBM Plex Mono, monospace" font-size="11">${s === 2 ? `WARMING UP: 200 OK` : s >= 3 ? `WARM STANDBY FOR ROLLBACK` : `PRE-SWAP VALIDATION`}</text>
+  </svg>`;
+}
+
+// --- SECTION 4: AZURE CONTAINER INSTANCES ---
+const aciMatrix = {
+  Always: {
+    0: {
+      tag: `Container Restarts`,
+      tagClass: `tag`,
+      boxClass: `callout`,
+      title: `Container restarts continuously`,
+      desc: `With Always, ACI restarts every container regardless of exit code. Ideal for long-running web APIs, background workers, and daemons—not finite batch tasks.`,
+      billing: `Billing: Continues per-second across restarts`
+    },
+    1: {
+      tag: `Container Restarts`,
+      tagClass: `tag tag-warning`,
+      boxClass: `callout is-warning`,
+      title: `Container restarts after crash`,
+      desc: `ACI automatically restarts the failed container inside the group to restore service availability.`,
+      billing: `Billing: Continues per-second across restarts`
+    }
+  },
+  OnFailure: {
+    0: {
+      tag: `Stops Cleanly`,
+      tagClass: `tag tag-positive`,
+      boxClass: `callout is-positive`,
+      title: `Container stops cleanly — no restart`,
+      desc: `Because the process exited with status 0, ACI treats the job as complete and terminates the container without restarting.`,
+      billing: `Billing: Per-second billing STOPS on termination`
+    },
+    1: {
+      tag: `Container Restarts`,
+      tagClass: `tag tag-warning`,
+      boxClass: `callout is-warning`,
+      title: `Container restarts on non-zero failure`,
+      desc: `Because the process exited with an error code, ACI restarts the container to retry the batch or ETL task.`,
+      billing: `Billing: Continues per-second while retrying`
+    }
+  },
+  Never: {
+    0: {
+      tag: `Stops Cleanly`,
+      tagClass: `tag tag-positive`,
+      boxClass: `callout is-positive`,
+      title: `Container terminates once finished`,
+      desc: `The one-off task completed with Exit Code 0 and remains stopped. Logs remain inspectable until the container group is deleted.`,
+      billing: `Billing: Per-second billing STOPS on termination`
+    },
+    1: {
+      tag: `Remains Stopped`,
+      tagClass: `tag tag-error`,
+      boxClass: `callout is-error`,
+      title: `Container stays terminated despite error`,
+      desc: `With Never, ACI does not restart the crashed container. Ideal for single-run CI tests or failure forensics where retries would mask errors.`,
+      billing: `Billing: Per-second billing STOPS on termination`
+    }
+  }
+};
+
+function selectAciPolicy(policy) {
+  state.aciPolicy = policy;
+  [`Always`, `OnFailure`, `Never`].forEach(function(p) {
+    const btn = document.getElementById(`aci-pol-` + p.toLowerCase());
+    const row = document.getElementById(`aci-row-` + p);
+    if (btn) btn.classList.toggle(`btn-primary`, p === policy);
+    if (row) row.classList.toggle(`is-highlighted`, p === policy);
+  });
+  updateAciResult();
+}
+
+function selectAciExit(code) {
+  state.aciExit = code;
+  const b0 = document.getElementById(`aci-exit-0`);
+  const b1 = document.getElementById(`aci-exit-1`);
+  if (b0) b0.classList.toggle(`btn-primary`, code === 0);
+  if (b1) b1.classList.toggle(`btn-primary`, code !== 0);
+  updateAciResult();
+}
+
+function updateAciResult() {
+  const res = aciMatrix[state.aciPolicy][state.aciExit];
+  const box = document.getElementById(`aci-result-box`);
+  const kicker = document.getElementById(`aci-result-kicker`);
+  const tag = document.getElementById(`aci-result-tag`);
+  const title = document.getElementById(`aci-result-title`);
+  const desc = document.getElementById(`aci-result-desc`);
+  const bill = document.getElementById(`aci-result-billing`);
+
+  if (box) box.className = res.boxClass;
+  if (kicker) kicker.textContent = state.aciPolicy + ` + Exit Code ` + (state.aciExit === 0 ? `0` : `≠ 0`);
+  if (tag) {
+    tag.className = res.tagClass;
+    tag.textContent = res.tag;
+  }
+  if (title) title.textContent = res.title;
+  if (desc) desc.textContent = res.desc;
+  if (bill) bill.textContent = res.billing;
+}
+
+// --- SECTION 5: CLI & POWERSHELL SYNTAX REFERENCE ---
+const commandEntries = [
+  {
+    id: `cmd-vm-zone`,
+    category: `vm`,
+    title: `Provision Virtual Machine in an Availability Zone`,
+    note: `Deploys an Ubuntu VM directly into Zone 1 with Standard SKU public IP (required for zonal deployments).`,
+    cli: `az vm create \\
+  --resource-group rg-compute \\
+  --name vm-web-01 \\
+  --image Ubuntu2204 \\
+  --size Standard_D2s_v3 \\
+  --zone 1 \\
+  --public-ip-sku Standard \\
+  --admin-username azureuser \\
+  --generate-ssh-keys`,
+    ps: `New-AzVM \`
+  -ResourceGroupName "rg-compute" \`
+  -Name "vm-web-01" \`
+  -Location "eastus" \`
+  -Image "Ubuntu2204" \`
+  -Size "Standard_D2s_v3" \`
+  -Zone "1"`
+  },
+  {
+    id: `cmd-avset-create`,
+    category: `avset`,
+    title: `Create an Availability Set (Fault & Update Domains)`,
+    note: `Sets rack-level isolation (up to 3 Fault Domains) and rolling maintenance groups (up to 20 Update Domains). Must use Aligned SKU for Managed Disks.`,
+    cli: `az vm availability-set create \\
+  --resource-group rg-compute \\
+  --name avset-web \\
+  --platform-fault-domain-count 2 \\
+  --platform-update-domain-count 5`,
+    ps: `New-AzAvailabilitySet \`
+  -ResourceGroupName "rg-compute" \`
+  -Name "avset-web" \`
+  -Location "eastus" \`
+  -Sku Aligned \`
+  -PlatformFaultDomainCount 2 \`
+  -PlatformUpdateDomainCount 5`
+  },
+  {
+    id: `cmd-vm-avset`,
+    category: `avset`,
+    title: `Deploy Virtual Machine into an Availability Set`,
+    note: `VMs can only join an Availability Set at creation time—existing VMs must be recreated to join.`,
+    cli: `az vm create \\
+  --resource-group rg-compute \\
+  --name vm-app-01 \\
+  --availability-set avset-web \\
+  --image Win2022Datacenter \\
+  --size Standard_D2s_v3 \\
+  --admin-username azureadmin`,
+    ps: `$avSet = Get-AzAvailabilitySet -ResourceGroupName "rg-compute" -Name "avset-web"
+New-AzVM \`
+  -ResourceGroupName "rg-compute" \`
+  -Name "vm-app-01" \`
+  -Location "eastus" \`
+  -AvailabilitySetName $avSet.Name \`
+  -Size "Standard_D2s_v3"`
+  },
+  {
+    id: `cmd-disk-attach`,
+    category: `vm`,
+    title: `Attach Managed Data Disk with ReadOnly Host Caching`,
+    note: `Attaches a 128 GiB Premium SSD data disk configured with ReadOnly caching (recommended for SQL Server data files).`,
+    cli: `az vm disk attach \\
+  --resource-group rg-compute \\
+  --vm-name vm-sql-01 \\
+  --name disk-sqldata-01 \\
+  --size-gb 128 \\
+  --sku Premium_LRS \\
+  --caching ReadOnly \\
+  --new`,
+    ps: `$vm = Get-AzVM -ResourceGroupName "rg-compute" -Name "vm-sql-01"
+Add-AzVMDataDisk -VM $vm -Name "disk-sqldata-01" \`
+  -CreateOption Empty -DiskSizeInGB 128 \`
+  -Lun 0 -StorageAccountType Premium_LRS -Caching ReadOnly
+Update-AzVM -ResourceGroupName "rg-compute" -VM $vm`
+  },
+  {
+    id: `cmd-asp-scale`,
+    category: `app`,
+    title: `Scale Up & Scale Out an App Service Plan`,
+    note: `Upgrades the plan SKU to Premium v3 (Scale Up) and sets worker instance count to 3 (Scale Out).`,
+    cli: `az appservice plan update \\
+  --resource-group rg-web \\
+  --name asp-prod-01 \\
+  --sku P1v3 \\
+  --number-of-workers 3`,
+    ps: `Set-AzAppServicePlan \`
+  -ResourceGroupName "rg-web" \`
+  -Name "asp-prod-01" \`
+  -Tier "PremiumV3" \`
+  -WorkerSize "Small" \`
+  -NumberofWorkers 3`
+  },
+  {
+    id: `cmd-slot-swap`,
+    category: `app`,
+    title: `Create & Swap App Service Deployment Slots`,
+    note: `Creates a staging slot (requires S1+ tier) and executes a zero-downtime swap into the production slot.`,
+    cli: `az webapp deployment slot create \\
+  --resource-group rg-web \\
+  --name app-az104-demo \\
+  --slot staging
+
+az webapp deployment slot swap \\
+  --resource-group rg-web \\
+  --name app-az104-demo \\
+  --slot staging \\
+  --target-slot production`,
+    ps: `New-AzWebAppSlot \`
+  -ResourceGroupName "rg-web" \`
+  -Name "app-az104-demo" \`
+  -Slot "staging"
+
+Switch-AzWebAppSlot \`
+  -ResourceGroupName "rg-web" \`
+  -Name "app-az104-demo" \`
+  -SourceSlotName "staging" \`
+  -DestinationSlotName "production"`
+  },
+  {
+    id: `cmd-aci-create`,
+    category: `aci`,
+    title: `Deploy Azure Container Instance with Port & Restart Policy`,
+    note: `Provisions a serverless container exposing TCP port 80 on a public FQDN with OnFailure restart behavior.`,
+    cli: `az container create \\
+  --resource-group rg-containers \\
+  --name aci-worker-01 \\
+  --image mcr.microsoft.com/azuredocs/aci-helloworld \\
+  --dns-name-label aci-az104-demo \\
+  --ports 80 \\
+  --cpu 1 --memory 1.5 \\
+  --restart-policy OnFailure`,
+    ps: `New-AzContainerGroup \`
+  -ResourceGroupName "rg-containers" \`
+  -Name "aci-worker-01" \`
+  -Location "eastus" \`
+  -Image "mcr.microsoft.com/azuredocs/aci-helloworld" \`
+  -DnsNameLabel "aci-az104-demo" \`
+  -Port @(80) \`
+  -RestartPolicy OnFailure`
+  }
+];
+
+function escapeHtml(str) {
+  return str
+    .replace(/&/g, `&amp;`)
+    .replace(/</g, `&lt;`)
+    .replace(/>/g, `&gt;`);
+}
+
+function renderCommandMatrix() {
+  const catSel = document.getElementById(`cmd-category-select`);
+  const shellSel = document.getElementById(`cmd-shell-select`);
+  const searchInp = document.getElementById(`cmd-search-input`);
+  const listEl = document.getElementById(`cmd-matrix-list`);
+
+  if (!listEl) return;
+
+  const cat = catSel ? catSel.value : `all`;
+  const shell = shellSel ? shellSel.value : `both`;
+  const q = searchInp ? searchInp.value.trim().toLowerCase() : ``;
+
+  const filtered = commandEntries.filter(function(item) {
+    const matchCat = (cat === `all` || item.category === cat);
+    if (!matchCat) return false;
+    if (!q) return true;
+    const haystack = (item.title + ` ` + item.note + ` ` + item.cli + ` ` + item.ps).toLowerCase();
+    return haystack.indexOf(q) !== -1;
+  });
+
+  if (filtered.length === 0) {
+    listEl.innerHTML = `
+      <div class="callout is-warning">
+        <p class="label">No Matching Commands</p>
+        <p class="subhead">No syntax entries match "` + escapeHtml(q) + `"</p>
+        <p class="helper">Clear the filter input or choose "All Compute Resources" to view all CLI and PowerShell commands.</p>
+      </div>`;
+    return;
+  }
+
+  const gridClass = shell === `both` ? `cmd-grid` : `cmd-grid is-single`;
+
+  listEl.innerHTML = filtered.map(function(item) {
+    const cliBlock = (shell === `both` || shell === `cli`) ? `
+      <div class="code-panel">
+        <div class="code-header">
+          <span class="code-lang">Azure CLI (az)</span>
+          <button type="button" class="copy-btn" onclick="copyCommand(this, '` + item.id + `', 'cli')">Copy CLI</button>
+        </div>
+        <pre>` + escapeHtml(item.cli) + `</pre>
+      </div>` : ``;
+
+    const psBlock = (shell === `both` || shell === `ps`) ? `
+      <div class="code-panel">
+        <div class="code-header">
+          <span class="code-lang">Azure PowerShell (Az)</span>
+          <button type="button" class="copy-btn" onclick="copyCommand(this, '` + item.id + `', 'ps')">Copy Az</button>
+        </div>
+        <pre>` + escapeHtml(item.ps) + `</pre>
+      </div>` : ``;
+
+    return `
+      <article class="cmd-row">
+        <div style="display: grid; gap: var(--space-xs);">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <h3 class="subhead">` + escapeHtml(item.title) + `</h3>
+            <span class="tag">` + item.category.toUpperCase() + `</span>
+          </div>
+          <p class="helper">` + escapeHtml(item.note) + `</p>
+        </div>
+        <div class="` + gridClass + `">
+          ` + cliBlock + psBlock + `
+        </div>
+      </article>`;
+  }).join(``);
+}
+
+function copyCommand(btn, id, lang) {
+  const entry = commandEntries.find(function(c) { return c.id === id; });
+  if (!entry) return;
+  const text = lang === `cli` ? entry.cli : entry.ps;
+  const originalLabel = lang === `cli` ? `Copy CLI` : `Copy Az`;
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function() {
+      btn.classList.add(`is-copied`);
+      btn.textContent = `Copied`;
+      setTimeout(function() {
+        btn.classList.remove(`is-copied`);
+        btn.textContent = originalLabel;
+      }, 1600);
+    }).catch(function() {
+      fallbackCopy(text, btn, originalLabel);
+    });
+  } else {
+    fallbackCopy(text, btn, originalLabel);
+  }
+}
+
+function fallbackCopy(text, btn, originalLabel) {
+  const ta = document.createElement(`textarea`);
+  ta.value = text;
+  ta.style.position = `fixed`;
+  ta.style.opacity = `0`;
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand(`copy`);
+    btn.classList.add(`is-copied`);
+    btn.textContent = `Copied`;
+    setTimeout(function() {
+      btn.classList.remove(`is-copied`);
+      btn.textContent = originalLabel;
+    }, 1600);
+  } catch (e) {
+    btn.textContent = `Select Text`;
+  }
+  document.body.removeChild(ta);
+}
+
+// Initialize all interactive views on load
+function initPage() {
+  updateHaView();
+  selectCacheProfile(`os`);
+  renderDiskTable();
+  updateAspCalculator();
+  setSwapStep(1);
+  updateAciResult();
+  renderCommandMatrix();
+}
+
+document.addEventListener(`DOMContentLoaded`, initPage);
+</script>
+ </body>
+</html>

@@ -1,0 +1,299 @@
+{
+  "quiz": [
+    {
+      "type": "multiple_choice",
+      "question": "An administrator attempts to resize an Azure Virtual Machine to a larger VM series, but the Azure Portal indicates that the selected size is currently unavailable. What action must be performed first to allow selecting the new VM series?",
+      "answerOptions": [
+        {
+          "text": "Deallocate the virtual machine so it can be redeployed onto a physical hardware cluster that supports the target VM size.",
+          "isCorrect": true,
+          "rationale": "Resizing across different hardware families often requires moving the VM to a cluster supporting that hardware, which is accomplished by deallocating the VM first."
+        },
+        {
+          "text": "Convert the VM's operating system disk from Managed Disk storage to an Unmanaged Blob storage account.",
+          "isCorrect": false,
+          "rationale": "Disk management type does not override physical host hardware constraints when changing VM CPU and memory families."
+        },
+        {
+          "text": "Detach all data disks from the VM before executing the resize command.",
+          "isCorrect": false,
+          "rationale": "Attached data disks move with the VM configuration and do not block host allocation across supported hardware series."
+        },
+        {
+          "text": "Recreate the virtual network interface card (NIC) to support higher network throughput.",
+          "isCorrect": false,
+          "rationale": "Network interface configuration does not alter the physical hardware pool available to the host hypervisor."
+        }
+      ],
+      "hint": "Consider how hardware allocation changes when a target VM size is not available on the current physical host cluster."
+    },
+    {
+      "type": "multiple_choice",
+      "question": "In an Azure Availability Set, how does Azure protect virtual machines against simultaneous physical hardware failures within a single data center?",
+      "answerOptions": [
+        {
+          "text": "By distributing VM instances across distinct Fault Domains that use separate power sources and network switches.",
+          "isCorrect": true,
+          "rationale": "Fault domains isolate virtual machines across distinct physical hardware, power, and networking infrastructure to guard against single points of hardware failure."
+        },
+        {
+          "text": "By deploying VM instances across physically separate data center buildings in different geographical zones.",
+          "isCorrect": false,
+          "rationale": "Deploying across separate buildings or zones within a region describes Availability Zones rather than Availability Sets."
+        },
+        {
+          "text": "By placing VM instances into separate Update Domains to prevent simultaneous OS reboots during scheduled maintenance.",
+          "isCorrect": false,
+          "rationale": "Update domains protect against planned maintenance reboots rather than unplanned physical hardware or power outages."
+        },
+        {
+          "text": "By continuously replicating the underlying disk state across separate storage accounts in real time.",
+          "isCorrect": false,
+          "rationale": "Disk replication ensures data redundancy but does not manage VM compute placement across distinct physical server racks."
+        }
+      ],
+      "hint": "Distinguish between planned maintenance grouping and physical hardware infrastructure isolation within a single data center."
+    },
+    {
+      "type": "multiple_choice",
+      "question": "An organization requires high availability for an enterprise application, specifically protecting it against an outage of an entire data center facility within an Azure region. Which deployment model best satisfies this requirement?",
+      "answerOptions": [
+        {
+          "text": "Deploying virtual machine instances across multiple Availability Zones within the target region.",
+          "isCorrect": true,
+          "rationale": "Availability Zones are unique physical locations with independent power, cooling, and networking within an Azure region, guarding against whole-datacenter failures."
+        },
+        {
+          "text": "Configuring a single Availability Set with maximum Update Domains.",
+          "isCorrect": false,
+          "rationale": "Availability Sets operate within a single data center facility and cannot protect against facility-wide disaster outages."
+        },
+        {
+          "text": "Placing all virtual machines into a Virtual Machine Scale Set limited to a single fault domain.",
+          "isCorrect": false,
+          "rationale": "Restricting a scale set to a single fault domain creates a single point of failure on the host hardware."
+        },
+        {
+          "text": "Enabling auto-scaling on an isolated App Service Plan in a single availability zone.",
+          "isCorrect": false,
+          "rationale": "Auto-scaling adds compute instances to handle load but does not provide multi-building facility fault tolerance if confined to one zone."
+        }
+      ],
+      "hint": "Identify the architectural boundary in Azure that offers physically separate buildings with independent utilities within the same region."
+    },
+    {
+      "type": "multiple_select",
+      "question": "Which of the following are key operational features provided by Azure Virtual Machine Scale Sets (VMSS)?",
+      "answerOptions": [
+        {
+          "text": "Automatic scaling of identical VM instances based on metrics, schedules, or custom rules.",
+          "isCorrect": true,
+          "rationale": "VMSS natively supports metric-based and schedule-based autoscaling to automatically adjust compute instance counts to meet demand."
+        },
+        {
+          "text": "Integrated distribution of VM instances across Availability Zones or Fault Domains.",
+          "isCorrect": true,
+          "rationale": "Scale sets naturally integrate with Azure high-availability models by spreading instances across domains or zones to ensure fault tolerance."
+        },
+        {
+          "text": "Automatic code compilation and serverless deployment without configuring underlying OS images.",
+          "isCorrect": false,
+          "rationale": "Serverless application execution and direct code deployment are features of Platform-as-a-Service (PaaS) offerings like App Service rather than VMSS."
+        },
+        {
+          "text": "Live migration of unmanaged storage disks across different Azure subscriptions during scale-in events.",
+          "isCorrect": false,
+          "rationale": "Scale-in events terminate VM instances rather than migrating unmanaged disks across subscription boundaries."
+        }
+      ],
+      "hint": "Identify capabilities designed specifically for managing groups of load-balanced, identical Infrastructure-as-a-Service (IaaS) virtual machines.",
+      "hasAllOfTheAbove": false,
+      "hasNoneOfTheAbove": false
+    },
+    {
+      "type": "multiple_choice",
+      "question": "What component in Azure App Service defines the compute resources, location, and pricing tier for web applications hosted within it?",
+      "answerOptions": [
+        {
+          "text": "App Service Plan",
+          "isCorrect": true,
+          "rationale": "An App Service Plan defines the region, instance count, size, and pricing tier that back the hosted web applications."
+        },
+        {
+          "text": "Container Instance Group",
+          "isCorrect": false,
+          "rationale": "Container Instance Groups are serverless container hosts rather than the configuration container for App Service web apps."
+        },
+        {
+          "text": "Virtual Machine Scale Set",
+          "isCorrect": false,
+          "rationale": "Scale sets are an IaaS feature providing identical virtual machines, distinct from the PaaS App Service abstraction."
+        },
+        {
+          "text": "Network Security Group",
+          "isCorrect": false,
+          "rationale": "Network Security Groups filter network traffic to Azure resources but do not provide compute hardware or app hosting environments."
+        }
+      ],
+      "hint": "Recall which resource acts as the underlying server farm host configuration for App Service web apps."
+    },
+    {
+      "type": "multiple_choice",
+      "question": "An IT team needs to test a new build of a web application in Azure App Service and then swap it to production without causing application downtime or losing state settings. Which feature should they implement?",
+      "answerOptions": [
+        {
+          "text": "Deployment Slots",
+          "isCorrect": true,
+          "rationale": "Deployment slots allow hosting warm staging environments with separate URLs that can be swapped into production seamlessly with zero downtime."
+        },
+        {
+          "text": "Availability Sets",
+          "isCorrect": false,
+          "rationale": "Availability sets are used to manage VM host hardware distribution in IaaS, not web app deployment workflow staging."
+        },
+        {
+          "text": "User-Defined Routes",
+          "isCorrect": false,
+          "rationale": "User-defined routes direct virtual network traffic flows rather than managing application version deployment swaps."
+        },
+        {
+          "text": "Traffic Manager Endpoint Monitoring",
+          "isCorrect": false,
+          "rationale": "Traffic Manager handles DNS-level routing across endpoints but is not the native App Service slot feature for staging zero-downtime swaps."
+        }
+      ],
+      "hint": "Look for the App Service feature that allows hosting staging environments alongside production for zero-downtime swapping."
+    },
+    {
+      "type": "multiple_select",
+      "question": "Which of the following scenarios represent ideal use cases for Azure Container Instances (ACI)?",
+      "answerOptions": [
+        {
+          "text": "Executing rapid, short-lived batch jobs without needing to provision or manage virtual machine infrastructure.",
+          "isCorrect": true,
+          "rationale": "ACI provides fast startup times and serverless container billing, making it ideal for isolated, short-duration processing tasks."
+        },
+        {
+          "text": "Provisioning event-driven, containerized microservice bursts alongside orchestrators like Azure Kubernetes Service.",
+          "isCorrect": true,
+          "rationale": "ACI can act as virtual nodes for orchestrators to handle sudden bursts of container workload demand without pre-allocating VM nodes."
+        },
+        {
+          "text": "Hosting complex multi-tier applications requiring custom OS kernel extensions and persistent local disk state across reboots.",
+          "isCorrect": false,
+          "rationale": "ACI provides containerized isolation rather than low-level kernel modification or dedicated hardware disk state management."
+        },
+        {
+          "text": "Replacing standard Active Directory Domain Controllers running legacy Windows service dependencies.",
+          "isCorrect": false,
+          "rationale": "Domain controllers require full persistent OS environments and domain identity integration typically provided by virtual machines."
+        }
+      ],
+      "hint": "Consider the serverless, lightweight nature of container execution in ACI compared to full virtual machines or complex orchestrators.",
+      "hasAllOfTheAbove": false,
+      "hasNoneOfTheAbove": false
+    },
+    {
+      "type": "multiple_choice",
+      "question": "How does vertical scaling (scale up) differ from horizontal scaling (scale out) when adjusting an Azure App Service Plan?",
+      "answerOptions": [
+        {
+          "text": "Vertical scaling changes the hardware capacity (CPU, memory, disk) of the host instances, whereas horizontal scaling increases the number of running instances.",
+          "isCorrect": true,
+          "rationale": "Scaling up changes the tier or machine performance size, while scaling out adds additional VM instances to share the web traffic load."
+        },
+        {
+          "text": "Vertical scaling distributes app instances across multiple regions, whereas horizontal scaling shifts instances between update domains.",
+          "isCorrect": false,
+          "rationale": "Regional distribution involves global load balancing services, not standard App Service Plan instance scaling."
+        },
+        {
+          "text": "Vertical scaling can only be triggered manually, whereas horizontal scaling requires third-party automation tools.",
+          "isCorrect": false,
+          "rationale": "Both scaling directions can be configured within Azure using native controls and metric rules."
+        },
+        {
+          "text": "Vertical scaling creates deployment slots, whereas horizontal scaling migrates the web application to a new subscription.",
+          "isCorrect": false,
+          "rationale": "Deployment slots are staging features independent of scale actions, and scaling does not transfer subscription ownership."
+        }
+      ],
+      "hint": "Focus on the fundamental difference between altering individual instance specs versus changing instance count."
+    },
+    {
+      "type": "multiple_choice",
+      "question": "When attaching a Data Disk to an Azure Virtual Machine, what distinguishes it from the VM's OS Disk and Temporary Disk?",
+      "answerOptions": [
+        {
+          "text": "It persists independently of VM host reboots and is designated specifically for storing application files and data.",
+          "isCorrect": true,
+          "rationale": "Data disks are persistent managed disks attached to store non-OS application data safely across lifecycle events."
+        },
+        {
+          "text": "It contains the boot volume, system partition, and operating system binaries required to boot the VM.",
+          "isCorrect": false,
+          "rationale": "The OS disk, not a data disk, holds the system boot volume and operating system files."
+        },
+        {
+          "text": "It resides on the physical host server's local drive and loses all data whenever the VM is moved or deallocated.",
+          "isCorrect": false,
+          "rationale": "Temporary disks reside on local host storage and risk data loss on migration, whereas managed data disks use durable Azure storage."
+        },
+        {
+          "text": "It cannot be backed up using Azure Backup once mounted inside the virtual machine operating system.",
+          "isCorrect": false,
+          "rationale": "Azure VM Backup natively captures persistent attached data disks alongside the OS disk."
+        }
+      ],
+      "hint": "Differentiate between OS boot volumes, temporary local drives, and persistent data storage."
+    },
+    {
+      "type": "multiple_select",
+      "question": "Which of the following statements are accurate regarding Azure Backup protection for Azure Virtual Machines?",
+      "answerOptions": [
+        {
+          "text": "Azure Backup allows defining backup policies to control restore point frequency and retention ranges.",
+          "isCorrect": true,
+          "rationale": "Backup policies standardize snapshot frequency and retention schedules across targeted virtual machines."
+        },
+        {
+          "text": "Backups can be taken while virtual machines are actively running without requiring full VM shutdown.",
+          "isCorrect": true,
+          "rationale": "Azure Backup integrates with OS snapshot extensions to capture application-consistent or crash-consistent backups live."
+        },
+        {
+          "text": "Restoring an Azure VM from backup automatically re-registers and purchases new OS licenses from Azure Marketplace.",
+          "isCorrect": false,
+          "rationale": "Restores utilize the existing licensing model and disk images without purchasing duplicate Marketplace license rights."
+        },
+        {
+          "text": "Azure Backup only protects OS disks and automatically excludes attached data disks from snapshot jobs.",
+          "isCorrect": false,
+          "rationale": "Azure VM backup protects the entire VM configuration, including all attached persistent data disks by default."
+        }
+      ],
+      "hint": "Think about consistency levels, backup scheduling policies, and disk inclusion during Azure VM backup routines.",
+      "hasAllOfTheAbove": false,
+      "hasNoneOfTheAbove": false
+    }
+  ],
+  "topics": {
+    "covered": [
+      "Azure Virtual Machine Resizing Constraints",
+      "Virtual Machine High Availability with Availability Sets and Zones",
+      "Azure Virtual Machine Scale Sets (VMSS)",
+      "Azure App Service Plans and Scaling",
+      "App Service Deployment Slots",
+      "Azure Container Instances (ACI)",
+      "Azure VM Storage and Data Disks",
+      "Azure Virtual Machine Backup and Recovery"
+    ],
+    "followUp": [
+      "Azure Network Security Groups and Subnet Routing",
+      "Azure Load Balancer and Application Gateway Configuration",
+      "Microsoft Entra ID and Azure RBAC Management",
+      "Azure Storage Account Security and Blob Policies",
+      "Azure Monitor and Alerting Strategies"
+    ]
+  }
+}

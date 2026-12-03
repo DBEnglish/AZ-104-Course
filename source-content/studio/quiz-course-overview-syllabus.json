@@ -1,0 +1,292 @@
+{
+  "quiz": [
+    {
+      "type": "multiple_choice",
+      "question": "According to the AZ-104 course syllabus, which learning path contains the largest number of modules?",
+      "answerOptions": [
+        {
+          "text": "AZ-104: Configure and manage virtual networks for Azure administrators",
+          "isCorrect": true,
+          "rationale": "The syllabus explicitly allocates 8 modules to configuring and managing virtual networks, making it the largest learning path by module count."
+        },
+        {
+          "text": "AZ-104: Manage identities and governance in Azure",
+          "isCorrect": false,
+          "rationale": "This learning path consists of 6 modules, which is fewer than the 8 modules assigned to virtual networking."
+        },
+        {
+          "text": "AZ-104: Deploy and manage Azure compute resources",
+          "isCorrect": false,
+          "rationale": "The compute learning path comprises 5 modules, whereas virtual networks contains 8."
+        },
+        {
+          "text": "AZ-104: Implement and manage storage in Azure",
+          "isCorrect": false,
+          "rationale": "The storage learning path contains 4 modules, which is half the number in the virtual networking path."
+        }
+      ],
+      "hint": "Identify which learning path has eight modules assigned to it in the syllabus."
+    },
+    {
+      "type": "multiple_select",
+      "question": "An IT professional preparing to take the AZ-104 Microsoft Azure Administrator course should possess prior foundational knowledge in which of the following areas?",
+      "answerOptions": [
+        {
+          "text": "On-premises virtualization technologies such as VMs, virtual networking, and virtual hard disks",
+          "isCorrect": true,
+          "rationale": "On-premises virtualization experience provides essential context for understanding cloud-based compute and network abstraction."
+        },
+        {
+          "text": "Active Directory concepts including users, groups, and role-based access control",
+          "isCorrect": true,
+          "rationale": "Familiarity with directory identity structures prepares administrators to manage Microsoft Entra ID and Azure RBAC effectively."
+        },
+        {
+          "text": "Network configurations including TCP/IP, DNS, VPNs, and firewalls",
+          "isCorrect": true,
+          "rationale": "Foundational networking knowledge is required to properly configure hybrid connectivity, routing, and network security in Azure."
+        },
+        {
+          "text": "Quantum computing algorithm design and compiler optimizations",
+          "isCorrect": false,
+          "rationale": "Quantum computing is a specialized topic and is not listed among the foundational prerequisites for an Azure Administrator."
+        }
+      ],
+      "hint": "Review the prerequisite skills listed in the course overview for incoming Azure Administrators.",
+      "hasAllOfTheAbove": false,
+      "hasNoneOfTheAbove": false
+    },
+    {
+      "type": "multiple_choice",
+      "question": "In the AZ-104 video series, which episode specifically addresses Azure Policy initiatives?",
+      "answerOptions": [
+        {
+          "text": "Episode 5",
+          "isCorrect": true,
+          "rationale": "Episode 5 is explicitly titled 'Azure Policy initiatives' in the course playlist."
+        },
+        {
+          "text": "Episode 2",
+          "isCorrect": false,
+          "rationale": "Episode 2 covers 'Understand Microsoft Entra ID' rather than policy initiatives."
+        },
+        {
+          "text": "Episode 9",
+          "isCorrect": false,
+          "rationale": "Episode 9 focuses on configuring network security groups."
+        },
+        {
+          "text": "Episode 14",
+          "isCorrect": false,
+          "rationale": "Episode 14 provides an introduction to Azure Application Gateway."
+        }
+      ],
+      "hint": "This topic appears early in the series, right after describing core architectural components."
+    },
+    {
+      "type": "multiple_select",
+      "question": "Which tools are covered in Episode 7 of the AZ-104 video series for configuring Azure resources?",
+      "answerOptions": [
+        {
+          "text": "Azure Portal",
+          "isCorrect": true,
+          "rationale": "The Azure Portal provides a web-based graphical user interface for administrative tasks."
+        },
+        {
+          "text": "PowerShell",
+          "isCorrect": true,
+          "rationale": "PowerShell provides task-based command-line scripting capabilities for managing Azure infrastructure."
+        },
+        {
+          "text": "Azure CLI",
+          "isCorrect": true,
+          "rationale": "The Azure CLI offers cross-platform command-line tools for automating resource administration."
+        },
+        {
+          "text": "SQL Server Management Studio",
+          "isCorrect": false,
+          "rationale": "SQL Server Management Studio is a database utility rather than one of the core general management interfaces highlighted in Episode 7."
+        }
+      ],
+      "hint": "Episode 7 focuses on the main graphical and command-line interfaces used to manage Azure."
+    },
+    {
+      "type": "multiple_choice",
+      "question": "How many modules comprise the learning path 'AZ-104: Monitor and back up Azure resources' in the Microsoft Azure Administrator course syllabus?",
+      "answerOptions": [
+        {
+          "text": "3 Modules",
+          "isCorrect": true,
+          "rationale": "The monitoring and backup learning path is listed with exactly 3 modules in the syllabus."
+        },
+        {
+          "text": "4 Modules",
+          "isCorrect": false,
+          "rationale": "Four modules make up the storage learning path, not the monitoring and backup path."
+        },
+        {
+          "text": "6 Modules",
+          "isCorrect": false,
+          "rationale": "Six modules make up the identities and governance learning path."
+        },
+        {
+          "text": "8 Modules",
+          "isCorrect": false,
+          "rationale": "Eight modules make up the virtual networking learning path."
+        }
+      ],
+      "hint": "This is the final learning path listed in the syllabus and has fewer modules than the storage or compute paths."
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Which Azure service is featured in Episode 24 of the AZ-104 video series?",
+      "answerOptions": [
+        {
+          "text": "Azure Container Instances",
+          "isCorrect": true,
+          "rationale": "Episode 24 is titled 'Configure Azure Container Instances' and focuses on container deployment."
+        },
+        {
+          "text": "Azure App Service plans",
+          "isCorrect": false,
+          "rationale": "Azure App Service plans are covered earlier in Episode 22."
+        },
+        {
+          "text": "Azure Virtual Network peering",
+          "isCorrect": false,
+          "rationale": "Virtual Network peering is a networking topic covered in Episode 11."
+        },
+        {
+          "text": "Azure Load Balancer",
+          "isCorrect": false,
+          "rationale": "Azure Load Balancer is a network traffic management topic covered in Episode 13."
+        }
+      ],
+      "hint": "This episode focuses on container hosting options following the App Service episodes."
+    },
+    {
+      "type": "multiple_select",
+      "question": "Which of the following topics are covered as part of network traffic management and routing in Episodes 12 through 14 of the course?",
+      "answerOptions": [
+        {
+          "text": "User-defined routes for controlling traffic flow",
+          "isCorrect": true,
+          "rationale": "Episode 12 details managing and controlling traffic flow in Azure deployments using routes."
+        },
+        {
+          "text": "Azure Load Balancer",
+          "isCorrect": true,
+          "rationale": "Episode 13 introduces Azure Load Balancer for distributing inbound traffic."
+        },
+        {
+          "text": "Azure Application Gateway",
+          "isCorrect": true,
+          "rationale": "Episode 14 introduces Azure Application Gateway for web traffic load balancing."
+        },
+        {
+          "text": "Azure Storage Blob access tiers",
+          "isCorrect": false,
+          "rationale": "Blob access tiers relate to storage data lifecycles rather than network traffic routing."
+        }
+      ],
+      "hint": "Look for services responsible for directing, routing, and balancing network traffic."
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Which episode in the AZ-104 video series specifically demonstrates how to protect virtual machines using Azure Backup?",
+      "answerOptions": [
+        {
+          "text": "Episode 26",
+          "isCorrect": true,
+          "rationale": "Episode 26 is titled 'Protect your virtual machines by using Azure Backup'."
+        },
+        {
+          "text": "Episode 20",
+          "isCorrect": false,
+          "rationale": "Episode 20 introduces Azure virtual machines, not backup protection."
+        },
+        {
+          "text": "Episode 22",
+          "isCorrect": false,
+          "rationale": "Episode 22 covers configuring Azure App Service plans."
+        },
+        {
+          "text": "Episode 28",
+          "isCorrect": false,
+          "rationale": "Episode 28 focuses on incident response with alerting in Azure Monitor."
+        }
+      ],
+      "hint": "This episode comes right after the introductory video on Azure Backup."
+    },
+    {
+      "type": "multiple_select",
+      "question": "What primary operational responsibilities define the Azure Administrator role according to the course audience profile?",
+      "answerOptions": [
+        {
+          "text": "Provisioning, sizing, monitoring, and adjusting cloud resources as appropriate",
+          "isCorrect": true,
+          "rationale": "Resource allocation and performance adjustment are key elements of the administrator role."
+        },
+        {
+          "text": "Implementing, managing, and monitoring identity, governance, storage, compute, and virtual networks",
+          "isCorrect": true,
+          "rationale": "These five foundational areas represent the primary scope of cloud infrastructure managed by an Azure Administrator."
+        },
+        {
+          "text": "Designing physical motherboard circuits for cloud datacenter servers",
+          "isCorrect": false,
+          "rationale": "Hardware circuit design is outside the software and cloud administration domain."
+        },
+        {
+          "text": "Authoring custom low-level operating system kernel drivers in C",
+          "isCorrect": false,
+          "rationale": "Writing OS kernel code is a systems software development task rather than an administrative operational responsibility."
+        }
+      ],
+      "hint": "Focus on administrative tasks related to sizing, monitoring, and managing cloud infrastructure components."
+    },
+    {
+      "type": "multiple_choice",
+      "question": "What is the total number of videos included in the AZ-104: Azure Administrator playlist provided by Microsoft Learn on YouTube?",
+      "answerOptions": [
+        {
+          "text": "30 videos",
+          "isCorrect": true,
+          "rationale": "The YouTube playlist metadata explicitly specifies a total of 30 videos."
+        },
+        {
+          "text": "20 videos",
+          "isCorrect": false,
+          "rationale": "20 is lower than the actual 30-video count of the playlist."
+        },
+        {
+          "text": "4 videos",
+          "isCorrect": false,
+          "rationale": "4 refers to the 4-day length of the instructor-led course, not the video count."
+        },
+        {
+          "text": "15 videos",
+          "isCorrect": false,
+          "rationale": "15 represents only half of the complete 30-video playlist."
+        }
+      ],
+      "hint": "Check the playlist details listed at the beginning of the YouTube source context."
+    }
+  ],
+  "topics": {
+    "covered": [
+      "AZ-104 Course Structure and Syllabus Overview",
+      "Azure Administrator Role Definition and Prerequisites",
+      "Azure Resource Management Interfaces",
+      "Azure Network Routing and Load Balancing Services",
+      "Azure Compute, Storage, and Backup Course Modules"
+    ],
+    "followUp": [
+      "Microsoft Entra ID and Azure RBAC Implementation",
+      "Azure Network Security Groups and Network Watcher",
+      "Azure Storage Accounts and Blob Access Tiers",
+      "Azure App Service and Container Instances",
+      "Azure Monitor Alerts and Log Analytics"
+    ]
+  }
+}

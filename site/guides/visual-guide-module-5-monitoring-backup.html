@@ -1,0 +1,1731 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'unsafe-inline' blob: https://cdn.tailwindcss.com/3.4.17 https://unpkg.com/lucide@1.43.0/dist/umd/ https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/ https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/ https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/ https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.32.0/ https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/ https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/ https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/ https://cdn.jsdelivr.net/npm/mathjs@12.4.3/lib/browser/ https://cdn.jsdelivr.net/npm/three@0.160.0/build/ https://cdn.jsdelivr.net/npm/tone@14.9.17/build/ https://cdn.jsdelivr.net/npm/matter-js@0.19.0/build/ https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/ https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/ https://cdn.jsdelivr.net/npm/cytoscape@3.34.3/dist/ https://unpkg.com/roughjs@4.6.6/bundled/;style-src 'self' 'unsafe-inline' https://fonts.googleapis.com/css https://fonts.googleapis.com/css2 https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/ https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/ https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.46.0/dist/ https://cdn.jsdelivr.net/npm/iconoir@7.12.1/css/;img-src 'self' blob: data: https://unpkg.com/leaflet@1.9.4/dist/images/ https://cdn.jsdelivr.net/npm/heroicons@2.2.0/ https://lh3.googleusercontent.com https://contribution.usercontent.google.com https://lh3.google.com/rd-notebooklm/ https://lh3-dz.googleusercontent.com/notebooklm-qual/ https://lh3-dz.sandbox.google.com/rd-notebooklm-qual/ https://lh3-dy.googleusercontent.com/notebooklm/ https://lh3-dy.sandbox.google.com/rd-notebooklm/;font-src 'self' data: https://fonts.gstatic.com/s/ https://fonts.gstatic.com/l/ https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/fonts/ https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/ https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.46.0/dist/fonts/ https://www.gstatic.com/external_hosted/katex/dist/fonts/;connect-src 'self' https://cdn.jsdelivr.net/npm/us-atlas@3.0.1/ https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/ https://cdn.jsdelivr.net/npm/plotly.js@2.32.0/dist/topojson/;frame-src 'none';media-src 'self' blob: data:;object-src 'none';base-uri 'none';form-action 'none';worker-src 'self' blob:">
+  <script>document.addEventListener('securitypolicyviolation',function(e){try{var u=e.blockedURI||'',s=e.sourceFile||'';if(!/^https?:/i.test(u)||/^(chrome|moz|safari|safari-web)-extension(:|$)/i.test(s)){return;}window.parent.postMessage({version:'1.0',action:'ResourceBlocked',payload:{uri:u,directive:e.effectiveDirective||''}},'*');}catch(_){}});</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="carbon">
+  <title>AZ-104 Module 5: Monitoring, Backup, &amp; Data Protection</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&amp;family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Carbon palette */
+      --background: #ffffff;
+      --surface-container-low: #f4f4f4;
+      --surface-container: #f4f4f4;
+      --surface-container-high: #e0e0e0;
+
+      --on-surface: #161616;
+      --on-surface-variant: #525252;
+
+      --outline: #8d8d8d;
+      --outline-variant: #e0e0e0;
+
+      --primary: #0f62fe;
+      --on-primary: #ffffff;
+      --primary-container: #d0e2ff;
+      --on-primary-container: #161616;
+      --secondary: #6f6f6f;
+      --tertiary: #198038;
+      --error: #da1e28;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f62fe;
+      --data-2: #6929c4;
+      --data-3: #005d5d;
+      --data-4: #9f1853;
+      --data-context: #8d8d8d;
+
+      /* Fonts */
+      --font-headline: 'IBM Plex Sans', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Effects */
+      --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
+      --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+      --rule: 1px solid var(--outline-variant);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 2px solid var(--primary);
+      --indicator-success: 3px solid var(--tertiary);
+      --indicator-warn: 3px solid var(--warning);
+      --indicator-error: 3px solid var(--error);
+      --indicator-info: 3px solid var(--primary);
+
+      /* Shared semantic & state tokens */
+      --positive: #198038;
+      --warning: #8a5a00;
+      --focus: #0f62fe;
+      --primary-hover: color-mix(in srgb, var(--primary), var(--on-surface) 22%);
+      --success-surface: #defbe6;
+      --warning-surface: #fcf4d6;
+      --error-surface: #fff1f1;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.75rem);
+      --headline-size: clamp(1.625rem, 1.15rem + 1.6vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography helpers */
+    .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .mono {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .prose + .prose {
+      margin-top: var(--space-md);
+    }
+    .muted {
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    /* Masthead & Header */
+    .masthead {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-xl);
+      padding-top: var(--space-md);
+    }
+    .masthead-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      padding: 0 var(--space-sm);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-size: var(--label-size);
+      font-weight: 400;
+      border-radius: var(--rounded-full);
+    }
+    .tag-neutral {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .tag-success {
+      background: var(--success-surface);
+      color: var(--tertiary);
+    }
+    .tag-warn {
+      background: var(--warning-surface);
+      color: var(--warning);
+    }
+    .tag-error {
+      background: var(--error-surface);
+      color: var(--error);
+    }
+
+    .display-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 300;
+      line-height: 1.15;
+      letter-spacing: 0;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    .display-title strong {
+      font-weight: 600;
+    }
+    .masthead-lede {
+      font-size: var(--subhead-size);
+      font-weight: 400;
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0 0 var(--space-lg) 0;
+    }
+
+    /* Quick-jump index strip */
+    .section-index {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: var(--rule);
+    }
+    .index-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      border-bottom: 2px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .index-link:hover {
+      background: var(--surface-container-high);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Summary KPI strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-tile {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-bottom: 2px solid var(--outline-variant);
+    }
+    .kpi-tile.is-primary {
+      border-bottom: var(--indicator);
+    }
+    .kpi-value {
+      font-family: var(--font-label);
+      font-size: 2rem;
+      font-weight: 300;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+    .kpi-caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Narrative sections */
+    .module-section {
+      padding-top: var(--space-lg);
+      border-top: var(--rule);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 300;
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-title strong {
+      font-weight: 600;
+    }
+    .sub-heading {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.3;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    /* Asymmetric layouts */
+    .split-8-4 {
+      display: grid;
+      grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-5-7 {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-7-5 {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Carbon flat layers */
+    .layer {
+      background: var(--surface-container);
+      border-radius: 0;
+      padding: var(--space-md);
+    }
+    .layer-lg {
+      background: var(--surface-container);
+      border-radius: 0;
+      padding: var(--space-lg);
+    }
+    .layer .layer-nested {
+      background: var(--surface-container-high);
+      padding: var(--space-md);
+    }
+    .layer-white {
+      background: var(--background);
+      border: var(--rule);
+      padding: var(--space-md);
+    }
+
+    /* Buttons (Carbon square, 44px+ touch target) */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg) var(--space-sm) var(--space-md);
+      border: 1px solid transparent;
+      border-radius: 0;
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 400;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+    .btn-secondary {
+      background: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn-danger {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .btn-danger:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--error), var(--on-surface) 22%);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--primary);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    /* Carbon Tabs */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      border-bottom: var(--rule);
+      gap: var(--space-xs);
+    }
+    .tab-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 400;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .tab-btn.is-active {
+      color: var(--on-surface);
+      font-weight: 600;
+      border-bottom: var(--indicator);
+      background: var(--surface-container);
+    }
+
+    /* Vertical selectable list */
+    .side-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .side-item {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border: 0;
+      border-left: 2px solid transparent;
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--font-body);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .side-item:hover {
+      background: var(--surface-container-high);
+    }
+    .side-item.is-active {
+      border-left: var(--indicator);
+      background: var(--surface-container-high);
+    }
+    .side-item-title {
+      font-weight: 600;
+      font-size: 0.9375rem;
+    }
+    .side-item-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Notifications / Callout strip */
+    .notice {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-left: var(--indicator-info);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .notice-success { border-left: var(--indicator-success); }
+    .notice-warn { border-left: var(--indicator-warn); }
+    .notice-error { border-left: var(--indicator-error); }
+    .notice-title {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .notice-body {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-bottom: var(--rule);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      text-align: left;
+    }
+    thead tr {
+      background: var(--surface-container-high);
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+      white-space: nowrap;
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-top: var(--rule);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+    tbody tr:nth-child(even) {
+      background: var(--surface-container);
+    }
+    tbody tr.is-selected {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .num-cell {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Inputs & Controls */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-body);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+    .carbon-select,
+    .carbon-input {
+      height: 40px;
+      background: var(--background);
+      border: 0;
+      border-bottom: var(--field-rule);
+      padding: 0 var(--space-md);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      border-radius: 0;
+    }
+    .carbon-select {
+      padding-right: var(--space-xl);
+    }
+    .carbon-range {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* SVG diagrams */
+    .diagram-frame {
+      background: var(--background);
+      border: var(--rule);
+      padding: var(--space-md);
+      width: 100%;
+    }
+    .diagram-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-node {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .svg-node:hover rect.node-box {
+      stroke: var(--primary);
+      stroke-width: 2;
+    }
+
+    /* KQL Code Block */
+    .kql-well {
+      background: var(--on-surface);
+      color: var(--background);
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      line-height: 1.6;
+      overflow-x: auto;
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .kql-kw { color: var(--primary-container); font-weight: 600; }
+    .kql-op { color: var(--outline); }
+
+    /* Soft Delete Timeline */
+    .timeline-track {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .timeline-step {
+      background: var(--background);
+      border: var(--rule);
+      border-top: 3px solid var(--outline-variant);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .timeline-step.is-active {
+      border-top-color: var(--primary);
+      background: var(--surface-container-high);
+    }
+    .timeline-step.is-warn {
+      border-top-color: var(--warning);
+    }
+    .timeline-step.is-danger {
+      border-top-color: var(--error);
+    }
+    .timeline-step.is-safe {
+      border-top-color: var(--tertiary);
+    }
+
+    /* Detail list rows */
+    .detail-list {
+      display: flex;
+      flex-direction: column;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .detail-list li {
+      padding: var(--space-sm) 0;
+      border-top: var(--rule);
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-size: 0.875rem;
+    }
+    .detail-list li:first-child {
+      border-top: 0;
+    }
+
+    /* Progressive disclosure */
+    details.carbon-details {
+      background: var(--surface-container);
+      border-top: var(--rule);
+      border-bottom: var(--rule);
+    }
+    details.carbon-details summary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      list-style: none;
+    }
+    details.carbon-details summary::-webkit-details-marker { display: none; }
+    details.carbon-details .details-body {
+      padding: 0 var(--space-md) var(--space-md) var(--space-md);
+      border-top: var(--rule);
+      padding-top: var(--space-md);
+    }
+
+    /* Footer */
+    .page-footer {
+      border-top: var(--rule);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .split-8-4, .split-5-7, .split-7-5 { grid-template-columns: minmax(0, 1fr); }
+      .timeline-track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .kpi-grid { grid-template-columns: minmax(0, 1fr); }
+      .timeline-track { grid-template-columns: minmax(0, 1fr); }
+      .btn { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+ </head>
+ <body>
+  <main class="page-grid">
+   <!-- MASTHEAD -->
+   <header class="masthead">
+    <div class="masthead-meta">
+     <span class="tag">AZ-104T00-A</span> <span class="tag tag-neutral">Module 5 · Backup &amp; Monitoring</span> <span class="tag tag-neutral">Episodes 25–29</span>
+    </div>
+    <h1 class="display-title">Monitoring, Backup, &amp; <strong>Data Protection</strong></h1>
+    <p class="masthead-lede">An architectural field guide to Azure business continuity and observability: how Recovery Services Vaults safeguard workloads through redundancy and 14-day soft delete, how VM recovery paths differ by outage, and how Azure Monitor pipes telemetry through Log Analytics KQL queries into automated Action Groups.</p>
+    <nav class="section-index" aria-label="Module sections">
+     <a class="index-link" href="#sec-vault">01 · Vault &amp; Redundancy</a> <a class="index-link" href="#sec-soft-delete">02 · Soft Delete</a> <a class="index-link" href="#sec-vm-recovery">03 · VM Recovery Paths</a> <a class="index-link" href="#sec-monitor-pipeline">04 · Monitor Pipeline</a> <a class="index-link" href="#sec-kql">05 · Log Analytics &amp; KQL</a> <a class="index-link" href="#sec-alerts">06 · Alerts &amp; Action Groups</a>
+    </nav>
+   </header>
+   <!-- AT-A-GLANCE KPI STRIP -->
+   <section aria-label="Key architectural parameters">
+    <div class="kpi-grid">
+     <div class="kpi-tile is-primary">
+      <span class="label">Soft Delete Safeguard</span>
+      <div class="kpi-value">14 Days</div>
+      <p class="kpi-caption">Zero-cost retention after backup deletion before permanent purge</p>
+     </div>
+     <div class="kpi-tile">
+      <span class="label">GRS Replication</span>
+      <div class="kpi-value">6 Copies</div>
+      <p class="kpi-caption">3 synchronous local + 3 asynchronous in paired Azure region</p>
+     </div>
+     <div class="kpi-tile">
+      <span class="label">Activity Log Retention</span>
+      <div class="kpi-value">90 Days</div>
+      <p class="kpi-caption">Default subscription control-plane retention before export</p>
+     </div>
+     <div class="kpi-tile">
+      <span class="label">VM Restore Modes</span>
+      <div class="kpi-value">4 Paths</div>
+      <p class="kpi-caption">New VM, Restore Disks, Replace Disk, or Item-Level File Recovery</p>
+     </div>
+    </div>
+   </section>
+   <!-- SECTION 1: RECOVERY SERVICES VAULT & BACKUP REDUNDANCY -->
+   <section id="sec-vault" class="module-section">
+    <div class="section-head">
+     <span class="label">01 · Azure Backup Architecture</span>
+     <h2 class="section-title">Recovery Services Vaults enforce <strong>storage redundancy before the first backup</strong></h2>
+     <p class="prose">A Recovery Services Vault is a regional management entity that stores backup copies, recovery points, and backup policies for Azure VMs, SQL/SAP HANA in VMs, Azure Files, and on-premises servers (via the MARS agent or MABS). Every backup job follows a two-tier storage path: fast local snapshots for Instant Restore, followed by transfer to vault-standard storage.</p>
+    </div>
+    <div class="split-8-4">
+     <!-- SVG Architecture Schematic -->
+     <div class="layer">
+      <span class="label" style="margin-bottom: var(--space-sm);">Vault &amp; Two-Tier Backup Architecture</span>
+      <div class="diagram-frame">
+       <svg class="diagram-svg" viewBox="0 0 760 280" role="img" aria-label="Recovery Services Vault architecture showing protected workloads, backup policy, instant restore snapshots, and vault redundancy">
+        <defs>
+         <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)" />
+         </marker>
+         <marker id="arrow-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--secondary)" />
+         </marker>
+        </defs>
+        <!-- Workload Column -->
+        <rect x="16" y="24" width="168" height="232" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1" /> <text x="28" y="46" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface-variant)" letter-spacing="1">PROTECTED SOURCES</text> <rect x="28" y="60" width="144" height="44" fill="var(--background)" stroke="var(--outline)" stroke-width="1" /> <text x="40" y="80" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600" fill="var(--on-surface)">Azure Virtual Machine</text> <text x="40" y="95" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface-variant)">VM Backup Extension</text> <rect x="28" y="116" width="144" height="44" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1" /> <text x="40" y="136" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600" fill="var(--on-surface)">Azure Files / SQL</text> <text x="40" y="151" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface-variant)">Snapshot &amp; Stream</text> <rect x="28" y="172" width="144" height="44" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1" /> <text x="40" y="192" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600" fill="var(--on-surface)">On-Premises Server</text> <text x="40" y="207" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface-variant)">MARS Agent / MABS</text> <!-- Arrow 1 -->
+        <line x1="184" y1="82" x2="226" y2="82" stroke="var(--primary)" stroke-width="2" marker-end="url(#arrow-blue)" /> <line x1="184" y1="138" x2="226" y2="195" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-gray)" /> <line x1="184" y1="194" x2="226" y2="195" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-gray)" /> <!-- Tier 1: Snapshot / Policy -->
+        <rect x="234" y="24" width="192" height="106" fill="var(--background)" stroke="var(--primary)" stroke-width="1.5" /> <text x="246" y="44" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--primary)" letter-spacing="1">TIER 1 · INSTANT RESTORE</text> <text x="246" y="65" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600" fill="var(--on-surface)">Local Disk Snapshots</text> <text x="246" y="83" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--on-surface-variant)">Retained 1–5 days in RG</text> <text x="246" y="100" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface-variant)">VSS / fsfreeze consistent</text> <text x="246" y="116" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--tertiary)">Fastest RPO/RTO recovery</text> <!-- Backup Policy Box -->
+        <rect x="234" y="148" width="192" height="108" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1" /> <text x="246" y="168" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface-variant)" letter-spacing="1">BACKUP POLICY</text> <text x="246" y="188" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600" fill="var(--on-surface)">Schedule &amp; Retention</text> <text x="246" y="206" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--on-surface-variant)">Daily / Weekly / Monthly</text> <text x="246" y="222" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--on-surface-variant)">Yearly long-term archive</text> <text x="246" y="239" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface-variant)">Transfer: Snapshot → Vault</text> <!-- Arrow 2 -->
+        <line x1="330" y1="130" x2="330" y2="144" stroke="var(--secondary)" stroke-width="1.5" /> <line x1="426" y1="82" x2="466" y2="120" stroke="var(--primary)" stroke-width="2" marker-end="url(#arrow-blue)" /> <!-- Tier 2: Recovery Services Vault -->
+        <rect x="474" y="24" width="270" height="232" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="1.5" /> <rect x="474" y="24" width="270" height="6" fill="var(--primary)" /> <text x="490" y="52" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--primary)" letter-spacing="1">TIER 2 · RECOVERY SERVICES VAULT</text> <text x="490" y="74" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600" fill="var(--on-surface)">Vault-Standard Storage</text> <rect x="490" y="90" width="238" height="46" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1" /> <text x="502" y="110" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600" fill="var(--on-surface)" id="svg-redundancy-title">Geo-Redundant (GRS · Default)</text> <text x="502" y="126" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface-variant)" id="svg-redundancy-sub">3x Primary + 3x Paired Region</text> <rect x="490" y="146" width="238" height="46" fill="var(--background)" stroke="var(--tertiary)" stroke-width="1" /> <text x="502" y="166" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600" fill="var(--tertiary)">Soft Delete Enabled (Default)</text> <text x="502" y="182" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface-variant)">14-day recovery window on delete</text> <rect x="490" y="202" width="238" height="40" fill="var(--surface-container-high)" /> <text x="502" y="220" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface)">Encryption &amp; Immutability</text> <text x="502" y="234" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface-variant)">PMK / CMK + Resource Guard</text>
+       </svg>
+      </div>
+     </div>
+     <!-- Exam Rule & Vault Properties -->
+     <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+      <div class="notice notice-warn">
+       <p class="notice-title">AZ-104 Critical Constraint: Redundancy Lock-In</p>
+       <p class="notice-body">Storage replication (LRS, GRS, or ZRS) can only be changed <strong>before</strong> you register or protect any items in the vault. Once a backup item exists, the setting is locked.</p>
+      </div>
+      <div class="layer">
+       <span class="label">Vault Operational Rules</span>
+       <ul class="detail-list">
+        <li><span>Vault Region</span><strong class="mono">Must match VM region</strong></li>
+        <li><span>Instant Restore Window</span><strong class="mono">1–5 days (Standard)</strong></li>
+        <li><span>Default Redundancy</span><strong class="mono">GRS (RA-GRS opt-in)</strong></li>
+        <li><span>On-Premises Agent</span><strong class="mono">MARS (Files/Folders)</strong></li>
+       </ul>
+      </div>
+     </div>
+    </div>
+    <!-- Interactive Redundancy Comparator -->
+    <div class="layer-lg">
+     <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--space-md); margin-bottom: var(--space-md);">
+      <div>
+       <span class="label">Interactive Redundancy Explorer</span>
+       <h3 class="sub-heading" style="margin-bottom: 0;">Compare LRS, GRS, and ZRS Vault Replication</h3>
+      </div>
+      <div class="tab-bar" role="tablist" aria-label="Vault storage redundancy mode">
+       <button type="button" class="tab-btn" id="tab-red-lrs" role="tab" aria-selected="false" onclick="selectRedundancy('lrs')">LRS (Locally Redundant)</button> <button type="button" class="tab-btn is-active" id="tab-red-grs" role="tab" aria-selected="true" onclick="selectRedundancy('grs')">GRS (Geo-Redundant)</button> <button type="button" class="tab-btn" id="tab-red-zrs" role="tab" aria-selected="false" onclick="selectRedundancy('zrs')">ZRS (Zone-Redundant)</button>
+      </div>
+     </div>
+     <div class="split-5-7">
+      <div class="layer-white" id="redundancy-detail-panel">
+       <!-- Populated by JS -->
+      </div>
+      <div class="table-wrap">
+       <table>
+        <thead>
+         <tr>
+          <th>Replication</th>
+          <th class="num-cell">Copies</th>
+          <th class="num-cell">Durability</th>
+          <th>Outage Scope</th>
+          <th>CRR Support</th>
+         </tr>
+        </thead>
+        <tbody>
+         <tr id="row-red-lrs">
+          <td><strong>LRS</strong></td>
+          <td class="num-cell">3</td>
+          <td class="num-cell">99.999999999% (11 9s)</td>
+          <td>Single datacenter rack/drive</td>
+          <td>No</td>
+         </tr>
+         <tr id="row-red-grs" class="is-selected">
+          <td><strong>GRS</strong> (Default)</td>
+          <td class="num-cell">6</td>
+          <td class="num-cell">99.99999999999999% (16 9s)</td>
+          <td>Full primary Azure region</td>
+          <td>Yes (Cross-Region Restore)</td>
+         </tr>
+         <tr id="row-red-zrs">
+          <td><strong>ZRS</strong></td>
+          <td class="num-cell">3</td>
+          <td class="num-cell">99.9999999999% (12 9s)</td>
+          <td>Datacenter / Availability Zone</td>
+          <td>No (same region only)</td>
+         </tr>
+        </tbody>
+       </table>
+      </div>
+     </div>
+    </div>
+   </section>
+   <!-- SECTION 2: SOFT DELETE (14-DAY RETENTION) -->
+   <section id="sec-soft-delete" class="module-section">
+    <div class="section-head">
+     <span class="label">02 · Ransomware &amp; Accidental Deletion Protection</span>
+     <h2 class="section-title">Soft Delete holds deleted backups for <strong>14 extra days at zero cost</strong></h2>
+     <p class="prose">Even if an administrator or attacker deletes a backup item and stops protection, Azure Backup transitions the recovery points into a soft-deleted state for 14 days instead of destroying them immediately. During this window, no new backups run and no vault storage charges apply for the soft-deleted data, while administrators can undelete and restore at any time.</p>
+    </div>
+    <div class="layer-lg">
+     <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+      <div>
+       <span class="label">Interactive Lifecycle Simulator</span>
+       <h3 class="sub-heading" style="margin: 0;" id="sd-status-heading">Current State: Active Backup Protection (VM-Prod-01)</h3>
+      </div>
+      <div class="btn-row">
+       <button type="button" class="btn btn-danger" id="btn-sd-delete" onclick="softDeleteAction('delete')">Stop Protection &amp; Delete Data</button> <button type="button" class="btn btn-secondary" id="btn-sd-advance" onclick="softDeleteAction('advance')" disabled>Advance 7 Days</button> <button type="button" class="btn btn-primary" id="btn-sd-undelete" onclick="softDeleteAction('undelete')" disabled>Undelete &amp; Restore</button> <button type="button" class="btn btn-ghost" id="btn-sd-reset" onclick="softDeleteAction('reset')">Reset Demo</button>
+      </div>
+     </div>
+     <div class="timeline-track" role="region" aria-label="Soft delete 14-day retention timeline">
+      <div class="timeline-step is-active is-safe" id="sd-step-0">
+       <span class="label">Phase 1 · Protected</span> <strong>Active Recovery Points</strong> <span class="muted">Scheduled daily snapshots &amp; vault points online.</span>
+      </div>
+      <div class="timeline-step" id="sd-step-1">
+       <span class="label">Day 0 · Trigger</span> <strong>Soft-Deleted State</strong> <span class="muted">Backup jobs halted. Vault holds data safely; billing stops.</span>
+      </div>
+      <div class="timeline-step" id="sd-step-2">
+       <span class="label">Days 1–14 · Grace Window</span> <strong>Undelete Available</strong> <span class="muted">Admin can reverse deletion &amp; resume protection or restore.</span>
+      </div>
+      <div class="timeline-step" id="sd-step-3">
+       <span class="label">Day 15 · Finality</span> <strong>Permanent Purge</strong> <span class="muted">Recovery points permanently erased. Cannot delete vault until empty.</span>
+      </div>
+     </div>
+     <div class="notice notice-success" id="sd-feedback">
+      <p class="notice-title" id="sd-feedback-title">Protected: 14-day Soft Delete guard is armed</p>
+      <p class="notice-body" id="sd-feedback-body">Click "Stop Protection &amp; Delete Data" to simulate an accidental or malicious deletion and observe how the 14-day retention window prevents immediate data loss.</p>
+     </div>
+     <details class="carbon-details" style="margin-top: var(--space-md);">
+      <summary> <span>How to permanently delete a Recovery Services Vault when cleaning up resources</span> <span class="label">Expand steps</span> </summary>
+      <div class="details-body">
+       <p class="prose">A Recovery Services Vault cannot be deleted while it still contains backup items—including soft-deleted items. To decommission a vault immediately without waiting 14 days:</p>
+       <ol style="margin: var(--space-sm) 0 0 0; padding-left: var(--space-lg); max-width: 65ch;">
+        <li>Open <strong>Vault Properties → Security Settings</strong> and temporarily disable Soft Delete (if not locked as Always-On).</li>
+        <li><strong>Undelete</strong> any soft-deleted items, then execute <strong>Delete Backup Data</strong> again so they purge permanently.</li>
+        <li>Unregister any remaining servers/storage accounts, then delete the Recovery Services Vault.</li>
+       </ol>
+      </div>
+     </details>
+    </div>
+   </section>
+   <!-- SECTION 3: VM BACKUP & RECOVERY OPTIONS -->
+   <section id="sec-vm-recovery" class="module-section">
+    <div class="section-head">
+     <span class="label">03 · Virtual Machine Backup &amp; Recovery</span>
+     <h2 class="section-title">Choose the <strong>exact VM restore path</strong> for the failure scenario</h2>
+     <p class="prose">Azure VM Backup coordinates with the guest OS (Windows VSS for application consistency, Linux pre/post scripts for file-system consistency) to take snapshots without shutting down the VM. When restoring, AZ-104 tests four distinct recovery modes—each trading off automation, VM identity preservation, and granularity.</p>
+    </div>
+    <div class="split-5-7">
+     <!-- Left selector list -->
+     <div class="side-list" role="tablist" aria-label="VM recovery options">
+      <button type="button" class="side-item is-active" id="btn-rec-newvm" onclick="selectRecovery('newvm')"> <span class="label">Option 01 · Full Provisioning</span> <span class="side-item-title">Create New VM</span> <span class="side-item-sub">Restore complete VM + NICs into a target Resource Group &amp; VNet</span> </button> <button type="button" class="side-item" id="btn-rec-disks" onclick="selectRecovery('disks')"> <span class="label">Option 02 · Disk Extraction</span> <span class="side-item-title">Restore Disks</span> <span class="side-item-sub">Export managed OS &amp; data disks to inspect or build custom VMs</span> </button> <button type="button" class="side-item" id="btn-rec-replace" onclick="selectRecovery('replace')"> <span class="label">Option 03 · In-Place Swap</span> <span class="side-item-title">Replace Existing Disk</span> <span class="side-item-sub">Keep VM name, IPs, and extensions; swap corrupted disks directly</span> </button> <button type="button" class="side-item" id="btn-rec-ilr" onclick="selectRecovery('ilr')"> <span class="label">Option 04 · Granular Mount</span> <span class="side-item-title">Item-Level File Recovery (ILR)</span> <span class="side-item-sub">Mount recovery point via iSCSI script to copy individual files</span> </button>
+     </div>
+     <!-- Right detail canvas -->
+     <div class="layer-lg" id="recovery-detail-card">
+      <!-- Populated by JS -->
+     </div>
+    </div>
+    <!-- Scenario Quick Matcher -->
+    <div class="layer">
+     <div class="split-8-4" style="align-items: center;">
+      <div>
+       <span class="label">Scenario Matcher</span>
+       <p class="prose" style="margin-top: var(--space-xs);" id="scenario-matcher-text">Select a real-world outage scenario on the right to jump straight to the recommended AZ-104 recovery option.</p>
+      </div>
+      <div class="control-group">
+       <label class="control-label" for="rec-scenario-select">Failure scenario</label> <select id="rec-scenario-select" class="carbon-select" onchange="matchRecoveryScenario(this.value)"> <option value="replace">Corrupted OS after failed kernel/patch update (keep VM IP)</option> <option value="ilr">Accidental deletion of a single config file or folder</option> <option value="newvm">Original VM accidentally deleted or need DR clone in VNet</option> <option value="disks">Need forensic inspection or ARM template customization</option> </select>
+      </div>
+     </div>
+    </div>
+   </section>
+   <!-- SECTION 4: AZURE MONITOR DATA COLLECTION PIPELINE -->
+   <section id="sec-monitor-pipeline" class="module-section">
+    <div class="section-head">
+     <span class="label">04 · Azure Monitor Observability Pipeline</span>
+     <h2 class="section-title">Three telemetry tiers flow into <strong>Metrics and Log Analytics</strong></h2>
+     <p class="prose">Azure Monitor separates high-frequency numerical telemetry (Metrics) from structured event records (Logs). Click any component in the data collection pipeline below to inspect what it captures, how long it retains data by default, and how Data Collection Rules (DCR) and Diagnostic Settings route traffic.</p>
+    </div>
+    <div class="layer-lg">
+     <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md);">
+      <span class="label">Interactive Pipeline Schematic · Click Any Node to Inspect</span>
+      <div class="btn-row">
+       <button type="button" class="btn btn-secondary" id="btn-pipe-activity" onclick="inspectPipeline('activity')">Activity Logs</button> <button type="button" class="btn btn-ghost" id="btn-pipe-diag" onclick="inspectPipeline('diag')">Diagnostic Logs</button> <button type="button" class="btn btn-ghost" id="btn-pipe-ama" onclick="inspectPipeline('ama')">AMA + DCR</button> <button type="button" class="btn btn-ghost" id="btn-pipe-law" onclick="inspectPipeline('law')">Log Analytics</button> <button type="button" class="btn btn-ghost" id="btn-pipe-metrics" onclick="inspectPipeline('metrics')">Metrics DB</button>
+      </div>
+     </div>
+     <div class="diagram-frame">
+      <svg class="diagram-svg" viewBox="0 0 820 310" role="img" aria-label="Azure Monitor data collection pipeline connecting Activity Logs, Resource Diagnostic Logs, and Azure Monitor Agent telemetry to Metrics DB and Log Analytics Workspace">
+       <defs>
+        <marker id="pipe-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+         <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)" />
+        </marker>
+       </defs>
+       <!-- Column Headers -->
+       <text x="20" y="22" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface-variant)" letter-spacing="1">1 · TELEMETRY SOURCES</text> <text x="290" y="22" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface-variant)" letter-spacing="1">2 · ROUTING &amp; RULES</text> <text x="560" y="22" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface-variant)" letter-spacing="1">3 · DATA STORES &amp; ACTIONS</text> <!-- Source 1: Activity Logs -->
+       <g class="svg-node" id="node-activity" onclick="inspectPipeline('activity')">
+        <rect class="node-box" x="20" y="40" width="210" height="72" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="2" /> <text x="34" y="62" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--primary)">CONTROL PLANE</text> <text x="34" y="82" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600" fill="var(--on-surface)">Activity Logs</text> <text x="34" y="99" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--on-surface-variant)">ARM writes, RBAC, Service Health</text>
+       </g>
+       <!-- Source 2: Resource Diagnostic Logs -->
+       <g class="svg-node" id="node-diag" onclick="inspectPipeline('diag')">
+        <rect class="node-box" x="20" y="128" width="210" height="72" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1" /> <text x="34" y="150" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface-variant)">AZURE RESOURCE LAYER</text> <text x="34" y="170" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600" fill="var(--on-surface)">Resource Logs &amp; Metrics</text> <text x="34" y="187" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--on-surface-variant)">NSG flows, Key Vault, Storage, SQL</text>
+       </g>
+       <!-- Source 3: AMA Telemetry -->
+       <g class="svg-node" id="node-ama" onclick="inspectPipeline('ama')">
+        <rect class="node-box" x="20" y="216" width="210" height="72" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1" /> <text x="34" y="238" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface-variant)">GUEST OS &amp; APPS</text> <text x="34" y="258" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600" fill="var(--on-surface)">Azure Monitor Agent (AMA)</text> <text x="34" y="275" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--on-surface-variant)">Event Logs, Syslog, Perf Counters</text>
+       </g>
+       <!-- Routing Connectors -->
+       <line x1="230" y1="76" x2="286" y2="76" stroke="var(--primary)" stroke-width="1.5" marker-end="url(#pipe-arrow)" /> <line x1="230" y1="164" x2="286" y2="164" stroke="var(--primary)" stroke-width="1.5" marker-end="url(#pipe-arrow)" /> <line x1="230" y1="252" x2="286" y2="252" stroke="var(--primary)" stroke-width="1.5" marker-end="url(#pipe-arrow)" /> <!-- Routing Box 1: Activity Export -->
+       <rect x="290" y="40" width="200" height="72" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1" /> <text x="304" y="62" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface-variant)">DIAGNOSTIC SETTINGS</text> <text x="304" y="82" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600" fill="var(--on-surface)">Subscription Routing</text> <text x="304" y="99" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--on-surface-variant)">90-day native + export stream</text> <!-- Routing Box 2: Resource Diagnostic Settings -->
+       <rect x="290" y="128" width="200" height="72" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1" /> <text x="304" y="150" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface-variant)">DIAGNOSTIC SETTINGS</text> <text x="304" y="170" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600" fill="var(--on-surface)">Resource Log Sink</text> <text x="304" y="187" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--on-surface-variant)">LAW, Storage, Event Hub (max 5)</text> <!-- Routing Box 3: DCR -->
+       <rect x="290" y="216" width="200" height="72" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1" /> <text x="304" y="238" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface-variant)">DATA COLLECTION RULES</text> <text x="304" y="258" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600" fill="var(--on-surface)">DCR Filtering &amp; Transform</text> <text x="304" y="275" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--on-surface-variant)">Replaces legacy MMA/OMS agent</text> <!-- Store Connectors -->
+       <line x1="490" y1="76" x2="554" y2="180" stroke="var(--primary)" stroke-width="1.5" marker-end="url(#pipe-arrow)" /> <line x1="490" y1="164" x2="554" y2="95" stroke="var(--primary)" stroke-width="1.5" marker-end="url(#pipe-arrow)" /> <line x1="490" y1="164" x2="554" y2="195" stroke="var(--primary)" stroke-width="1.5" marker-end="url(#pipe-arrow)" /> <line x1="490" y1="252" x2="554" y2="105" stroke="var(--primary)" stroke-width="1.5" marker-end="url(#pipe-arrow)" /> <line x1="490" y1="252" x2="554" y2="215" stroke="var(--primary)" stroke-width="1.5" marker-end="url(#pipe-arrow)" /> <!-- Store 1: Metrics DB -->
+       <g class="svg-node" id="node-metrics" onclick="inspectPipeline('metrics')">
+        <rect class="node-box" x="560" y="44" width="240" height="96" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1" /> <text x="574" y="66" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--data-3)">TIME-SERIES DATABASE</text> <text x="574" y="88" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600" fill="var(--on-surface)">Azure Monitor Metrics</text> <text x="574" y="106" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--on-surface-variant)">93-day retention · Near real-time</text> <text x="574" y="124" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface-variant)">Feeds: Metric Explorer &amp; Alerts</text>
+       </g>
+       <!-- Store 2: Log Analytics Workspace -->
+       <g class="svg-node" id="node-law" onclick="inspectPipeline('law')">
+        <rect class="node-box" x="560" y="160" width="240" height="128" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1" /> <text x="574" y="182" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--data-2)">STRUCTURED LOG ENGINE</text> <text x="574" y="204" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600" fill="var(--on-surface)">Log Analytics Workspace</text> <text x="574" y="222" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--on-surface-variant)">30–730 days interactive retention</text> <text x="574" y="240" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface-variant)">Tables: Heartbeat, Perf, Syslog</text> <text x="574" y="258" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface-variant)">Feeds: KQL, Workbooks, Log Alerts</text>
+       </g>
+      </svg>
+     </div>
+     <!-- Inspector output -->
+     <div class="layer-white" style="margin-top: var(--space-md);" id="pipeline-inspector">
+      <!-- Populated by JS -->
+     </div>
+    </div>
+   </section>
+   <!-- SECTION 5: LOG ANALYTICS WORKSPACES & KQL DIAGNOSTICS -->
+   <section id="sec-kql" class="module-section">
+    <div class="section-head">
+     <span class="label">05 · Log Analytics Workspaces &amp; KQL</span>
+     <h2 class="section-title">Kusto Query Language turns raw tables into <strong>actionable diagnostics</strong></h2>
+     <p class="prose">A Log Analytics workspace organizes telemetry into typed tables (<span class="mono">Heartbeat</span>, <span class="mono">Perf</span>, <span class="mono">AzureActivity</span>, <span class="mono">Syslog</span>, <span class="mono">SecurityEvent</span>). KQL pipelines start with a table name and narrow rows top-to-bottom using pipe (<span class="mono">|</span>) operators. Select a diagnostic scenario below to inspect the query, syntax breakdown, and sample output.</p>
+    </div>
+    <div class="layer-lg">
+     <div class="tab-bar" role="tablist" aria-label="Common KQL diagnostic queries" style="margin-bottom: var(--space-md);">
+      <button type="button" class="tab-btn is-active" id="tab-kql-heartbeat" onclick="selectKql('heartbeat')">VM Heartbeat Check</button> <button type="button" class="tab-btn" id="tab-kql-perf" onclick="selectKql('perf')">High CPU Bottleneck</button> <button type="button" class="tab-btn" id="tab-kql-activity" onclick="selectKql('activity')">Resource Deletions</button> <button type="button" class="tab-btn" id="tab-kql-syslog" onclick="selectKql('syslog')">Linux Syslog Errors</button>
+     </div>
+     <div class="split-7-5">
+      <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+       <div>
+        <span class="label" style="margin-bottom: var(--space-xs);">KQL Query</span>
+        <pre class="kql-well" id="kql-code-box"></pre>
+       </div>
+       <div>
+        <span class="label" style="margin-bottom: var(--space-xs);">Simulated Result Table</span>
+        <div class="table-wrap" id="kql-table-box"></div>
+       </div>
+      </div>
+      <div class="layer-white" id="kql-explain-box" style="display: flex; flex-direction: column; gap: var(--space-md);">
+       <!-- Populated by JS -->
+      </div>
+     </div>
+    </div>
+   </section>
+   <!-- SECTION 6: METRIC & LOG ALERT RULES LINKED TO ACTION GROUPS -->
+   <section id="sec-alerts" class="module-section">
+    <div class="section-head">
+     <span class="label">06 · Proactive Incident Response</span>
+     <h2 class="section-title">Alert Rules detect anomalies and dispatch <strong>reusable Action Groups</strong></h2>
+     <p class="prose">Azure Monitor decouples <em>what</em> you watch (the Alert Rule: target resource, signal condition, evaluation frequency, and severity 0–4) from <em>who gets notified or what automation runs</em> (the Action Group). Choosing between a Metric Alert, Log Search Alert, or Activity Log Alert determines detection latency and cost.</p>
+    </div>
+    <!-- Comparison Table -->
+    <div class="table-wrap">
+     <table>
+      <thead>
+       <tr>
+        <th>Alert Type</th>
+        <th>Signal Source</th>
+        <th>Evaluation Latency</th>
+        <th>Threshold Capabilities</th>
+        <th>Primary Use Case</th>
+       </tr>
+      </thead>
+      <tbody>
+       <tr>
+        <td><strong>Metric Alert</strong></td>
+        <td>Metrics Time-Series DB</td>
+        <td class="mono">1–5 min (Near real-time)</td>
+        <td>Static &amp; Dynamic (ML baseline)</td>
+        <td>CPU &gt; 85%, Network throughput drop, Disk queue depth</td>
+       </tr>
+       <tr>
+        <td><strong>Log Search Alert</strong></td>
+        <td>Log Analytics Workspace (KQL)</td>
+        <td class="mono">5–60 min (Scheduled)</td>
+        <td>Number of results or Metric measurement</td>
+        <td>HTTP 500 spikes, Windows Event IDs, multi-VM correlation</td>
+       </tr>
+       <tr>
+        <td><strong>Activity Log Alert</strong></td>
+        <td>Subscription Control Plane</td>
+        <td class="mono">Near real-time</td>
+        <td>Event category / operation match</td>
+        <td>VM deleted/stopped, NSG rule changed, Azure Service Health</td>
+       </tr>
+      </tbody>
+     </table>
+    </div>
+    <!-- Interactive Alert Rule & Action Group Simulator -->
+    <div class="layer-lg">
+     <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--space-md); margin-bottom: var(--space-md);">
+      <div>
+       <span class="label">Interactive Alert &amp; Action Group Pipeline</span>
+       <h3 class="sub-heading" style="margin: 0;">Simulate Threshold Evaluation and Action Execution</h3>
+      </div>
+      <div class="tab-bar" role="tablist" aria-label="Alert rule signal type">
+       <button type="button" class="tab-btn is-active" id="tab-alert-metric" onclick="setAlertMode('metric')">Metric Alert (CPU %)</button> <button type="button" class="tab-btn" id="tab-alert-log" onclick="setAlertMode('log')">Log Search Alert (KQL Errors)</button>
+      </div>
+     </div>
+     <div class="split-5-7">
+      <!-- Controls -->
+      <div class="layer-white" style="display: flex; flex-direction: column; gap: var(--space-md);">
+       <div class="control-group">
+        <label class="control-label" for="alert-signal-slider" id="alert-slider-label"> Simulated Percentage CPU (5-min aggregation): <strong class="mono" id="alert-slider-readout">62%</strong> </label> <input type="range" id="alert-signal-slider" class="carbon-range" min="10" max="100" value="62" oninput="updateAlertSimulation(this.value)">
+       </div>
+       <div class="control-group">
+        <label class="control-label" for="alert-threshold-select">Configured Threshold &amp; Severity</label> <select id="alert-threshold-select" class="carbon-select" onchange="updateAlertThreshold(this.value)"> <option value="80">Warning Threshold (&gt; 80 · Sev 2)</option> <option value="90">Critical Threshold (&gt; 90 · Sev 1)</option> </select>
+       </div>
+       <div class="layer" style="padding: var(--space-sm) var(--space-md);">
+        <span class="label">Action Group · ag-ops-remediation</span>
+        <ul class="detail-list" style="margin-top: var(--space-xs);">
+         <li><span>Notification 1</span><strong class="mono">Email / SMS (On-Call SRE)</strong></li>
+         <li><span>Notification 2</span><strong class="mono">Azure App Push</strong></li>
+         <li><span>Action 1</span><strong class="mono">Logic App (Teams Ticket)</strong></li>
+         <li><span>Action 2</span><strong class="mono">Automation Runbook (Scale)</strong></li>
+        </ul>
+       </div>
+      </div>
+      <!-- Visual Alert State & Action Log -->
+      <div class="layer-white" style="display: flex; flex-direction: column; gap: var(--space-md);">
+       <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+        <div>
+         <span class="label">Rule Evaluation Status</span>
+         <div style="font-size: 1.25rem; font-weight: 600;" id="alert-state-title">OK · Below Threshold</div>
+        </div>
+        <span class="tag tag-success" id="alert-state-badge">Healthy · Sev N/A</span>
+       </div>
+       <!-- Inline SVG Gauge Bar -->
+       <div>
+        <svg class="diagram-svg" viewBox="0 0 480 64" role="img" aria-label="Alert threshold gauge">
+         <rect x="0" y="18" width="480" height="22" fill="var(--surface-container)" /> <rect id="gauge-fill" x="0" y="18" width="298" height="22" fill="var(--primary)" /> <line id="gauge-threshold-line" x1="384" y1="8" x2="384" y2="50" stroke="var(--error)" stroke-width="2" stroke-dasharray="3 2" /> <text id="gauge-threshold-text" x="384" y="62" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--error)">THRESHOLD 80</text> <text x="0" y="12" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface-variant)">0</text> <text x="480" y="12" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface-variant)" id="gauge-max-label">100%</text>
+        </svg>
+       </div>
+       <div class="notice notice-success" id="alert-dispatch-box">
+        <p class="notice-title" id="alert-dispatch-title">Monitoring: No notifications dispatched</p>
+        <p class="notice-body" id="alert-dispatch-body">Metric sample (62%) sits comfortably under the 80% threshold. Drag the slider above 80% to trigger the Action Group notification and automation chain.</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <!-- FOOTER -->
+   <footer class="page-footer">
+    <div>
+     <strong>Sources:</strong> Microsoft Learn Course AZ-104T00-A (Microsoft Azure Administrator, Learning Path: Monitor and back up Azure resources) &amp; Microsoft Learn AZ-104 Video Series (Episodes 25–29).
+    </div>
+    <div class="mono">AZ-104 Module 5 · Interactive Visual Guide</div>
+   </footer>
+  </main>
+  <script>
+    /* ============================
+       DATA MODELS (backtick-safe)
+       ============================ */
+
+    const REDUNDANCY_DATA = {
+      lrs: {
+        title: `Locally Redundant Storage (LRS)`,
+        badge: `Lowest Cost · Single Region`,
+        badgeClass: `tag-neutral`,
+        svgTitle: `Locally Redundant (LRS)`,
+        svgSub: `3 synchronous copies in 1 datacenter`,
+        summary: `Replicates backup data 3 times synchronously within a single storage scale unit in one datacenter in the primary Azure region. Protects against drive, node, and rack failures, but not a datacenter-wide or regional outage.`,
+        specs: [
+          [`Durability`, `99.999999999% (11 nines)`],
+          [`Regional Isolation`, `Single datacenter only`],
+          [`Cross-Region Restore`, `Not supported`],
+          [`Best For`, `Non-critical dev/test workloads or budget-constrained archives`]
+        ]
+      },
+      grs: {
+        title: `Geo-Redundant Storage (GRS · Default)`,
+        badge: `Default · Regional DR`,
+        badgeClass: `tag`,
+        svgTitle: `Geo-Redundant (GRS · Default)`,
+        svgSub: `3x Primary + 3x Paired Region`,
+        summary: `Replicates data 3 times synchronously in the primary region, then asynchronously copies it to a paired secondary region hundreds of miles away (3 more copies). Enables Cross-Region Restore (CRR) to recover VMs into the secondary region even if the primary region is offline.`,
+        specs: [
+          [`Durability`, `99.99999999999999% (16 nines)`],
+          [`Regional Isolation`, `Primary + Paired Secondary Region`],
+          [`Cross-Region Restore`, `Supported (requires opt-in on vault)`],
+          [`Best For`, `Production workloads requiring regional disaster recovery`]
+        ]
+      },
+      zrs: {
+        title: `Zone-Redundant Storage (ZRS)`,
+        badge: `High Availability · 3 Zones`,
+        badgeClass: `tag-success`,
+        svgTitle: `Zone-Redundant (ZRS)`,
+        svgSub: `3 synchronous copies across 3 AZs`,
+        summary: `Replicates backup data synchronously across three physically separated Availability Zones within the primary Azure region. Protects against a complete datacenter facility failure while keeping all data within the primary region boundary for strict data residency.`,
+        specs: [
+          [`Durability`, `99.9999999999% (12 nines)`],
+          [`Regional Isolation`, `3 Availability Zones in primary region`],
+          [`Cross-Region Restore`, `Not supported (data stays in region)`],
+          [`Best For`, `Data-residency compliance workloads needing zone resilience`]
+        ]
+      }
+    };
+
+    const RECOVERY_OPTIONS = {
+      newvm: {
+        kicker: `Recovery Mode 01 · Full VM Provisioning`,
+        title: `Create New VM`,
+        tag: `Clone / Deleted VM`,
+        summary: `Provisions a brand-new Azure Virtual Machine directly from the selected recovery point. You choose the target Resource Group, Virtual Network, Subnet, and staging Storage Account. Ideal when the original VM was deleted or you need an isolated copy for testing.`,
+        steps: [
+          `Select recovery point (Instant Restore Snapshot or Vault-Standard).`,
+          `Choose "Create new" and specify VM name, Resource Group, VNet, and Subnet.`,
+          `Provide a staging Storage Account (used temporarily during disk hydration).`,
+          `Azure Backup deploys the restored OS and data disks and boots the new VM.`
+        ],
+        tradeoff: `Creates new NICs and new Private/Public IPs; does not overwrite the original VM.`
+      },
+      disks: {
+        kicker: `Recovery Mode 02 · Managed Disk Extraction`,
+        title: `Restore Disks`,
+        tag: `Manual / Custom Build`,
+        summary: `Extracts only the OS and data disks from the recovery point into a target Resource Group and staging Storage Account—without creating a VM automatically. Azure also generates an ARM deployment template so you can customize extensions, VM size, or availability zones before launching.`,
+        steps: [
+          `Select recovery point and choose "Restore disks".`,
+          `Specify target Resource Group and staging Storage Account.`,
+          `Once restored, attach disks to an existing troubleshooting VM or deploy via the generated ARM template.`
+        ],
+        tradeoff: `Maximum configuration control and forensic inspection, but requires extra manual steps to boot a VM.`
+      },
+      replace: {
+        kicker: `Recovery Mode 03 · In-Place Disk Swap`,
+        title: `Replace Existing Disk`,
+        tag: `Preserves VM Identity`,
+        summary: `Replaces the OS or data disks on the existing running VM in-place without recreating the VM resource. Azure Backup automatically snapshots the current broken disk first (saved to a staging storage account) before swapping in the healthy restored disk.`,
+        steps: [
+          `Select the recovery point and choose "Replace existing".`,
+          `Specify a staging Storage Account (stores backup of current disk before swap).`,
+          `Azure stops the VM, swaps the managed OS/data disks, and restarts the VM.`
+        ],
+        tradeoff: `Fastest way to recover a broken OS while preserving VM Name, Managed Identity, Extensions, and IP addresses.`
+      },
+      ilr: {
+        kicker: `Recovery Mode 04 · Granular File & Folder Mount`,
+        title: `Item-Level File Recovery (ILR)`,
+        tag: `Zero Full Restore`,
+        summary: `Downloads a small executable script from the Azure Portal that opens a secure iSCSI connection from your workstation or jump-box VM directly to the recovery point in the vault. The backup disks mount as local read-only drives so you can copy individual files.`,
+        steps: [
+          `Select recovery point and click "File Recovery" in the Recovery Services Vault.`,
+          `Download the executable script (Windows .exe or Linux .sh) and copy the generated password.`,
+          `Run the script on a Windows/Linux machine to mount the iSCSI volumes (12-hour session).`,
+          `Copy needed files via Explorer/robocopy/cp, then click "Unmount Disks" in the portal.`
+        ],
+        tradeoff: `Avoids restoring multi-terabyte disks when only a few files are missing; requires outbound TCP 3260/443 connectivity.`
+      }
+    };
+
+    const PIPELINE_NODES = {
+      activity: {
+        title: `Subscription Activity Logs (Control Plane)`,
+        badge: `90-Day Default · Free Native Store`,
+        summary: `Automatically records every ARM write operation (PUT, POST, DELETE) across your subscription—who created a VM, modified an NSG, or assigned RBAC—along with Azure Service Health and Resource Health events.`,
+        routes: `Retained for 90 days in Azure at no cost. Use Diagnostic Settings at the subscription level to stream Activity Logs to a Log Analytics Workspace, Storage Account (long-term archive), or Event Hub (SIEM).`
+      },
+      diag: {
+        title: `Resource Diagnostic Logs & Platform Metrics`,
+        badge: `Data-Plane Logs · Up to 5 Diagnostic Settings`,
+        summary: `Platform Metrics (CPU, disk IOPS, network bytes) are emitted automatically into the Azure Monitor Metrics database. Resource Diagnostic Logs (e.g., Key Vault audit events, NSG flow/rule hits, Storage read/write logs) are disabled by default until you configure a Diagnostic Setting.`,
+        routes: `Each Azure resource supports up to 5 Diagnostic Settings, letting you route different log categories simultaneously to Log Analytics, Storage Accounts, or Event Hubs.`
+      },
+      ama: {
+        title: `Azure Monitor Agent (AMA) + Data Collection Rules (DCR)`,
+        badge: `Guest OS Telemetry · Replaces Legacy MMA`,
+        summary: `AMA runs as a VM extension on Azure and Azure Arc-enabled servers to collect deep OS-level telemetry: Windows Event Logs, Linux Syslog, IIS/application text logs, and Guest OS performance counters (memory %, free disk space).`,
+        routes: `Controlled centrally via Data Collection Rules (DCRs), which filter noisy events at the agent before ingestion to cut Log Analytics ingestion costs and route metrics directly to Metrics DB or LAW.`
+      },
+      metrics: {
+        title: `Azure Monitor Metrics Time-Series Database`,
+        badge: `93-Day Retention · Sub-Minute Resolution`,
+        summary: `A specialized numeric time-series database optimized for high-throughput, low-latency querying and alerting. Supports multi-dimensional slicing (e.g., filtering Storage transactions by API name or response type).`,
+        routes: `Feeds Azure Monitor Metrics Explorer charts and low-latency Metric Alert Rules (evaluating every 1–5 minutes with Static or Dynamic ML thresholds).`
+      },
+      law: {
+        title: `Log Analytics Workspace (LAW)`,
+        badge: `30–730 Days Interactive · KQL Engine`,
+        summary: `The centralized data store for structured log tables from Activity Logs, Diagnostic Settings, and AMA. Supports interactive KQL querying for 30 days (default) up to 730 days, plus up to 12 years in low-cost Archive tier.`,
+        routes: `Powers Log Search Alert Rules, Azure Monitor Workbooks, VM Insights, and Microsoft Sentinel SIEM correlation.`
+      }
+    };
+
+    const KQL_QUERIES = {
+      heartbeat: {
+        title: `VM Agent Availability (Heartbeat)`,
+        table: `Heartbeat`,
+        purpose: `Detect VMs whose Azure Monitor Agent has stopped reporting within the last 15 minutes—critical for identifying crashed hosts or broken network telemetry paths.`,
+        code: `<span class="kql-kw">Heartbeat</span>
+<span class="kql-op">|</span> <span class="kql-kw">summarize</span> LastCall = max(TimeGenerated) <span class="kql-kw">by</span> Computer, OSType
+<span class="kql-op">|</span> <span class="kql-kw">where</span> LastCall < ago(15m)
+<span class="kql-op">|</span> <span class="kql-kw">project</span> Computer, OSType, LastCall
+<span class="kql-op">|</span> <span class="kql-kw">sort by</span> LastCall asc`,
+        operators: [
+          [`summarize max()`, `Finds the single most recent heartbeat timestamp per Computer.`],
+          [`ago(15m)`, `Filters to hosts silent for more than 15 minutes.`],
+          [`project`, `Selects only the relevant output columns.`]
+        ],
+        headers: [`Computer`, `OSType`, `LastCall (UTC)`],
+        rows: [
+          [`vm-app-east-03`, `Linux`, `2026-12-03 14:12:04`],
+          [`vm-worker-07`, `Windows`, `2026-12-03 14:19:41`]
+        ]
+      },
+      perf: {
+        title: `Top CPU Utilization by VM (Perf)`,
+        table: `Perf`,
+        purpose: `Aggregates guest OS processor counters into 5-minute buckets over the last hour to pinpoint sustained CPU saturation rather than brief spikes.`,
+        code: `<span class="kql-kw">Perf</span>
+<span class="kql-op">|</span> <span class="kql-kw">where</span> TimeGenerated > ago(1h)
+<span class="kql-op">|</span> <span class="kql-kw">where</span> ObjectName == "Processor" <span class="kql-kw">and</span> CounterName == "% Processor Time"
+<span class="kql-op">|</span> <span class="kql-kw">summarize</span> AvgCPU = round(avg(CounterValue), 1) <span class="kql-kw">by</span> Computer, bin(TimeGenerated, 5m)
+<span class="kql-op">|</span> <span class="kql-kw">where</span> AvgCPU > 80
+<span class="kql-op">|</span> <span class="kql-kw">sort by</span> AvgCPU desc`,
+        operators: [
+          [`ObjectName / CounterName`, `Targets the exact Windows/Linux CPU performance counter.`],
+          [`bin(TimeGenerated, 5m)`, `Groups samples into clean 5-minute time windows.`],
+          [`round(avg(...), 1)`, `Computes readable mean CPU percentage per window.`]
+        ],
+        headers: [`Computer`, `TimeGenerated (5m bin)`, `AvgCPU %`],
+        rows: [
+          [`vm-sql-prod-01`, `14:40:00`, `94.6`],
+          [`vm-sql-prod-01`, `14:35:00`, `88.2`],
+          [`vm-api-node-02`, `14:40:00`, `82.9`]
+        ]
+      },
+      activity: {
+        title: `Control-Plane Resource Deletions (AzureActivity)`,
+        table: `AzureActivity`,
+        purpose: `Audits successful delete operations across the subscription to answer "who deleted a VM, disk, or NSG and when?" during incident triage.`,
+        code: `<span class="kql-kw">AzureActivity</span>
+<span class="kql-op">|</span> <span class="kql-kw">where</span> TimeGenerated > ago(24h)
+<span class="kql-op">|</span> <span class="kql-kw">where</span> OperationNameValue <span class="kql-kw">endswith</span> "DELETE"
+<span class="kql-op">|</span> <span class="kql-kw">where</span> ActivityStatusValue == "Success"
+<span class="kql-op">|</span> <span class="kql-kw">project</span> TimeGenerated, Caller, OperationNameValue, ResourceGroup`,
+        operators: [
+          [`endswith "DELETE"`, `Matches any ARM resource provider delete action.`],
+          [`ActivityStatusValue`, `Filters out failed RBAC attempts to show completed deletions.`],
+          [`Caller`, `Identifies the Entra ID user or Managed Identity.`]
+        ],
+        headers: [`TimeGenerated`, `Caller`, `OperationNameValue`, `ResourceGroup`],
+        rows: [
+          [`11:04:19`, `admin@contoso.com`, `Microsoft.Compute/virtualMachines/delete`, `rg-staging`],
+          [`09:38:52`, `sp-terraform-ci`, `Microsoft.Network/networkInterfaces/delete`, `rg-network-dev`]
+        ]
+      },
+      syslog: {
+        title: `Critical Linux Syslog Errors (Syslog)`,
+        table: `Syslog`,
+        purpose: `Surfaces high-severity Linux kernel, auth, and daemon failures collected by AMA + Data Collection Rules across all Linux VMs.`,
+        code: `<span class="kql-kw">Syslog</span>
+<span class="kql-op">|</span> <span class="kql-kw">where</span> TimeGenerated > ago(6h)
+<span class="kql-op">|</span> <span class="kql-kw">where</span> SeverityLevel <span class="kql-kw">in</span> ("err", "crit", "alert", "emerg")
+<span class="kql-op">|</span> <span class="kql-kw">summarize</span> ErrorCount = count() <span class="kql-kw">by</span> Computer, Facility, ProcessName
+<span class="kql-op">|</span> <span class="kql-kw">sort by</span> ErrorCount desc`,
+        operators: [
+          [`SeverityLevel in (...)`, `Focuses on actionable error/critical levels, ignoring info noise.`],
+          [`summarize count()`, `Aggregates repeated log floods into a ranked summary.`],
+          [`Facility, ProcessName`, `Pinpoints the failing Linux subsystem or daemon.`]
+        ],
+        headers: [`Computer`, `Facility`, `ProcessName`, `ErrorCount`],
+        rows: [
+          [`vm-web-linux-01`, `daemon`, `nginx`, `47`],
+          [`vm-db-linux-02`, `kern`, `kernel`, `12`]
+        ]
+      }
+    };
+
+    /* ============================
+       STATE & HANDLERS (hoisted)
+       ============================ */
+
+    let softDeleteDay = -1; // -1 = protected, 0 = just deleted, 7 = day 7, 14 = day 14, 15 = purged
+    let alertMode = 'metric';
+    let alertThreshold = 80;
+    let alertValue = 62;
+
+    function selectRedundancy(mode) {
+      const data = REDUNDANCY_DATA[mode];
+      if (!data) return;
+
+      ['lrs', 'grs', 'zrs'].forEach(function(key) {
+        const tab = document.getElementById('tab-red-' + key);
+        const row = document.getElementById('row-red-' + key);
+        const active = key === mode;
+        if (tab) {
+          tab.classList.toggle('is-active', active);
+          tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        }
+        if (row) {
+          row.classList.toggle('is-selected', active);
+        }
+      });
+
+      const svgTitle = document.getElementById('svg-redundancy-title');
+      const svgSub = document.getElementById('svg-redundancy-sub');
+      if (svgTitle) svgTitle.textContent = data.svgTitle;
+      if (svgSub) svgSub.textContent = data.svgSub;
+
+      const panel = document.getElementById('redundancy-detail-panel');
+      if (!panel) return;
+
+      let specsHtml = '';
+      data.specs.forEach(function(pair) {
+        specsHtml += `<li><span>${pair[0]}</span><strong class="mono">${pair[1]}</strong></li>`;
+      });
+
+      panel.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap; margin-bottom: var(--space-sm);">
+          <strong style="font-size: 1.0625rem;">${data.title}</strong>
+          <span class="tag ${data.badgeClass}">${data.badge}</span>
+        </div>
+        <p class="prose" style="font-size: 0.9375rem; margin-bottom: var(--space-md);">${data.summary}</p>
+        <ul class="detail-list">${specsHtml}</ul>
+      `;
+    }
+
+    function softDeleteAction(action) {
+      if (action === 'delete') {
+        softDeleteDay = 0;
+      } else if (action === 'advance') {
+        if (softDeleteDay === 0) softDeleteDay = 7;
+        else if (softDeleteDay === 7) softDeleteDay = 14;
+        else if (softDeleteDay === 14) softDeleteDay = 15;
+      } else if (action === 'undelete') {
+        softDeleteDay = -1;
+      } else if (action === 'reset') {
+        softDeleteDay = -1;
+      }
+      renderSoftDeleteState();
+    }
+
+    function renderSoftDeleteState() {
+      const heading = document.getElementById('sd-status-heading');
+      const btnDel = document.getElementById('btn-sd-delete');
+      const btnAdv = document.getElementById('btn-sd-advance');
+      const btnUndel = document.getElementById('btn-sd-undelete');
+      const fb = document.getElementById('sd-feedback');
+      const fbTitle = document.getElementById('sd-feedback-title');
+      const fbBody = document.getElementById('sd-feedback-body');
+
+      const s0 = document.getElementById('sd-step-0');
+      const s1 = document.getElementById('sd-step-1');
+      const s2 = document.getElementById('sd-step-2');
+      const s3 = document.getElementById('sd-step-3');
+
+      [s0, s1, s2, s3].forEach(function(el) {
+        if (el) el.className = 'timeline-step';
+      });
+
+      if (softDeleteDay === -1) {
+        if (heading) heading.textContent = `Current State: Active Backup Protection (VM-Prod-01)`;
+        if (s0) s0.className = 'timeline-step is-active is-safe';
+        if (btnDel) btnDel.disabled = false;
+        if (btnAdv) { btnAdv.disabled = true; btnAdv.textContent = `Advance 7 Days`; }
+        if (btnUndel) btnUndel.disabled = true;
+        if (fb) fb.className = 'notice notice-success';
+        if (fbTitle) fbTitle.textContent = `Protected: 14-day Soft Delete guard is armed`;
+        if (fbBody) fbBody.textContent = `Daily backups are running normally. Trigger "Stop Protection & Delete Data" to test how Soft Delete intercepts deletion.`;
+      } else if (softDeleteDay === 0) {
+        if (heading) heading.textContent = `Current State: Soft-Deleted (Day 0 of 14 · 14 days remaining)`;
+        if (s1) s1.className = 'timeline-step is-active is-warn';
+        if (btnDel) btnDel.disabled = true;
+        if (btnAdv) { btnAdv.disabled = false; btnAdv.textContent = `Advance to Day 7`; }
+        if (btnUndel) btnUndel.disabled = false;
+        if (fb) fb.className = 'notice notice-warn';
+        if (fbTitle) fbTitle.textContent = `Soft-Deleted: Backup data retained for 14 days at $0 cost`;
+        if (fbBody) fbBody.textContent = `Scheduled backups stopped immediately, but all recovery points remain intact inside the vault. An administrator can click "Undelete & Restore" right now.`;
+      } else if (softDeleteDay === 7) {
+        if (heading) heading.textContent = `Current State: Soft-Deleted Grace Window (Day 7 of 14 · 7 days remaining)`;
+        if (s2) s2.className = 'timeline-step is-active is-warn';
+        if (btnDel) btnDel.disabled = true;
+        if (btnAdv) { btnAdv.disabled = false; btnAdv.textContent = `Advance to Day 14`; }
+        if (btnUndel) btnUndel.disabled = false;
+        if (fb) fb.className = 'notice notice-warn';
+        if (fbTitle) fbTitle.textContent = `Day 7 Check: Recovery points still intact and recoverable`;
+        if (fbBody) fbBody.textContent = `Even a week after an attack or misclick, recovery points are untouched. Undeleting restores full access to every prior snapshot.`;
+      } else if (softDeleteDay === 14) {
+        if (heading) heading.textContent = `Current State: Final Grace Day (Day 14 of 14 · Purge imminent)`;
+        if (s2) s2.className = 'timeline-step is-active is-warn';
+        if (btnDel) btnDel.disabled = true;
+        if (btnAdv) { btnAdv.disabled = false; btnAdv.textContent = `Advance to Day 15 (Purge)`; }
+        if (btnUndel) btnUndel.disabled = false;
+        if (fb) fb.className = 'notice notice-warn';
+        if (fbTitle) fbTitle.textContent = `Final 24 Hours: Last chance to undelete before permanent purge`;
+        if (fbBody) fbBody.textContent = `Once Day 14 expires without an Undelete action, Azure Backup permanently erases the soft-deleted recovery points.`;
+      } else {
+        if (heading) heading.textContent = `Current State: Permanently Purged (Day 15 · Data Erased)`;
+        if (s3) s3.className = 'timeline-step is-active is-danger';
+        if (btnDel) btnDel.disabled = true;
+        if (btnAdv) { btnAdv.disabled = true; btnAdv.textContent = `Retention Expired`; }
+        if (btnUndel) btnUndel.disabled = true;
+        if (fb) fb.className = 'notice notice-error';
+        if (fbTitle) fbTitle.textContent = `Purged: 14-day Soft Delete window expired`;
+        if (fbBody) fbBody.textContent = `Backup data has been permanently deleted and can no longer be restored. Click "Reset Demo" to return to an active state.`;
+      }
+    }
+
+    function selectRecovery(mode) {
+      const data = RECOVERY_OPTIONS[mode];
+      if (!data) return;
+
+      ['newvm', 'disks', 'replace', 'ilr'].forEach(function(key) {
+        const btn = document.getElementById('btn-rec-' + key);
+        if (btn) btn.classList.toggle('is-active', key === mode);
+      });
+
+      const selectEl = document.getElementById('rec-scenario-select');
+      if (selectEl && selectEl.value !== mode) {
+        selectEl.value = mode;
+      }
+
+      const card = document.getElementById('recovery-detail-card');
+      if (!card) return;
+
+      let stepsHtml = '';
+      data.steps.forEach(function(step, idx) {
+        stepsHtml += `<li><span><strong class="mono">0${idx + 1}.</strong> ${step}</span></li>`;
+      });
+
+      card.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap; margin-bottom: var(--space-xs);">
+          <span class="label">${data.kicker}</span>
+          <span class="tag">${data.tag}</span>
+        </div>
+        <h3 class="sub-heading">${data.title}</h3>
+        <p class="prose" style="margin-bottom: var(--space-md);">${data.summary}</p>
+        <span class="label" style="margin-bottom: var(--space-xs);">Execution Workflow</span>
+        <ul class="detail-list" style="margin-bottom: var(--space-md);">${stepsHtml}</ul>
+        <div class="notice">
+          <p class="notice-title">Operational Trade-off</p>
+          <p class="notice-body">${data.tradeoff}</p>
+        </div>
+      `;
+    }
+
+    function matchRecoveryScenario(mode) {
+      selectRecovery(mode);
+      const msg = document.getElementById('scenario-matcher-text');
+      const data = RECOVERY_OPTIONS[mode];
+      if (msg && data) {
+        msg.innerHTML = `Recommended path: <strong>${data.title}</strong> (${data.tag}). Inspect the workflow steps above.`;
+      }
+    }
+
+    function inspectPipeline(nodeId) {
+      const info = PIPELINE_NODES[nodeId];
+      if (!info) return;
+
+      ['activity', 'diag', 'ama', 'metrics', 'law'].forEach(function(id) {
+        const btn = document.getElementById('btn-pipe-' + id);
+        if (btn) {
+          btn.className = id === nodeId ? 'btn btn-secondary' : 'btn btn-ghost';
+        }
+        const g = document.getElementById('node-' + id);
+        if (!g) return;
+        const box = g.querySelector('rect.node-box');
+        if (!box) return;
+        if (id === nodeId) {
+          box.setAttribute('stroke', 'var(--primary)');
+          box.setAttribute('stroke-width', '2');
+        } else {
+          box.setAttribute('stroke', 'var(--outline)');
+          box.setAttribute('stroke-width', '1');
+        }
+      });
+
+      const panel = document.getElementById('pipeline-inspector');
+      if (!panel) return;
+      panel.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap; margin-bottom: var(--space-xs);">
+          <strong style="font-size: 1.0625rem;">${info.title}</strong>
+          <span class="tag">${info.badge}</span>
+        </div>
+        <p class="prose" style="font-size: 0.9375rem; margin-bottom: var(--space-sm);">${info.summary}</p>
+        <p class="muted" style="margin: 0;"><strong>Routing &amp; Retention:</strong> ${info.routes}</p>
+      `;
+    }
+
+    function selectKql(key) {
+      const q = KQL_QUERIES[key];
+      if (!q) return;
+
+      ['heartbeat', 'perf', 'activity', 'syslog'].forEach(function(id) {
+        const tab = document.getElementById('tab-kql-' + id);
+        if (tab) tab.classList.toggle('is-active', id === key);
+      });
+
+      const codeBox = document.getElementById('kql-code-box');
+      if (codeBox) codeBox.innerHTML = q.code;
+
+      const tableBox = document.getElementById('kql-table-box');
+      if (tableBox) {
+        let ths = q.headers.map(function(h) { return `<th>${h}</th>`; }).join('');
+        let trs = q.rows.map(function(row) {
+          let tds = row.map(function(cell) { return `<td class="mono">${cell}</td>`; }).join('');
+          return `<tr>${tds}</tr>`;
+        }).join('');
+        tableBox.innerHTML = `<table><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>`;
+      }
+
+      const explainBox = document.getElementById('kql-explain-box');
+      if (explainBox) {
+        let opsHtml = q.operators.map(function(op) {
+          return `<li><strong class="mono">${op[0]}</strong><span>${op[1]}</span></li>`;
+        }).join('');
+        explainBox.innerHTML = `
+          <div>
+            <span class="label">Source Table · ${q.table}</span>
+            <h3 class="sub-heading" style="margin-top: var(--space-xs); margin-bottom: var(--space-xs);">${q.title}</h3>
+            <p class="prose" style="font-size: 0.9375rem;">${q.purpose}</p>
+          </div>
+          <div>
+            <span class="label" style="margin-bottom: var(--space-xs);">Operator Breakdown</span>
+            <ul class="detail-list">${opsHtml}</ul>
+          </div>
+        `;
+      }
+    }
+
+    function setAlertMode(mode) {
+      alertMode = mode;
+      const tabM = document.getElementById('tab-alert-metric');
+      const tabL = document.getElementById('tab-alert-log');
+      if (tabM) tabM.classList.toggle('is-active', mode === 'metric');
+      if (tabL) tabL.classList.toggle('is-active', mode === 'log');
+
+      const slider = document.getElementById('alert-signal-slider');
+      const threshSel = document.getElementById('alert-threshold-select');
+      const maxLabel = document.getElementById('gauge-max-label');
+
+      if (mode === 'metric') {
+        if (slider) { slider.min = '10'; slider.max = '100'; slider.value = '62'; }
+        if (threshSel) {
+          threshSel.innerHTML = `<option value="80">Warning Threshold (&gt; 80% · Sev 2)</option><option value="90">Critical Threshold (&gt; 90% · Sev 1)</option>`;
+        }
+        if (maxLabel) maxLabel.textContent = `100%`;
+        alertValue = 62;
+        alertThreshold = 80;
+      } else {
+        if (slider) { slider.min = '0'; slider.max = '50'; slider.value = '6'; }
+        if (threshSel) {
+          threshSel.innerHTML = `<option value="15">Warning Threshold (&gt; 15 errors / 5m · Sev 2)</option><option value="30">Critical Threshold (&gt; 30 errors / 5m · Sev 1)</option>`;
+        }
+        if (maxLabel) maxLabel.textContent = `50 errs`;
+        alertValue = 6;
+        alertThreshold = 15;
+      }
+      renderAlertSimulation();
+    }
+
+    function updateAlertSimulation(val) {
+      alertValue = Number(val);
+      renderAlertSimulation();
+    }
+
+    function updateAlertThreshold(val) {
+      alertThreshold = Number(val);
+      renderAlertSimulation();
+    }
+
+    function renderAlertSimulation() {
+      const isMetric = alertMode === 'metric';
+      const maxVal = isMetric ? 100 : 50;
+      const unit = isMetric ? `%` : ` errors`;
+      const sev = (isMetric && alertThreshold >= 90) || (!isMetric && alertThreshold >= 30) ? `Sev 1` : `Sev 2`;
+      const isFired = alertValue > alertThreshold;
+
+      const sliderLabel = document.getElementById('alert-slider-label');
+      if (sliderLabel) {
+        const prefix = isMetric ? `Simulated Percentage CPU (5-min aggregation): ` : `Simulated KQL HTTP 500 Count (5-min window): `;
+        sliderLabel.innerHTML = `${prefix}<strong class="mono">${alertValue}${unit}</strong>`;
+      }
+
+      const gaugeFill = document.getElementById('gauge-fill');
+      const threshLine = document.getElementById('gauge-threshold-line');
+      const threshText = document.getElementById('gauge-threshold-text');
+      const fillWidth = Math.max(0, Math.min(480, Math.round((alertValue / maxVal) * 480)));
+      const threshX = Math.max(0, Math.min(480, Math.round((alertThreshold / maxVal) * 480)));
+
+      if (gaugeFill) {
+        gaugeFill.setAttribute('width', String(fillWidth));
+        gaugeFill.setAttribute('fill', isFired ? 'var(--error)' : 'var(--primary)');
+      }
+      if (threshLine) {
+        threshLine.setAttribute('x1', String(threshX));
+        threshLine.setAttribute('x2', String(threshX));
+      }
+      if (threshText) {
+        threshText.setAttribute('x', String(Math.min(420, Math.max(60, threshX))));
+        threshText.textContent = `THRESHOLD ${alertThreshold}${isMetric ? '%' : ''}`;
+      }
+
+      const stateTitle = document.getElementById('alert-state-title');
+      const stateBadge = document.getElementById('alert-state-badge');
+      const box = document.getElementById('alert-dispatch-box');
+      const boxTitle = document.getElementById('alert-dispatch-title');
+      const boxBody = document.getElementById('alert-dispatch-body');
+
+      if (isFired) {
+        if (stateTitle) stateTitle.textContent = `FIRED · Threshold Breached (${alertValue}${unit} > ${alertThreshold}${unit})`;
+        if (stateBadge) {
+          stateBadge.className = 'tag tag-error';
+          stateBadge.textContent = `Alert Fired · ${sev}`;
+        }
+        if (box) box.className = 'notice notice-error';
+        if (boxTitle) boxTitle.textContent = `Action Group "ag-ops-remediation" Executed (${sev})`;
+        if (boxBody) {
+          boxBody.textContent = isMetric
+            ? `Metric Alert triggered near real-time: Email/SMS + Azure App Push delivered to On-Call SRE, Logic App opened an incident ticket, and the Automation Runbook initiated VM scale-out.`
+            : `Log Search Alert triggered after scheduled KQL query returned ${alertValue} rows: Email/SMS dispatched to On-Call SRE and Webhook payload sent to Logic App for triage.`;
+        }
+      } else {
+        if (stateTitle) stateTitle.textContent = `OK · Within Normal Baseline (${alertValue}${unit} <= ${alertThreshold}${unit})`;
+        if (stateBadge) {
+          stateBadge.className = 'tag tag-success';
+          stateBadge.textContent = `Healthy · No Alert`;
+        }
+        if (box) box.className = 'notice notice-success';
+        if (boxTitle) boxTitle.textContent = `Monitoring: No notifications dispatched`;
+        if (boxBody) {
+          boxBody.textContent = `Current telemetry (${alertValue}${unit}) remains at or below the ${alertThreshold}${unit} threshold. Raise the slider past ${alertThreshold}${unit} to fire the Action Group.`;
+        }
+      }
+    }
+
+    /* Initialize default interactive states on load */
+    document.addEventListener('DOMContentLoaded', function() {
+      selectRedundancy('grs');
+      renderSoftDeleteState();
+      selectRecovery('newvm');
+      inspectPipeline('activity');
+      selectKql('heartbeat');
+      renderAlertSimulation();
+    });
+  </script>
+ </body>
+</html>

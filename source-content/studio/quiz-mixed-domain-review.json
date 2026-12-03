@@ -1,0 +1,294 @@
+{
+  "quiz": [
+    {
+      "type": "multiple_choice",
+      "question": "An Azure Administrator is establishing a business continuity and disaster recovery plan for company virtual machines. Based on the prerequisites outlined in the AZ-104 syllabus, which foundational domain of knowledge directly supports managing backup and restore operations?",
+      "answerOptions": [
+        {
+          "text": "Understanding resilience and disaster recovery, including backup and restore operations.",
+          "isCorrect": true,
+          "rationale": "A foundational grasp of resilience and disaster recovery principles enables administrators to properly plan, execute, and validate data recovery procedures during system failures."
+        },
+        {
+          "text": "Configuring Border Gateway Protocol (BGP) dynamic routing for hybrid network links.",
+          "isCorrect": false,
+          "rationale": "Dynamic network routing manages traffic paths across hybrid connections but does not cover data protection or backup strategies."
+        },
+        {
+          "text": "Developing custom C# microservices to automate cloud database schema updates.",
+          "isCorrect": false,
+          "rationale": "Application software development in C# is a developer role requirement rather than a core prerequisite for infrastructure backup management."
+        },
+        {
+          "text": "Managing physical disk RAID configurations inside cloud hardware chassis.",
+          "isCorrect": false,
+          "rationale": "Physical storage hardware maintenance is managed directly by Microsoft within Azure datacenters and is not configured by cloud administrators."
+        }
+      ],
+      "hint": "Identify the prerequisite knowledge area directly associated with keeping systems operational and recovering data."
+    },
+    {
+      "type": "multiple_select",
+      "question": "An operational team needs to strengthen system health awareness and minimize downtime across their Azure environment. According to the AZ-104 modules on monitoring and alerting, which capabilities are key parts of implementing an effective monitoring solution?",
+      "answerOptions": [
+        {
+          "text": "Improving incident response with alerting on Azure.",
+          "isCorrect": true,
+          "rationale": "Alerting mechanisms proactively notify operational teams when resource metrics exceed safe boundaries or when system failures occur."
+        },
+        {
+          "text": "Analyzing infrastructure health and operational data using Azure Monitor logs.",
+          "isCorrect": true,
+          "rationale": "Analyzing log telemetry allows administrators to perform root-cause analysis and evaluate infrastructure performance trends over time."
+        },
+        {
+          "text": "Configuring local Active Directory Domain Services schema extensions.",
+          "isCorrect": false,
+          "rationale": "Modifying on-premises identity schemas is an identity management task rather than a cloud health monitoring or alerting function."
+        },
+        {
+          "text": "Replacing failing physical hardware components in the cloud datacenter.",
+          "isCorrect": false,
+          "rationale": "Physical server maintenance is handled exclusively by cloud facility technicians rather than through Azure monitoring tools."
+        }
+      ],
+      "hint": "Select the two core capabilities in the AZ-104 monitoring curriculum dedicated to incident notification and log telemetry evaluation.",
+      "hasAllOfTheAbove": false,
+      "hasNoneOfTheAbove": false
+    },
+    {
+      "type": "multiple_choice",
+      "question": "An administrator is responsible for protecting compute workloads running on Azure Virtual Machines against corruption or accidental deletion. What primary objective is targeted in the AZ-104 module 'Protect your virtual machines by using Azure Backup'?",
+      "answerOptions": [
+        {
+          "text": "To protect virtual machine data and state so workloads can be restored in the event of failure or data corruption.",
+          "isCorrect": true,
+          "rationale": "Azure Backup for virtual machines ensures point-in-time recovery points are maintained to restore VM workloads safely after data loss or corruption."
+        },
+        {
+          "text": "To automatically adjust virtual machine CPU cores and RAM during periods of elevated user traffic.",
+          "isCorrect": false,
+          "rationale": "Dynamically resizing virtual machine hardware specs is handled by compute scaling features, not backup solutions."
+        },
+        {
+          "text": "To convert Windows virtual machines into lightweight Docker container images automatically.",
+          "isCorrect": false,
+          "rationale": "Containerization involves modernizing app deployment models, which is distinct from protecting virtual machine data."
+        },
+        {
+          "text": "To route incoming internet traffic across multiple virtual machine instances.",
+          "isCorrect": false,
+          "rationale": "Traffic distribution across virtual machines is managed by load balancers rather than backup services."
+        }
+      ],
+      "hint": "Consider the primary goal of backing up a virtual server image in a cloud infrastructure."
+    },
+    {
+      "type": "multiple_choice",
+      "question": "A cloud administrator is tasked with defining rules to govern resource configuration compliance across an Azure subscription. Which AZ-104 topic addresses grouping policy definitions to help manage compliance at scale?",
+      "answerOptions": [
+        {
+          "text": "Azure Policy initiatives",
+          "isCorrect": true,
+          "rationale": "Azure Policy initiatives group multiple policy definitions together to streamline governance management and compliance auditing at scale."
+        },
+        {
+          "text": "Network security groups",
+          "isCorrect": false,
+          "rationale": "Network security groups filter network traffic to network interfaces and subnets rather than enforcing organizational compliance policies."
+        },
+        {
+          "text": "Azure App Service plans",
+          "isCorrect": false,
+          "rationale": "App Service plans define the compute resources and regions for hosting web applications rather than managing compliance governance."
+        },
+        {
+          "text": "Azure Virtual Network peering",
+          "isCorrect": false,
+          "rationale": "Virtual network peering connects distinct virtual networks to enable private traffic routing, not policy enforcement."
+        }
+      ],
+      "hint": "Think of the feature that bundles multiple compliance policy definitions into a single object."
+    },
+    {
+      "type": "multiple_select",
+      "question": "According to the official Microsoft Azure Administrator profile and course overview, what key responsibilities fall under the domain of an Azure Administrator? (Select THREE)",
+      "answerOptions": [
+        {
+          "text": "Implementing, managing, and monitoring identity, governance, storage, compute, and virtual networks.",
+          "isCorrect": true,
+          "rationale": "This encompasses the core operational scope of managing infrastructure services within an Azure environment."
+        },
+        {
+          "text": "Provisioning, sizing, monitoring, and adjusting resources as appropriate for organizational needs.",
+          "isCorrect": true,
+          "rationale": "Administrators continuously optimize compute, storage, and networking capacity based on performance requirements."
+        },
+        {
+          "text": "Managing network traffic, connecting Azure and on-premises sites, and implementing storage solutions.",
+          "isCorrect": true,
+          "rationale": "Connecting hybrid sites and managing traffic routing are fundamental connectivity and data duties of the role."
+        },
+        {
+          "text": "Authoring custom low-level device drivers for third-party storage controller hardware.",
+          "isCorrect": false,
+          "rationale": "Writing operating system device drivers is a low-level software engineering task, not a cloud infrastructure administration responsibility."
+        }
+      ],
+      "hint": "Look for options detailing identity, resource provisioning, governance, compute, storage, and networking management."
+    },
+    {
+      "type": "multiple_choice",
+      "question": "An administrator needs to restrict access to Azure storage account management operations based on the principle of least privilege. Which AZ-104 topic specifically focuses on controlling access to Azure resources using fine-grained permissions?",
+      "answerOptions": [
+        {
+          "text": "Azure role-based access control (Azure RBAC)",
+          "isCorrect": true,
+          "rationale": "Azure RBAC allows administrators to assign granular permissions to users, groups, and service principals over specific Azure resource scopes."
+        },
+        {
+          "text": "Azure Load Balancer",
+          "isCorrect": false,
+          "rationale": "Azure Load Balancer distributes network traffic among backend resources rather than managing identity access permissions."
+        },
+        {
+          "text": "Azure Network Watcher",
+          "isCorrect": false,
+          "rationale": "Azure Network Watcher provides tools to monitor, diagnose, and view metrics for Azure networking resources."
+        },
+        {
+          "text": "Azure DNS",
+          "isCorrect": false,
+          "rationale": "Azure DNS hosts Domain Name System records for domain resolution rather than managing security authorization."
+        }
+      ],
+      "hint": "Focus on the authorization model used in Azure to assign permission roles to identities."
+    },
+    {
+      "type": "multiple_select",
+      "question": "Before starting advanced Azure administration tasks, candidates should understand key networking and identity concepts. Which of the following are listed as official prerequisite knowledge items for the AZ-104 learning paths? (Select TWO)",
+      "answerOptions": [
+        {
+          "text": "Understanding of network configurations, including TCP/IP, Domain Name System (DNS), VPNs, firewalls, and encryption.",
+          "isCorrect": true,
+          "rationale": "Solid networking foundational knowledge is required to configure virtual networks, VPN connections, and security rules."
+        },
+        {
+          "text": "Understanding of Active Directory concepts, including users, groups, and role-based access control.",
+          "isCorrect": true,
+          "rationale": "Identity management background is essential for securing resources and administering Microsoft Entra ID environments."
+        },
+        {
+          "text": "Expertise in building high-frequency algorithmic stock trading platforms.",
+          "isCorrect": false,
+          "rationale": "Financial trading software development is entirely unrelated to standard IT administrator prerequisites."
+        },
+        {
+          "text": "Professional certification in physical fiber-optic cable splicing and installation.",
+          "isCorrect": false,
+          "rationale": "Physical layer infrastructure cabling work is out of scope for cloud resource administration."
+        }
+      ],
+      "hint": "Identify the foundational IT concepts covering network protocols, security, and directory service user management."
+    },
+    {
+      "type": "multiple_choice",
+      "question": "To secure subnet traffic and control incoming connections to Azure virtual machines, an administrator creates filtering rules. Which AZ-104 course episode specifically covers configuring these security rule boundaries?",
+      "answerOptions": [
+        {
+          "text": "Configure network security groups",
+          "isCorrect": true,
+          "rationale": "Network security groups contain security rules that allow or deny inbound and outbound network traffic for subnets and network interfaces."
+        },
+        {
+          "text": "Configure Azure Files",
+          "isCorrect": false,
+          "rationale": "Azure Files provides fully managed file shares in the cloud rather than network packet filtering rules."
+        },
+        {
+          "text": "Configure Azure App Service plans",
+          "isCorrect": false,
+          "rationale": "App Service plans define compute allocation for web hosting rather than network traffic filtering rules."
+        },
+        {
+          "text": "Configure storage accounts",
+          "isCorrect": false,
+          "rationale": "Storage account configuration covers settings for data blobs, files, and keys rather than virtual network firewall rules."
+        }
+      ],
+      "hint": "Identify the network component responsible for filtering traffic with inbound and outbound security rules."
+    },
+    {
+      "type": "multiple_choice",
+      "question": "When deploying web applications to Azure, an administrator needs an enterprise web-hosting environment that supports auto-scaling and custom domain bindings. Which compute module in the AZ-104 syllabus covers configuring this hosting service?",
+      "answerOptions": [
+        {
+          "text": "Configure Azure App Service",
+          "isCorrect": true,
+          "rationale": "Azure App Service is a Platform-as-a-Service (PaaS) offering dedicated to building, hosting, and scaling web applications."
+        },
+        {
+          "text": "Configure Azure Container Instances",
+          "isCorrect": false,
+          "rationale": "Azure Container Instances provides isolated, serverless container execution rather than traditional full web-app platform hosting."
+        },
+        {
+          "text": "Host your domain on Azure DNS",
+          "isCorrect": false,
+          "rationale": "Azure DNS manages domain name lookup records but does not host web application code or runtime environments."
+        },
+        {
+          "text": "Configure Azure Storage security",
+          "isCorrect": false,
+          "rationale": "Storage security focuses on access keys, shared access signatures, and encryption rather than web app hosting platforms."
+        }
+      ],
+      "hint": "Select the PaaS feature specifically designed for deploying and managing web applications in Azure."
+    },
+    {
+      "type": "multiple_select",
+      "question": "Data storage implementation is a key responsibility for an Azure Administrator. Based on the storage learning path in AZ-104, which topics are essential components of implementing storage solutions in Azure? (Select TWO)",
+      "answerOptions": [
+        {
+          "text": "Configure storage accounts and Azure Blob Storage.",
+          "isCorrect": true,
+          "rationale": "Storage accounts provide the top-level namespace for storing object data, such as unstructured files in Blob Storage."
+        },
+        {
+          "text": "Configure Azure Storage security and Azure Files.",
+          "isCorrect": true,
+          "rationale": "Securing storage access and provisioning SMB/NFS file shares with Azure Files are core storage administration tasks."
+        },
+        {
+          "text": "Construct physical SAN switch fabrics inside Microsoft infrastructure facilities.",
+          "isCorrect": false,
+          "rationale": "Physical SAN infrastructure wiring inside cloud datacenters is managed by Microsoft, not cloud subscribers."
+        },
+        {
+          "text": "Write custom compiler extensions for SQL database query optimization.",
+          "isCorrect": false,
+          "rationale": "Database compiler design is a software engineering task rather than cloud storage administration."
+        }
+      ],
+      "hint": "Identify the two topics covering object storage, cloud file shares, account configuration, and data security."
+    }
+  ],
+  "topics": {
+    "covered": [
+      "Azure Backup and Virtual Machine Protection",
+      "Azure Monitor and Alerting Strategies",
+      "Azure Governance and Policy Initiatives",
+      "Azure Role-Based Access Control (Azure RBAC)",
+      "Virtual Network Security and Network Security Groups",
+      "Azure Storage Administration and File Services",
+      "Azure App Service and Compute Hosting"
+    ],
+    "followUp": [
+      "Recovery Services Vault Configuration and Backup Retention Policies",
+      "Log Analytics Workspaces and Kusto Query Language (KQL)",
+      "Azure Monitor Action Groups and Smart Detection Rules",
+      "Virtual Network Peering and User-Defined Routes",
+      "Microsoft Entra ID Protection and Conditional Access Policies"
+    ]
+  }
+}
