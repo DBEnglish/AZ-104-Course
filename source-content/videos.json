@@ -1,0 +1,152 @@
+[
+  {
+    "episode": 1,
+    "id": "uBqp3ivFC_o",
+    "title": "Course Preview | AZ-104 | Azure Administrator Associate"
+  },
+  {
+    "episode": 2,
+    "id": "6rs-oGmz3pk",
+    "title": "Course Introduction | AZ-104 | Episode 1"
+  },
+  {
+    "episode": 3,
+    "id": "iQfhi0712bM",
+    "title": "Understand Microsoft Entra ID | AZ-104 | Episode 2"
+  },
+  {
+    "episode": 4,
+    "id": "UUkshXoGOD8",
+    "title": "Create, configure, and manage identities | AZ-104 | Episode 3"
+  },
+  {
+    "episode": 5,
+    "id": "9dZK_d-nZp8",
+    "title": "Describe the core architectural components of Azure | AZ-104 | Episode 4"
+  },
+  {
+    "episode": 6,
+    "id": "XGL-8ZaBU4s",
+    "title": "Azure Policy initiatives | AZ-104 | Episode 5"
+  },
+  {
+    "episode": 7,
+    "id": "uk8xwyudb1k",
+    "title": "Secure your Azure resources with Azure role-based access control (Azure RBAC) | AZ-104 | Episode 6"
+  },
+  {
+    "episode": 8,
+    "id": "6UA5TsPffU0",
+    "title": "Configure Azure Resources with the Azure Portal, PowerShell, and the CLI | AZ-104 | Episode 7"
+  },
+  {
+    "episode": 9,
+    "id": "PLwE82PNEpg",
+    "title": "Configure virtual networks | AZ-104 | Episode 8"
+  },
+  {
+    "episode": 10,
+    "id": "6Gr17HqHfUw",
+    "title": "Configure network security groups | AZ-104 | Episode 9"
+  },
+  {
+    "episode": 11,
+    "id": "2meCCu8fHJc",
+    "title": "Host your domain on Azure DNS | AZ-104 | Episode 10"
+  },
+  {
+    "episode": 12,
+    "id": "gxvdN8hZRtQ",
+    "title": "Configure Azure Virtual Network peering | AZ-104 | Episode 11"
+  },
+  {
+    "episode": 13,
+    "id": "EReu507KLUs",
+    "title": "Manage and control traffic flow in your Azure deployment with routes | AZ-104 | Episode 12"
+  },
+  {
+    "episode": 14,
+    "id": "s5v20z0jXoQ",
+    "title": "Introduction to Azure Load Balancer | AZ-104 | Episode 13"
+  },
+  {
+    "episode": 15,
+    "id": "53rKarX6e34",
+    "title": "Introduction to Azure Application Gateway | AZ-104 | Episode 14"
+  },
+  {
+    "episode": 16,
+    "id": "wdzmWO27Ubo",
+    "title": "Introduction to Azure Network Watcher | AZ-104 | Episode 15"
+  },
+  {
+    "episode": 17,
+    "id": "NKmq1t41Zys",
+    "title": "Configure storage accounts | AZ-104 | Episode 16"
+  },
+  {
+    "episode": 18,
+    "id": "eu7tlLbid8I",
+    "title": "Configure Azure Blob Storage | AZ-104 | Episode 17"
+  },
+  {
+    "episode": 19,
+    "id": "4R0amqEvbtQ",
+    "title": "Configure Azure Storage security | AZ-104 | Episode 18"
+  },
+  {
+    "episode": 20,
+    "id": "HucM0tmtKCk",
+    "title": "Configure Azure Files | AZ-104 | Episode 19"
+  },
+  {
+    "episode": 21,
+    "id": "mCMpIUGYI48",
+    "title": "Introduction to Azure virtual machines | AZ-104 | Episode 20"
+  },
+  {
+    "episode": 22,
+    "id": "Sz6yhVDs4yY",
+    "title": "Configure virtual machine availability | AZ-104 | Episode 21"
+  },
+  {
+    "episode": 23,
+    "id": "QnIRaSaq5Wg",
+    "title": "Configure Azure App Service plans | AZ-104 | Episode 22"
+  },
+  {
+    "episode": 24,
+    "id": "gT-N7Dn2uGw",
+    "title": "Configure Azure App Service | AZ-104 | Episode 23"
+  },
+  {
+    "episode": 25,
+    "id": "YMpytDVi6z0",
+    "title": "Configure Azure Container Instances | AZ-104 | Episode 24"
+  },
+  {
+    "episode": 26,
+    "id": "k4M8WxzTDQg",
+    "title": "Introduction to Azure Backup | AZ-104 | Episode 25"
+  },
+  {
+    "episode": 27,
+    "id": "hh2qRBv_BAI",
+    "title": "Protect your virtual machines by using Azure Backup | AZ-104 | Episode 26"
+  },
+  {
+    "episode": 28,
+    "id": "p7Kw1YJl2S4",
+    "title": "Introduction to Azure Monitor | AZ-104 | Episode 27"
+  },
+  {
+    "episode": 29,
+    "id": "AGkyh3jlaw8",
+    "title": "Improve incident response with alerting on Azure | AZ-104 | Episode 28"
+  },
+  {
+    "episode": 30,
+    "id": "Spf9SMfK000",
+    "title": "Analyze your infrastructure using Azure Monitor logs and Course Conclusion | AZ-104 | Episode 29"
+  }
+]

@@ -13,6 +13,7 @@ A static web app built from the AZ-104 Gemini Notebook export. No server code: i
 
 ## Each module has
 
+- **Videos**: thumbnails for the Microsoft Learn AZ-104 episodes the module covers, playable in the page or on YouTube (data in `source-content/videos.json`)
 - **Lesson**: the course-guide chapter for that module
 - **Hands-on labs**: Azure portal, CLI and PowerShell walkthroughs
 - **Visual guide**: the notebook's interactive summary page

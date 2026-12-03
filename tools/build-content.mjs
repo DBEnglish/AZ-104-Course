@@ -101,6 +101,22 @@ function studioQuiz(file, prefix, source) {
 
 const EXTRA = JSON.parse(read("extra-questions.json"));
 
+// Microsoft Learn's "AZ-104: Azure Administrator" playlist. Position 1 is a preview; positions 2–30 are Episodes 1–29.
+const PLAYLIST = "PLahhVEj9XNTcj4dwEwRHozO3xcxI_UHYG";
+const videos = JSON.parse(read("videos.json").replace(/^﻿/, "")).map((v) => {
+  const m = v.title.match(/Episode (\d+)\s*$/);
+  return {
+    episode: m ? +m[1] : 0,
+    id: v.id,
+    title: v.title.split(" | ")[0].trim(),
+  };
+});
+const byEpisode = Object.fromEntries(videos.map((v) => [v.episode, v]));
+function moduleVideos(lesson) {
+  const eps = [...lesson.matchAll(/^- Episode (\d+):/gm)].map((m) => +m[1]);
+  return eps.map((n) => byEpisode[n]).filter(Boolean);
+}
+
 const guideFiles = readdirSync(join(src, "studio")).filter((f) => f.startsWith("visual-guide-"));
 mkdirSync(join(out, "guides"), { recursive: true });
 mkdirSync(join(out, "data"), { recursive: true });
@@ -136,6 +152,7 @@ const modules = MODULES.map((m) => {
     icon: m.icon,
     lesson: g.lesson,
     lab,
+    videos: moduleVideos(g.lesson),
     visualGuide: guideFile ? `guides/${guideFile}` : null,
     questions,
   };
@@ -153,11 +170,13 @@ const course = {
   readiness: readiness ? readiness.replace(/^## .*\n/, "").trim() : "",
   modules,
   extraQuestions,
+  playlist: PLAYLIST,
+  videos,
 };
 
 writeFileSync(join(out, "data", "course.js"), "window.COURSE = " + JSON.stringify(course) + ";\n");
 
 for (const m of modules) {
-  console.log(`Module ${m.id} ${m.title}: lesson ${m.lesson.length} chars, lab ${m.lab.length} chars, ${m.questions.length} questions, guide ${m.visualGuide ? "yes" : "no"}`);
+  console.log(`Module ${m.id} ${m.title}: lesson ${m.lesson.length} chars, lab ${m.lab.length} chars, ${m.questions.length} questions, ${m.videos.length} videos (${m.videos.map((v) => v.episode).join(",")}), guide ${m.visualGuide ? "yes" : "no"}`);
 }
 console.log(`Extra exam questions: ${extraQuestions.length}`);

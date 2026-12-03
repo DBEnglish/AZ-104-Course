@@ -12,7 +12,7 @@
   function load() {
     try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; }
   }
-  let P = Object.assign({ lesson: {}, lab: {}, guide: {}, quiz: {}, exam: null }, load());
+  let P = Object.assign({ lesson: {}, lab: {}, guide: {}, quiz: {}, videos: {}, exam: null }, load());
   function save() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) { /* private mode */ } }
 
   // ---------- theme ----------
@@ -38,6 +38,71 @@
     ...C.modules.flatMap((m) => m.questions.map((q) => Object.assign({ moduleId: m.id }, q))),
     ...C.extraQuestions.map((q) => Object.assign({ moduleId: 0 }, q)),
   ];
+
+  // ---------- videos ----------
+  const VIDEOS = Object.fromEntries((C.videos || []).map((v) => [v.episode, v]));
+  const watchUrl = (v) => `https://www.youtube.com/watch?v=${v.id}&list=${C.playlist}`;
+  const playlistUrl = () => `https://www.youtube.com/playlist?list=${C.playlist}`;
+  const thumb = (v) => `https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`;
+
+  function videoCard(v, compact) {
+    const seen = !!P.videos[v.id];
+    return `<div class="video-card ${compact ? "compact" : ""}">
+      <button type="button" class="video-thumb" data-video="${v.id}" aria-label="Play Episode ${v.episode}: ${esc(v.title)}">
+        <img src="${thumb(v)}" alt="" loading="lazy" width="320" height="180">
+        <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></span>
+        ${seen ? '<span class="seen">✓ Watched</span>' : ""}
+      </button>
+      <div class="video-meta">
+        <span class="ep">${v.episode ? "Episode " + v.episode : "Course preview"}</span>
+        <span class="vt">${esc(v.title)}</span>
+        <a href="${watchUrl(v)}" target="_blank" rel="noopener" data-watch="${v.id}">Watch on YouTube ↗</a>
+      </div>
+    </div>`;
+  }
+
+  // Swap a thumbnail for the embedded player when clicked; remember it as watched.
+  document.addEventListener("click", (e) => {
+    const t = e.target.closest(".video-thumb");
+    const ext = e.target.closest("[data-watch]");
+    const id = t ? t.dataset.video : ext ? ext.dataset.watch : null;
+    if (!id) return;
+    P.videos[id] = true;
+    save();
+    if (!t) return;
+    const f = document.createElement("iframe");
+    f.className = "video-frame";
+    f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+    f.title = t.getAttribute("aria-label") || "Video";
+    f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+    f.allowFullscreen = true;
+    t.replaceWith(f);
+  });
+
+  // In lessons: turn "Episode N: ..." lists into video cards and link other "Episode N" mentions.
+  function enhanceEpisodes(root) {
+    root.querySelectorAll("ul").forEach((ul) => {
+      const items = [...ul.children];
+      const eps = items.map((li) => (li.textContent.match(/^\s*Episode (\d+):/) || [])[1]).map(Number);
+      if (!items.length || eps.some((n) => !VIDEOS[n])) return;
+      const grid = document.createElement("div");
+      grid.className = "video-grid compact-grid";
+      grid.innerHTML = eps.map((n) => videoCard(VIDEOS[n], true)).join("");
+      ul.replaceWith(grid);
+    });
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: (n) => /Episodes? \d+/.test(n.nodeValue) && !n.parentElement.closest("a, pre, code, .video-card") ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT,
+    });
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach((node) => {
+      const html = esc(node.nodeValue).replace(/(Episodes? )(\d+)/g, (m, word, n) =>
+        VIDEOS[n] ? `<a href="${watchUrl(VIDEOS[n])}" target="_blank" rel="noopener" data-watch="${VIDEOS[n].id}" title="${esc(VIDEOS[n].title)}">${word}${n}</a>` : m);
+      const span = document.createElement("span");
+      span.innerHTML = html;
+      node.replaceWith(...span.childNodes);
+    });
+  }
 
   function renderMarkdown(md) {
     const html = window.marked ? window.marked.parse(md, { gfm: true }) : "<pre>" + esc(md) + "</pre>";
@@ -113,8 +178,11 @@
         <div class="card hero-main">
           <span class="pill accent">Microsoft Certified: Azure Administrator Associate</span>
           <h1 style="margin-top:14px">${esc(C.title)}</h1>
-          <p>Five modules with a written lesson, step-by-step labs in the Azure portal, Azure CLI and PowerShell, an interactive visual guide, and a quiz. Finish with a mixed practice exam.</p>
-          <a class="btn primary" href="#/module/${next.id}/lesson">${overall ? "Continue" : "Start"} with Module ${next.id}: ${esc(next.title)}</a>
+          <p>Five modules, each with Microsoft Learn's video episodes, a written lesson, step-by-step labs in the Azure portal, Azure CLI and PowerShell, an interactive visual guide, and a quiz. Finish with a mixed practice exam.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn primary" href="#/module/${next.id}/${overall ? "lesson" : "videos"}">${overall ? "Continue" : "Start"} with Module ${next.id}: ${esc(next.title)}</a>
+            ${C.playlist ? `<a class="btn" href="${playlistUrl()}" target="_blank" rel="noopener">Video series on YouTube ↗</a>` : ""}
+          </div>
         </div>
         <div class="card hero-stats">
           <div><div class="stat-big">${overall}%</div><div class="muted">course progress</div></div>
@@ -127,12 +195,15 @@
       <div class="modules">
         ${C.modules.map((m, i) => {
           const s = stats[i];
-          return `<a class="card module-card" href="#/module/${m.id}/lesson">
-            <span class="num">Module ${m.id}</span>
+          const vids = m.videos || [];
+          const seenV = vids.filter((v) => P.videos[v.id]).length;
+          return `<a class="card module-card" href="#/module/${m.id}/${vids.length ? "videos" : "lesson"}">
+            <span class="num">Module ${m.id}${vids.length ? ` · Episodes ${vids[0].episode}–${vids[vids.length - 1].episode}` : ""}</span>
             <h3>${esc(m.title)}</h3>
             <p>${esc(m.blurb)}</p>
             <div class="bar" aria-label="${s.pct}% complete"><span style="width:${s.pct}%"></span></div>
             <div class="checks">
+              ${vids.length ? `<span class="pill ${seenV === vids.length ? "good" : ""}">${seenV}/${vids.length} videos</span>` : ""}
               <span class="pill ${s.lesson ? "good" : ""}">${s.lesson ? "✓ " : ""}Lesson</span>
               ${m.lab ? `<span class="pill ${s.lab ? "good" : ""}">${s.lab ? "✓ " : ""}Labs</span>` : ""}
               <span class="pill ${s.quiz != null && s.quiz >= PASS ? "good" : ""}">${s.quiz != null ? "Quiz " + s.quiz + "%" : "Quiz"}</span>
@@ -153,6 +224,7 @@
 
   // ---------- module ----------
   const TABS = [
+    { key: "videos", label: "Videos" },
     { key: "lesson", label: "Lesson" },
     { key: "labs", label: "Hands-on labs" },
     { key: "guide", label: "Visual guide" },
@@ -163,8 +235,9 @@
     setNav("home");
     document.title = `Module ${m.id}: ${m.title} · AZ-104`;
     const s = moduleStatus(m);
-    const doneFor = { lesson: s.lesson, labs: s.lab, guide: !!P.guide[m.id], quiz: s.quiz != null && s.quiz >= PASS };
-    const tabs = TABS.filter((t) => (t.key === "labs" ? m.lab : t.key === "guide" ? m.visualGuide : true));
+    const vids = m.videos || [];
+    const doneFor = { videos: vids.length && vids.every((v) => P.videos[v.id]), lesson: s.lesson, labs: s.lab, guide: !!P.guide[m.id], quiz: s.quiz != null && s.quiz >= PASS };
+    const tabs = TABS.filter((t) => (t.key === "labs" ? m.lab : t.key === "guide" ? m.visualGuide : t.key === "videos" ? vids.length : true));
     if (!tabs.find((t) => t.key === tab)) tab = "lesson";
 
     main.innerHTML = `
@@ -178,18 +251,32 @@
       </nav>
       <div id="tabBody"></div>
       <div class="pager">
-        ${m.id > 1 ? `<a class="btn" href="#/module/${m.id - 1}/lesson">← Module ${m.id - 1}</a>` : "<span></span>"}
-        ${m.id < C.modules.length ? `<a class="btn" href="#/module/${m.id + 1}/lesson">Module ${m.id + 1} →</a>` : `<a class="btn primary" href="#/exam">Practice exam →</a>`}
+        ${m.id > 1 ? `<a class="btn" href="#/module/${m.id - 1}/videos">← Module ${m.id - 1}</a>` : "<span></span>"}
+        ${m.id < C.modules.length ? `<a class="btn" href="#/module/${m.id + 1}/videos">Module ${m.id + 1} →</a>` : `<a class="btn primary" href="#/exam">Practice exam →</a>`}
       </div>`;
     const body = document.getElementById("tabBody");
-    if (tab === "lesson") renderReading(body, m, m.lesson, "lesson", "Mark lesson as complete");
+    if (tab === "videos") renderVideos(body, m);
+    else if (tab === "lesson") renderReading(body, m, m.lesson, "lesson", "Mark lesson as complete");
     else if (tab === "labs") renderReading(body, m, m.lab, "lab", "Mark labs as complete");
     else if (tab === "guide") renderGuide(body, m);
     else renderModuleQuiz(body, m);
   }
 
+  function renderVideos(body, m) {
+    const vids = m.videos;
+    const seen = vids.filter((v) => P.videos[v.id]).length;
+    body.innerHTML = `
+      <div class="guide-actions">
+        <span class="muted">Episodes ${vids[0].episode}–${vids[vids.length - 1].episode} of Microsoft Learn's AZ-104 video series cover this module. ${seen}/${vids.length} watched.</span>
+        <a class="btn small" href="${playlistUrl()}" target="_blank" rel="noopener">Full playlist on YouTube ↗</a>
+      </div>
+      <div class="video-grid">${vids.map((v) => videoCard(v)).join("")}</div>
+      <div class="complete-bar"><span class="muted">Watched them? The lesson goes deeper on the same topics.</span><a class="btn primary" href="#/module/${m.id}/lesson">Next: Lesson →</a></div>`;
+  }
+
   function renderReading(body, m, md, kind, label) {
     const content = renderMarkdown(md);
+    if (kind === "lesson") enhanceEpisodes(content);
     const heads = [...content.querySelectorAll("h2, h3")];
     body.innerHTML = `
       ${kind === "lab" ? `<div class="notice">Run these in a sandbox or test subscription. The names, IP ranges and IDs are examples; replace them with your own before running anything.</div>` : ""}
@@ -296,7 +383,7 @@
           <p class="muted" style="margin:0 0 18px">${score()} of ${qs.length} correct. ${pass ? "You passed this module's quiz." : `Aim for ${PASS}% or more before moving on.`}</p>
           <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
             <button class="btn" type="button" data-act="retry">Try 5 new questions</button>
-            ${m.id < C.modules.length ? `<a class="btn primary" href="#/module/${m.id + 1}/lesson">Start Module ${m.id + 1}</a>` : `<a class="btn primary" href="#/exam">Take the practice exam</a>`}
+            ${m.id < C.modules.length ? `<a class="btn primary" href="#/module/${m.id + 1}/videos">Start Module ${m.id + 1}</a>` : `<a class="btn primary" href="#/exam">Take the practice exam</a>`}
           </div>
         </div>
         ${reviewList(qs, state.answers, true)}`;
